@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2295" viewBox="0 0 1440 2295" role="img" aria-labelledby="title desc">
+<title id="title">開始你的廚房計畫｜使用者流程確認版</title>
+<desc id="desc">廚房計畫會員登入、選擇模組、上傳實景照、依需要補尺寸、生成與改色、下載及商品導購。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#47677e"/></marker></defs>
+<style>
+text{font-family:Montserrat,"Source Han Sans TW","Noto Sans CJK TC","Microsoft JhengHei","PingFang TC",sans-serif;fill:#18334b}
+.edge{fill:none;stroke:#47677e;stroke-width:2.3;stroke-linejoin:round;marker-end:url(#arrow)}
+.loop{stroke-dasharray:7 5}
+.label{font-size:19px;paint-order:stroke;stroke:#f7f9fc;stroke-width:8px;stroke-linejoin:round}
+</style>
+<rect width="1440" height="2295" fill="#f7f9fc"/>
+<rect x="65" y="52" width="58" height="6" fill="#2166AD"/><rect x="123" y="52" width="22" height="6" fill="#00A950"/><rect x="145" y="52" width="22" height="6" fill="#E4232D"/>
+<text x="64" y="104" font-size="24" font-weight="700">Kitchen Project 廚房計畫</text>
+<text x="64" y="166" font-size="51" font-weight="700">開始你的廚房計畫</text>
+<text x="66" y="207" font-size="23">使用者流程確認版</text>
+<text x="64" y="273" font-size="21" font-weight="700" style="fill:#2166AD">01　會員驗證</text><line x1="64" y1="287" x2="1376" y2="287" stroke="#ccd9e5"/>
+<text x="64" y="535" font-size="21" font-weight="700" style="fill:#2166AD">02　選模組與上傳照片</text><line x1="64" y1="549" x2="1376" y2="549" stroke="#ccd9e5"/>
+<text x="64" y="1110" font-size="21" font-weight="700" style="fill:#2166AD">03　配置、生成與預覽</text><line x1="64" y1="1124" x2="1376" y2="1124" stroke="#ccd9e5"/>
+<text x="64" y="2000" font-size="21" font-weight="700" style="fill:#2166AD">04　查看這套廚具</text><line x1="64" y1="2014" x2="1376" y2="2014" stroke="#ccd9e5"/>
+<path class="edge" d="M720 369V403"/>
+<path class="edge" d="M980 434H1055"/>
+<text class="label" x="1017" y="423" text-anchor="middle">否</text>
+<path class="edge loop" d="M1345 434H1372V383H940V403"/>
+<path class="edge" d="M720 465V572"/>
+<text class="label" x="751" y="497" text-anchor="middle">是</text>
+<path class="edge" d="M720 641V670"/>
+<path class="edge" d="M720 746V775"/>
+<path class="edge loop" d="M980 807H1060"/>
+<text class="label" x="1020" y="795" text-anchor="middle">否</text>
+<path class="edge loop" d="M1340 807H1372V708H980"/>
+<path class="edge" d="M720 839V868"/>
+<text class="label" x="751" y="861" text-anchor="middle">是</text>
+<path class="edge" d="M720 924V936H310V953"/>
+<path class="edge" d="M720 924V953"/>
+<path class="edge" d="M720 936H1130V953"/>
+<path class="edge" d="M310 1027V1050H720"/>
+<path class="edge" d="M720 1027V1135"/>
+<path class="edge" d="M1130 1027V1050H720"/>
+<path class="edge loop" d="M1305 990H1395V830H1340"/>
+<text class="label" x="1390" y="948" text-anchor="end">遮住關鍵位置</text>
+<path class="edge" d="M720 1211V1236"/>
+<path class="edge" d="M980 1268H1050"/>
+<text class="label" x="1012" y="1257" text-anchor="middle">要確認</text>
+<path class="edge" d="M1215 1321V1350"/>
+<path class="edge" d="M1050 1384H980"/>
+<text class="label" x="1015" y="1373" text-anchor="middle">通過</text>
+<path class="edge loop" d="M1380 1384H1400V606H980"/>
+<text class="label" x="1393" y="1437" text-anchor="end">不合或資訊不足</text>
+<path class="edge" d="M720 1300V1342"/>
+<text class="label" x="734" y="1329" text-anchor="start">先看概念，可略過</text>
+<path class="edge" d="M720 1426V1450"/>
+<path class="edge loop" d="M980 1481H1060"/>
+<text class="label" x="1018" y="1470" text-anchor="middle">失敗</text>
+<path class="edge loop" d="M1340 1481H1370V1439H956V1426"/>
+<path class="edge" d="M720 1512V1544"/>
+<text class="label" x="759" y="1534" text-anchor="middle">成功</text>
+<path class="edge" d="M460 1586H295V1660"/>
+<text class="label" x="343" y="1575" text-anchor="middle">滿意，想保存</text>
+<path class="edge" d="M980 1586H1145V1660"/>
+<text class="label" x="1117" y="1575" text-anchor="middle">滿意，想改門板色</text>
+<path class="edge" d="M295 1754V1795H460"/>
+
+<path class="edge" d="M720 1628V1756"/>
+<path class="edge loop" d="M1350 1707H1380V1559H980"/>
+<path class="edge" d="M720 1834V2024"/>
+<path class="edge" d="M720 2106V2135"/>
+
+<rect x="460" y="310" width="520" height="59" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="720" y="346.5" font-size="23" font-weight="700" text-anchor="middle">開始你的廚房計畫</text>
+<rect x="460" y="403" width="520" height="62" rx="23" fill="#e6f0fa" stroke="#7aa4ce" stroke-width="1.7"/>
+<text x="720" y="441" font-size="23" font-weight="700" text-anchor="middle">已完成 廚房計畫 會員註冊了嗎？</text>
+<rect x="1055" y="403" width="290" height="62" rx="12" fill="#edf4fa" stroke="#8aaac5" stroke-width="1.7"/>
+<text x="1200" y="427" font-size="23" font-weight="700" text-anchor="middle">完成註冊或登入</text>
+<text x="1200" y="455" font-size="19" font-weight="400" text-anchor="middle">完成後返回本流程</text>
+<rect x="460" y="572" width="520" height="69" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="720" y="599.5" font-size="23" font-weight="700" text-anchor="middle">從商品目錄選廚具</text>
+<text x="720" y="627.5" font-size="19" font-weight="400" text-anchor="middle">選類型、實際款式與規格</text>
+<rect x="460" y="670" width="520" height="76" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="720" y="701" font-size="23" font-weight="700" text-anchor="middle">拍照或上傳廚房實景</text>
+<text x="720" y="729" font-size="19" font-weight="400" text-anchor="middle">先說明照片用途，提示拍入完整配置區</text>
+<rect x="460" y="775" width="520" height="64" rx="23" fill="#e6f0fa" stroke="#7aa4ce" stroke-width="1.7"/>
+<text x="720" y="814" font-size="23" font-weight="700" text-anchor="middle">照片清楚且看得到配置區？</text>
+<rect x="1060" y="775" width="280" height="64" rx="12" fill="#edf4fa" stroke="#8aaac5" stroke-width="1.7"/>
+<text x="1200" y="814" font-size="23" font-weight="700" text-anchor="middle">引導重拍或補拍</text>
+<rect x="460" y="868" width="520" height="56" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="720" y="903" font-size="23" font-weight="700" text-anchor="middle">AI 辨識照片中的廚具、雜物與固定設施</text>
+<rect x="135" y="953" width="350" height="74" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="310" y="983" font-size="23" font-weight="700" text-anchor="middle">空廚房</text>
+<text x="310" y="1011" font-size="19" font-weight="400" text-anchor="middle">直接分析配置區</text>
+<rect x="545" y="953" width="350" height="74" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="720" y="983" font-size="23" font-weight="700" text-anchor="middle">有現有廚具</text>
+<text x="720" y="1011" font-size="19" font-weight="400" text-anchor="middle">確認去留後，移除照片中的舊廚具</text>
+<rect x="955" y="953" width="350" height="74" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="1130" y="983" font-size="23" font-weight="700" text-anchor="middle">雜物未清</text>
+<text x="1130" y="1011" font-size="19" font-weight="400" text-anchor="middle">可辨識就確認清除，否則補拍</text>
+<rect x="460" y="1135" width="520" height="76" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="720" y="1166" font-size="23" font-weight="700" text-anchor="middle">AI 依商品規格與固定設施建議位置</text>
+<text x="720" y="1194" font-size="19" font-weight="400" text-anchor="middle">保留門窗、管線與其他固定條件</text>
+<rect x="460" y="1236" width="520" height="64" rx="23" fill="#e6f0fa" stroke="#7aa4ce" stroke-width="1.7"/>
+<text x="720" y="1275" font-size="23" font-weight="700" text-anchor="middle">先看概念，或確認放得下？</text>
+<rect x="1050" y="1230" width="330" height="91" rx="12" fill="#edf4fa" stroke="#8aaac5" stroke-width="1.7"/>
+<text x="1215" y="1254.5" font-size="23" font-weight="700" text-anchor="middle">按所選模組補量必要尺寸</text>
+<text x="1215" y="1282.5" font-size="19" font-weight="400" text-anchor="middle">標出量測兩端，再填公分</text>
+<text x="1215" y="1310.5" font-size="19" font-weight="400" text-anchor="middle">可返回「先看概念」</text>
+<path class="edge loop" d="M1050 1306H1008V1334H936V1342"/>
+<rect x="1050" y="1350" width="330" height="68" rx="23" fill="#e6f0fa" stroke="#7aa4ce" stroke-width="1.7"/>
+<text x="1215" y="1377" font-size="23" font-weight="700" text-anchor="middle">以實量與商品規格檢查</text>
+<text x="1215" y="1405" font-size="19" font-weight="400" text-anchor="middle">衝突時提示補量或換規格</text>
+<rect x="460" y="1342" width="520" height="84" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="720" y="1377" font-size="23" font-weight="700" text-anchor="middle">生成所選商品的模擬圖</text>
+<text x="720" y="1405" font-size="19" font-weight="400" text-anchor="middle">略過量測時顯示「概念預覽｜尺寸待確認」</text>
+<rect x="460" y="1450" width="520" height="62" rx="23" fill="#e6f0fa" stroke="#7aa4ce" stroke-width="1.7"/>
+<text x="720" y="1488" font-size="23" font-weight="700" text-anchor="middle">圖片成功產出？</text>
+<rect x="1060" y="1450" width="280" height="62" rx="12" fill="#edf4fa" stroke="#8aaac5" stroke-width="1.7"/>
+<text x="1200" y="1488" font-size="23" font-weight="700" text-anchor="middle">保留照片與選項，可重試</text>
+<rect x="460" y="1544" width="520" height="84" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="720" y="1579" font-size="23" font-weight="700" text-anchor="middle">查看原照與模擬圖</text>
+<text x="720" y="1607" font-size="19" font-weight="400" text-anchor="middle">有多個可行方案時，可並排比較</text>
+<rect x="90" y="1660" width="410" height="94" rx="12" fill="#edf4fa" stroke="#8aaac5" stroke-width="1.7"/>
+<text x="295" y="1686" font-size="23" font-weight="700" text-anchor="middle">保存圖片</text>
+<text x="295" y="1714" font-size="19" font-weight="400" text-anchor="middle">匯出加上品牌浮水印</text>
+<text x="295" y="1742" font-size="19" font-weight="400" text-anchor="middle">及「T&amp;C｜AI 模擬示意」字樣</text>
+<rect x="940" y="1660" width="410" height="94" rx="12" fill="#edf4fa" stroke="#8aaac5" stroke-width="1.7"/>
+<text x="1145" y="1686" font-size="23" font-weight="700" text-anchor="middle">選 4 種實售門板色之一</text>
+<text x="1145" y="1714" font-size="19" font-weight="400" text-anchor="middle">在原模擬圖局部改色，保留配置與背景</text>
+<text x="1145" y="1742" font-size="19" font-weight="400" text-anchor="middle">另產一張，返回預覽比較</text>
+<rect x="460" y="1756" width="520" height="78" rx="12" fill="#2166AD" stroke="#2166AD" stroke-width="1.7"/>
+<text x="720" y="1788" font-size="23" font-weight="700" text-anchor="middle" style="fill:#fff">主按鈕「查看這套廚具」</text>
+<text x="720" y="1816" font-size="19" font-weight="400" text-anchor="middle" style="fill:#fff">預覽與下載完成後皆保留入口</text>
+<rect x="460" y="2024" width="520" height="82" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="720" y="2058" font-size="23" font-weight="700" text-anchor="middle">進入 Wix 商品選擇頁</text>
+<text x="720" y="2086" font-size="19" font-weight="400" text-anchor="middle">帶入模組、規格、數量與所選實售門板色</text>
+<rect x="460" y="2135" width="520" height="86" rx="12" fill="#ffffff" stroke="#b6c9d9" stroke-width="1.7"/>
+<text x="720" y="2171" font-size="23" font-weight="700" text-anchor="middle">開啟所選商品的 Wix 產品頁</text>
+<text x="720" y="2199" font-size="19" font-weight="400" text-anchor="middle">查看既有的商品說明與價格</text>
+<text x="64" y="2249" font-size="18">量測原則　直線檯面先量可用牆寬。角台依兩側牆長判斷。吊櫃視需要補量可用高度。</text>
+<text x="64" y="2278" font-size="18">門板配色　僅提供 4 種實售色，沿用所選顏色連到對應商品。</text></svg>

@@ -1,0 +1,12 @@
+# Local credentials and runtime settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and local runtime output
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

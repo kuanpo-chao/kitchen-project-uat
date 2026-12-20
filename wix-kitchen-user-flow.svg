@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2300" viewBox="0 0 1440 2300" role="img" aria-labelledby="title desc">
+<title id="title">Wix 廚房模擬｜使用者流程確認版</title>
+<desc id="desc">從會員驗證、商品選擇與照片上傳，到三種廚房情境、AI 配置、生成及結果比較。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#526b66"/></marker></defs>
+<style>
+text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif;fill:#172f2b}
+.edge{fill:none;stroke:#526b66;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.retry{stroke-dasharray:6 5}
+.label{font-size:18px;paint-order:stroke;stroke:#f8faf8;stroke-width:9px;stroke-linejoin:round}
+</style>
+<rect width="1440" height="2300" fill="#f8faf8"/>
+<rect x="64" y="55" width="74" height="6" rx="3" fill="#377769"/>
+<text x="64" y="114" font-size="44" font-weight="700">Wix 廚房模擬</text>
+<text x="66" y="157" font-size="25" fill="#46635c">使用者流程確認版</text>
+<line x1="64" y1="220" x2="1376" y2="220" stroke="#ccd9d4"/><text x="64" y="206" font-size="19" font-weight="700">01　會員、選品與上傳</text>
+<line x1="64" y1="800" x2="1376" y2="800" stroke="#ccd9d4"/><text x="64" y="786" font-size="19" font-weight="700">02　照片判斷與處理</text>
+<line x1="64" y1="1390" x2="1376" y2="1390" stroke="#ccd9d4"/><text x="64" y="1376" font-size="19" font-weight="700">03　配置、生成與選擇</text>
+<path d="M720 306V331" class="edge"/>
+<path d="M945 363H1050" class="edge"/>
+<path d="M1320 363H1350V316H910V331" class="edge retry"/>
+<text class="label" x="985" y="350" text-anchor="start">否</text>
+<path d="M720 395V420" class="edge"/>
+<text class="label" x="738" y="414" text-anchor="start">是</text>
+<path d="M720 476V502" class="edge"/>
+<path d="M720 584V611" class="edge"/>
+<path d="M720 679V705" class="edge"/>
+<path d="M945 739H1050" class="edge retry"/>
+<path d="M1320 739H1350V645H945" class="edge retry"/>
+<text class="label" x="995" y="726" text-anchor="start">否</text>
+<path d="M720 773V834" class="edge"/>
+<text class="label" x="738" y="793" text-anchor="start">是</text>
+<path d="M720 898V923" class="edge"/>
+<path d="M495 955H320V1022" class="edge"/>
+<text class="label" x="405" y="944" text-anchor="middle">完全空置</text>
+<path d="M720 987V1022" class="edge"/>
+<text class="label" x="736" y="1010" text-anchor="start">有現有廚具</text>
+<path d="M945 955H1120V1022" class="edge"/>
+<text class="label" x="1047" y="944" text-anchor="middle">雜物遮擋</text>
+<path d="M1290 1068H1370V765H1320" class="edge retry"/>
+<text class="label" x="1362" y="1005" text-anchor="end">無法辨識</text>
+<path d="M1120 1114V1150" class="edge"/>
+<text class="label" x="1136" y="1139" text-anchor="start">仍可辨識</text>
+<path d="M720 1114V1270" class="edge"/>
+<path d="M1120 1242V1304H945" class="edge"/>
+<path d="M320 1114V1431H495" class="edge"/>
+<path d="M720 1338V1400" class="edge"/>
+<path d="M720 1482V1511" class="edge"/>
+<path d="M945 1550H1020" class="edge"/>
+<text class="label" x="983" y="1537" text-anchor="middle">需補充</text>
+<path d="M1170 1507V1441H945" class="edge retry"/>
+<path d="M720 1589V1646" class="edge"/>
+<text class="label" x="740" y="1624" text-anchor="start">可以／先看概念</text>
+<path d="M720 1728V1755" class="edge"/>
+<path d="M945 1787H1035" class="edge retry"/>
+<text class="label" x="985" y="1774" text-anchor="middle">否</text>
+<path d="M1325 1787H1350V1687H945" class="edge retry"/>
+<path d="M720 1819V1873" class="edge"/>
+<text class="label" x="739" y="1853" text-anchor="start">是</text>
+<path d="M495 1922H302V1960" class="edge"/>
+<text class="label" x="397" y="1909" text-anchor="middle">換款式或調位置</text>
+<path d="M145 1996H112V1450H495" class="edge retry"/>
+<path d="M720 1971V2027" class="edge"/>
+<text class="label" x="738" y="2008" text-anchor="start">選定方案</text>
+<rect x="495" y="250" width="450" height="56" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="720" y="286" text-anchor="middle" font-size="23" font-weight="700">點擊「開始廚房模擬」</text>
+<rect x="495" y="331" width="450" height="64" rx="25" fill="#e6f2ed" stroke="#669587" stroke-width="2"/>
+<text x="720" y="371" text-anchor="middle" font-size="23" font-weight="700">已完成 Wix 會員註冊並登入？</text>
+<rect x="1050" y="331" width="270" height="64" rx="13" fill="#fff3e3" stroke="#caa376" stroke-width="2"/>
+<text x="1185" y="371" text-anchor="middle" font-size="23" font-weight="700">登入或完成註冊</text>
+<rect x="495" y="420" width="450" height="56" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="720" y="456" text-anchor="middle" font-size="23" font-weight="700">進入廚房模擬頁</text>
+<rect x="495" y="502" width="450" height="82" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="720" y="536" text-anchor="middle" font-size="23" font-weight="700">從 Wix 商品目錄選類型與實際款式</text>
+<text x="720" y="566" text-anchor="middle" font-size="20">平台、洗台、角台、吊櫃等</text>
+<rect x="495" y="611" width="450" height="68" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="720" y="653" text-anchor="middle" font-size="23" font-weight="700">查看照片使用說明，再拍照或上傳</text>
+<rect x="495" y="705" width="450" height="68" rx="25" fill="#e6f2ed" stroke="#669587" stroke-width="2"/>
+<text x="720" y="747" text-anchor="middle" font-size="23" font-weight="700">照片清楚，且看得到要配置的區域？</text>
+<rect x="1050" y="705" width="270" height="68" rx="13" fill="#fff3e3" stroke="#caa376" stroke-width="2"/>
+<text x="1185" y="747" text-anchor="middle" font-size="23" font-weight="700">說明原因，重拍或補拍</text>
+<rect x="495" y="834" width="450" height="64" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="720" y="874" text-anchor="middle" font-size="23" font-weight="700">AI 辨識現有廚具、雜物與固定設施</text>
+<rect x="495" y="923" width="450" height="64" rx="25" fill="#e6f2ed" stroke="#669587" stroke-width="2"/>
+<text x="720" y="963" text-anchor="middle" font-size="23" font-weight="700">要配置的區域是什麼狀況？</text>
+<rect x="150" y="1022" width="340" height="92" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="320" y="1076" text-anchor="middle" font-size="23" font-weight="700">直接分析可擺放區域</text>
+<rect x="540" y="1022" width="360" height="92" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="720" y="1061" text-anchor="middle" font-size="23" font-weight="700">AI 標示欲替換的廚具</text>
+<text x="720" y="1091" text-anchor="middle" font-size="20">確認哪些要拆、哪些要留</text>
+<rect x="950" y="1022" width="340" height="92" rx="25" fill="#e6f2ed" stroke="#669587" stroke-width="2"/>
+<text x="1120" y="1061" text-anchor="middle" font-size="23" font-weight="700">關鍵位置仍可辨識？</text>
+<text x="1120" y="1091" text-anchor="middle" font-size="20">例如牆角、地面或管線</text>
+<rect x="950" y="1150" width="340" height="92" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="1120" y="1189" text-anchor="middle" font-size="23" font-weight="700">確認要清除的雜物</text>
+<text x="1120" y="1219" text-anchor="middle" font-size="20">若有舊廚具，一併確認去留</text>
+<rect x="495" y="1270" width="450" height="68" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="720" y="1312" text-anchor="middle" font-size="23" font-weight="700">在照片中移除已確認的項目</text>
+<rect x="495" y="1400" width="450" height="82" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="720" y="1434" text-anchor="middle" font-size="23" font-weight="700">AI 提出廚具可擺放的位置</text>
+<text x="720" y="1464" text-anchor="middle" font-size="20">依商品尺寸、空間與固定設施</text>
+<rect x="495" y="1511" width="450" height="78" rx="25" fill="#e6f2ed" stroke="#669587" stroke-width="2"/>
+<text x="720" y="1558" text-anchor="middle" font-size="23" font-weight="700">位置與比例有足夠資訊可判斷？</text>
+<rect x="1020" y="1507" width="300" height="86" rx="13" fill="#fff3e3" stroke="#caa376" stroke-width="2"/>
+<text x="1170" y="1543" text-anchor="middle" font-size="23" font-weight="700">標記水槽或管線位置</text>
+<text x="1170" y="1573" text-anchor="middle" font-size="20">或補填關鍵尺寸</text>
+<rect x="495" y="1646" width="450" height="82" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="720" y="1680" text-anchor="middle" font-size="23" font-weight="700">將所選商品放入建議位置</text>
+<text x="720" y="1710" text-anchor="middle" font-size="20">生成模擬圖片</text>
+<rect x="495" y="1755" width="450" height="64" rx="25" fill="#e6f2ed" stroke="#669587" stroke-width="2"/>
+<text x="720" y="1795" text-anchor="middle" font-size="23" font-weight="700">圖片成功產出？</text>
+<rect x="1035" y="1755" width="290" height="64" rx="13" fill="#fff3e3" stroke="#caa376" stroke-width="2"/>
+<text x="1180" y="1795" text-anchor="middle" font-size="23" font-weight="700">保留商品與照片，可重試</text>
+<rect x="495" y="1873" width="450" height="98" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="1.5"/>
+<text x="720" y="1915" text-anchor="middle" font-size="23" font-weight="700">查看原照與模擬圖</text>
+<text x="720" y="1945" text-anchor="middle" font-size="20">有多個可行方案時，可並排比較</text>
+<rect x="145" y="1960" width="314" height="72" rx="13" fill="#fff3e3" stroke="#caa376" stroke-width="2"/>
+<text x="302" y="2004" text-anchor="middle" font-size="23" font-weight="700">沿用原照，修改選擇</text>
+<rect x="495" y="2027" width="450" height="72" rx="13" fill="#d9ebe3" stroke="#498676" stroke-width="2"/>
+<text x="720" y="2071" text-anchor="middle" font-size="23" font-weight="700">查看商品型號與連結</text>
+<line x1="64" y1="2160" x2="1376" y2="2160" stroke="#ccd9d4"/>
+<text x="64" y="2201" font-size="20">概念圖可先預覽。要確認實際能否安裝，再補量牆面可用寬度、轉角或水路位置。</text>
+<text x="64" y="2240" font-size="20">若所選組合擺不下，回到商品選擇調整。門窗、插座、水路及排煙口等納入配置條件。</text>
+</svg>

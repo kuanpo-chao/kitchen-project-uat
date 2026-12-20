@@ -1,0 +1,210 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { test } from 'node:test';
+import { createUatServer } from './server.mjs';
+import { productViews, readProductImage } from './product-images.mjs';
+
+const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=';
+const image = `data:image/png;base64,${png}`;
+const renderedImage = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWP4XKAIAAPeAYVBDsdhAAAAAElFTkSuQmCC';
+
+async function session(t, options) {
+  const server = createUatServer(options).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const url = `http://127.0.0.1:${server.address().port}`;
+  let cookie = '';
+  async function call(path, data, origin = url) {
+    const response = await fetch(url + path, data === undefined ? {} : {
+      method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', Cookie: cookie }, body: JSON.stringify(data),
+    });
+    cookie = response.headers.get('set-cookie')?.split(';')[0] || cookie;
+    const result = { status: response.status, body: await response.json() };
+    if (result.status !== 202) return result;
+    for (;;) {
+      const poll = await fetch(`${url}/api/jobs/${result.body.id}`, { headers: { Cookie: cookie } });
+      const job = await poll.json();
+      if (!poll.ok || job.status === 'completed') return { status: poll.status, body: job };
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+  }
+  return { call, url };
+}
+
+test('live UAT routes validate membership, photo inspection, rendering, recolor and catalog', async t => {
+  const calls = [];
+  let report = { scene: 'retake', existing: true, clutter: true, note: '請拍清楚牆角。' };
+  const worker = {
+    ready: async () => true,
+    inspect: async (image, prompt, schema, references) => {
+      calls.push({ kind: 'inspect', image, prompt, schema, references });
+      return schema.properties.productMatch ? { productMatch: true, roomPreserved: true, realistic: true, note: '通過。' } : report;
+    },
+    edit: async (source, prompt, references) => {
+      calls.push({ kind: 'edit', image: source, prompt, references });
+      return source === image ? renderedImage : image;
+    },
+  };
+  const { call, url } = await session(t, { worker });
+  assert.equal((await fetch(url)).status, 200);
+  assert.equal((await fetch(`${url}/app.js`)).status, 200);
+  const { products, colors } = (await call('/api/catalog')).body;
+  assert.equal(products.length, 23);
+  assert.equal(new Set(products.filter(product => product.url).map(product => product.url)).size, products.filter(product => product.url).length);
+  assert.deepEqual(colors.map(color => color.name), ['茄芷紅', '茄芷綠', '枕木咖', '蜜豆奶']);
+  assert.equal(products.find(product => product.sku === 'KP-ST-072').height, 65);
+  assert.ok(products.find(product => product.sku === 'KP-SK-072S-R').images.beige);
+  assert.equal(products.find(product => product.sku === 'KP-PL-100').images.green, null);
+  assert.equal((await call('/api/analyze', { image, consent: true })).status, 401);
+  assert.equal((await call('/api/sign-in', {}, 'https://example.com')).status, 403);
+  assert.equal((await call('/api/sign-in', {})).status, 200);
+  assert.equal((await call('/api/analyze', { image })).status, 400);
+  assert.equal((await call('/api/analyze', { image: 'data:image/png;base64,AAAA', consent: true })).status, 400);
+  const initial = { image, color: 'green', width: null, items: [{ sku: 'KP-SK-100-R', quantity: 1 }, { sku: 'KP-PL-072', quantity: 1 }], removeExisting: true, clearClutter: false };
+  assert.equal((await call('/api/analyze', { image, consent: true })).body.report.scene, 'retake');
+  assert.equal((await call('/api/render', initial)).status, 409);
+  report = { ...report, scene: 'existing', note: '看得到原有廚具。' };
+  assert.equal((await call('/api/analyze', { image, consent: true })).body.report.scene, 'existing');
+  assert.equal(calls.at(-1).schema.properties.scene.type, 'string');
+  assert.equal((await call('/api/render', { ...initial, width: 160 })).status, 400);
+  assert.equal((await call('/api/render', { ...initial, items: [{ sku: 'KP-SK-100-R', quantity: 5 }] })).status, 400);
+  assert.equal((await call('/api/render', { ...initial, color: 'imaginary' })).status, 400);
+  assert.equal((await call('/api/render', initial)).body.image, renderedImage);
+  const { prompt, references, image: source } = calls.findLast(call => call.kind === 'edit');
+  assert.match(prompt, /Remove only the existing cabinets/);
+  assert.match(prompt, /Keep personal belongings/);
+  assert.match(prompt, /sink basin on the right/);
+  assert.equal(source, image);
+  assert.equal(references.length, 4);
+  assert.ok(references.every(reference => reference.startsWith('data:image/jpeg;base64,')));
+  assert.match(prompt, /Input image 2 is KP-SK-100-R, 茄芷綠, front/);
+  assert.match(prompt, /Input image 3 is KP-SK-100-R, 茄芷綠, oblique/);
+  assert.match(calls.at(-1).prompt, /contact shadows/);
+  assert.equal(calls.at(-1).references[0], image);
+  assert.equal((await call('/api/recolor', { image: renderedImage, color: 'green' })).status, 400);
+  assert.equal((await call('/api/recolor', { image: renderedImage, color: 'beige' })).body.image, image);
+  const recolor = calls.findLast(call => call.kind === 'edit');
+  assert.match(recolor.prompt, /ONLY.*蜜豆奶/);
+  assert.equal(recolor.references.length, 4);
+  assert.notEqual(recolor.references[0], references[0]);
+  report = { scene: 'empty', existing: false, clutter: false, note: '空廚房。' };
+  assert.equal((await call('/api/analyze', { image, consent: true })).body.report.scene, 'empty');
+  assert.equal((await call('/api/recolor', { image: renderedImage, color: 'beige' })).status, 409);
+  assert.equal((await call('/api/render', { ...initial, width: 220 })).status, 200);
+  assert.match(calls.findLast(call => call.kind === 'edit').prompt, /Keep existing cabinets/);
+  report = { scene: 'clutter', existing: false, clutter: true, note: '可辨識配置區。' };
+  assert.equal((await call('/api/analyze', { image, consent: true })).body.report.scene, 'clutter');
+  assert.equal((await call('/api/render', { ...initial, clearClutter: true })).status, 200);
+  assert.match(calls.findLast(call => call.kind === 'edit').prompt, /Remove movable clutter/);
+});
+
+test('Codex worker failure is returned from the job and permits a retry', async t => {
+  let loggedIn = false;
+  const worker = {
+    ready: async () => loggedIn,
+    async inspect() {
+      if (!loggedIn) throw Object.assign(new Error('請在本機以 ChatGPT 帳號登入 Codex'), { status: 503 });
+      return { scene: 'empty', existing: false, clutter: false, note: '空廚房。' };
+    },
+  };
+  const { call } = await session(t, { worker });
+  const status = (await call('/api/session')).body;
+  assert.equal(status.aiReady, false);
+  assert.equal(status.provider, 'codex');
+  await call('/api/sign-in', {});
+  const result = await call('/api/analyze', { image, consent: true });
+  assert.equal(result.status, 503);
+  assert.match(result.body.error, /登入 Codex/);
+  loggedIn = true;
+  assert.equal((await call('/api/analyze', { image, consent: true })).body.report.scene, 'empty');
+});
+
+test('exact model and color images are required and read from the verified local index', async t => {
+  let edits = 0;
+  const worker = {
+    ready: async () => true,
+    inspect: async () => ({ scene: 'empty', existing: false, clutter: false, note: '空廚房。' }),
+    edit: async () => { edits++; return renderedImage; },
+  };
+  const { call, url } = await session(t, { worker });
+  await call('/api/sign-in', {});
+  await call('/api/analyze', { image, consent: true });
+  const input = { image, color: 'green', width: null, items: [{ sku: 'KP-PL-100', quantity: 1 }] };
+  assert.equal((await call('/api/render', input)).status, 422);
+  assert.equal((await call('/api/render', { ...input, items: [{ sku: 'KP-SK-072-S0', quantity: 1 }] })).status, 400);
+  assert.equal((await call('/api/render', { ...input, items: [{ sku: 'KP-SK-072', quantity: 1 }] })).status, 422);
+  assert.equal(edits, 0);
+  const front = productViews('KP-SK-100-R', 'beige')[0];
+  assert.match(front.sourceFilename, /^KP-SK-100-R-BG-01-/);
+  const actual = await readProductImage(front);
+  const response = await fetch(`${url}/api/product-image/KP-SK-100-R/beige/front`);
+  assert.equal(response.status, 200);
+  assert.ok(Buffer.from(await response.arrayBuffer()).equals(actual));
+  assert.equal((await fetch(`${url}/api/product-image/KP-SK-100-L/beige/unknown`)).status, 404);
+  await assert.rejects(readProductImage({ ...front, filename: '../secret' }), /Unknown reference/);
+});
+
+test('unchanged images and failed visual checks are withheld while preserving retry settings', async t => {
+  let noChange = true;
+  let acceptable = false;
+  let qualityChecks = 0;
+  let lastPrompt;
+  const worker = {
+    ready: async () => true,
+    inspect: async (source, prompt, schema, refs) => {
+      if (!schema.properties.productMatch) return { scene: 'empty', existing: false, clutter: false, note: '空廚房。' };
+      qualityChecks++;
+      assert.equal(source, renderedImage);
+      assert.equal(refs[0], image);
+      assert.equal(refs.length, 3);
+      return { productMatch: acceptable, roomPreserved: true, realistic: acceptable, note: acceptable ? '通過。' : '把手變形。' };
+    },
+    edit: async (source, prompt) => { lastPrompt = prompt; return noChange ? image : renderedImage; },
+  };
+  const { call } = await session(t, { worker });
+  await call('/api/sign-in', {});
+  await call('/api/analyze', { image, consent: true });
+  const input = { image, color: 'green', width: null, items: [{ sku: 'KP-PL-040', quantity: 1 }] };
+  const unchanged = await call('/api/render', input);
+  assert.equal(unchanged.status, 502);
+  assert.match(unchanged.body.error, /原始照片/);
+  assert.equal(qualityChecks, 0);
+  noChange = false;
+  const failed = await call('/api/render', input);
+  assert.equal(failed.status, 502);
+  assert.match(failed.body.error, /把手變形/);
+  assert.equal(failed.body.image, undefined);
+  acceptable = true;
+  const retry = await call('/api/render', input);
+  assert.equal(retry.status, 200);
+  assert.equal(retry.body.qualityChecked, true);
+  assert.equal(retry.body.image, renderedImage);
+  assert.match(lastPrompt, /previous attempt.*failed visual review/);
+  assert.match(lastPrompt, /把手變形/);
+});
+
+test('running jobs expose real phases and estimates and prevent duplicate submissions', async t => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  const worker = {
+    ready: async () => true,
+    inspect: async () => { await gate; return { scene: 'empty', existing: false, clutter: false, note: '空廚房。' }; },
+  };
+  const server = createUatServer({ worker }).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => { release(); return new Promise(resolve => server.close(resolve)); });
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const signIn = await fetch(`${url}/api/sign-in`, { method: 'POST', headers: { Origin: url } });
+  const cookie = signIn.headers.get('set-cookie').split(';')[0];
+  const options = { method: 'POST', headers: { Origin: url, Cookie: cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ image, consent: true }) };
+  const submitted = await fetch(`${url}/api/analyze`, options);
+  const { id } = await submitted.json();
+  const poll = await fetch(`${url}/api/jobs/${id}`, { headers: { Cookie: cookie } });
+  const job = await poll.json();
+  assert.equal(job.status, 'running');
+  assert.equal(job.timing.phase, 'analyzing');
+  assert.deepEqual(job.timing.estimateSeconds, [20, 90]);
+  assert.ok(job.timing.startedAt >= job.timing.queuedAt);
+  assert.equal((await fetch(`${url}/api/analyze`, options)).status, 409);
+  release();
+});

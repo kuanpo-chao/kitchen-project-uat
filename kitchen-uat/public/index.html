@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="選擇 Kitchen Project 廚房計畫的實售模組，在自己的廚房照片上預覽配置。">
+  <title>開始你的廚房計畫｜Kitchen Project</title>
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/brand/fonts/SourceHanSansTW-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner">
+    <a class="brand" href="https://www.kitchenproject.store/" aria-label="前往廚房計畫官網">
+      <img class="brand-logo" src="/brand/logo-horizontal.svg" alt="廚房計畫 Kitchen Project" width="228" height="90">
+    </a>
+    <div class="header-actions"><a class="flow-link" href="/flow-v2.html" target="_blank" rel="noopener">查看流程圖</a><span id="member-status" class="badge">UAT 測試版</span></div>
+  </div></header>
+  <main class="shell">
+    <div class="intro"><p class="eyebrow">Kitchen Project / 廚房模擬</p><h1>開始你的廚房計畫</h1><p>你的廚房計畫，從簡單開始。</p><p class="intro-detail">選好廚具，拍一張照片。先看看這套模組放進你家會是什麼樣子。</p></div>
+    <ol id="steps" class="steps" aria-label="模擬步驟">
+      <li data-step="1"><b>01</b> 會員驗證</li><li data-step="2"><b>02</b> 選品與上傳</li>
+      <li data-step="3"><b>03</b> 模擬與改色</li><li data-step="4"><b>04</b> 查看商品</li>
+    </ol>
+    <div id="service-note" class="notice" hidden>請先在這台電腦以 ChatGPT 帳號登入 Codex，即可進行照片分析、出圖及改色。</div>
+    <div id="error" class="notice error" role="alert" hidden></div>
+    <div id="busy" class="notice pending" hidden></div>
+    <div id="completion-note" class="notice" role="status" hidden></div>
+
+    <section id="stage-1" class="panel stage" aria-labelledby="login-title">
+      <p class="eyebrow">01 / 會員驗證</p><h2 id="login-title" tabindex="-1">已完成 廚房計畫 會員註冊了嗎？</h2>
+      <p class="muted">測試版可用模擬會員進入，無須輸入帳號或密碼。</p>
+      <button id="sign-in" class="primary" type="button">以測試會員繼續 <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="stage-2" class="stage workspace" aria-label="選品與上傳" hidden>
+      <div class="panel">
+        <p class="eyebrow">02 / 選品與上傳</p><h2 tabindex="-1">選擇想放進廚房的模組</h2>
+        <p class="muted">選擇想模擬的廚具，單次可配置最多 4 件。</p>
+        <div id="filters" class="filters" aria-label="商品類型"></div>
+        <div id="products" class="products" aria-label="可選商品"></div>
+      </div>
+      <div class="panel upload-panel">
+        <h3>你的選擇 <span id="selected-count" class="count">0 件</span></h3>
+        <p id="empty-selection" class="muted">先選擇至少一件廚具。</p>
+        <ul id="selected" class="selection"></ul>
+        <div class="divider"></div>
+        <h3>上傳廚房實景照</h3>
+        <p class="muted small">請拍入配置區、地面和牆角。有舊廚具也可以上傳。</p>
+        <label id="upload-zone" class="upload-zone" for="photo">
+          <span class="upload-icon" aria-hidden="true">↑</span><strong id="upload-label">選擇照片</strong><span class="small">JPG、PNG、WebP · 上限 8 MB</span>
+        </label>
+        <input id="photo" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp">
+        <img id="upload-preview" class="upload-preview" alt="已上傳的廚房照片" hidden>
+        <label class="check"><input id="consent" type="checkbox">我同意將這張照片送交 OpenAI Codex 進行本次分析與模擬。</label>
+        <button id="analyze" type="button" class="primary full" disabled>分析廚房照片 <span aria-hidden="true">→</span></button>
+        <p class="estimate-note">分析初估約 20–90 秒，排隊時間另計。</p>
+      </div>
+    </section>
+
+    <section id="stage-3" class="stage" aria-label="模擬與改色" hidden>
+      <div id="configure" class="panel">
+        <p class="eyebrow">03 / 模擬設定</p><h2 tabindex="-1">確認照片與門板色</h2>
+        <div class="configure-grid">
+          <img id="configure-photo" alt="配置區原始照片">
+          <div>
+            <div id="report" class="notice"><strong id="scene"></strong><div id="scene-note"></div></div>
+            <label id="remove-row" class="check" hidden><input id="remove-existing" type="checkbox">移除配置區內要替換的現有廚具</label>
+            <label id="clutter-row" class="check" hidden><input id="clear-clutter" type="checkbox">清除配置區的可移動雜物</label>
+            <h3>選擇實售門板色</h3><div id="initial-colors" class="colors" role="group" aria-label="初始門板色"></div>
+            <div id="reference-preview" class="reference-preview" aria-label="本次使用的實品參考照"></div>
+            <details class="measure"><summary>補填可用牆寬（選填）</summary><p class="small muted">沿著想放廚具的牆面，量左右障礙物之間的淨寬。這次選品的標稱總寬為 <strong id="total-width"></strong> 公分。</p><label for="width">可用牆寬（公分）</label><input id="width" type="number" min="20" max="1500" step="0.1" inputmode="decimal" placeholder="例如 180"><p id="width-hint" class="small muted" aria-live="polite"></p></details>
+          </div>
+        </div>
+        <div class="actions"><button class="secondary" id="back-upload" type="button">返回選品與照片</button><button id="generate" class="primary" type="button">生成廚房模擬圖 <span aria-hidden="true">→</span></button></div>
+        <p class="estimate-note align-end">生成與外觀檢查初估約 3–8 分鐘，實際時間依照片與服務狀況調整。</p>
+      </div>
+
+      <div id="results" class="panel" hidden>
+        <p class="eyebrow">03 / 模擬結果</p><h2 id="results-title" tabindex="-1">你的廚房模擬</h2>
+        <p class="muted" id="result-note"></p>
+        <div class="comparison"><figure><img id="original" alt="原始廚房照片"><figcaption>原始照片</figcaption></figure><figure><img id="rendered" alt="AI 廚房模擬圖片"><figcaption id="result-caption">AI 模擬</figcaption></figure></div>
+        <details class="result-references"><summary>核對實品參考照</summary><div id="result-references" class="reference-preview"></div></details>
+        <div id="variants" class="filters variants" role="group" aria-label="已產出的版本"></div>
+        <h3>只換門板色</h3><p class="small muted">用初始模擬圖產出另一版，便於比較門板色。畫面顏色為示意。</p>
+        <div id="recolor-options" class="colors" role="group" aria-label="改色選項"></div>
+        <button id="recolor" type="button" class="secondary">生成門板改色版本</button>
+        <p class="estimate-note">改色與外觀檢查初估約 2–7 分鐘，排隊時間另計。</p>
+        <div class="actions"><button class="quiet" id="edit-plan" type="button">返回調整</button><button id="download" class="secondary" type="button">下載模擬圖</button><button id="shop" class="primary" type="button">查看這套廚具 <span aria-hidden="true">→</span></button></div>
+        <p id="download-note" class="small muted" role="status" hidden>已匯出含 Kitchen Project 品牌浮水印與 T&amp;C 字樣的圖片。</p>
+      </div>
+    </section>
+
+    <section id="stage-4" class="panel stage" aria-labelledby="shop-title" hidden>
+      <p class="eyebrow">04 / 查看商品</p><h2 id="shop-title" tabindex="-1">查看這套廚具</h2>
+      <p id="shop-intro" class="muted"></p><ul id="shop-list" class="shop-list"></ul>
+      <button id="back-result" type="button" class="secondary">返回模擬圖</button>
+    </section>
+    <footer><span>Kitchen Project 廚房計畫</span><span>AI 模擬示意 · UAT</span></footer>
+  </main>
+</body>
+</html>

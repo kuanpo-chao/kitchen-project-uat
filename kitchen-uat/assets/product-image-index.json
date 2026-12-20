@@ -1,0 +1,1044 @@
+{
+  "entries": [
+    {
+      "sku": "KP-PL-040",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-040-GN-front.jpg",
+          "sourceFilename": "KP-PL-040-GN-01-正視圖-01.jpg",
+          "sha256": "b20800c6bc194d5a1a09aad99f80741c2ca207400439f6d29ced1a3f43d9f9eb"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-040-GN-oblique.jpg",
+          "sourceFilename": "KP-PL-040-GN-02-斜側視圖-01.jpg",
+          "sha256": "2fe1be5c3a42444c983acc908c2c1d6a6f96009793c234fb607a92ac0dfec16a"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-040",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-040-RD-front.jpg",
+          "sourceFilename": "KP-PL-040-RD-01-正視圖-01.jpg",
+          "sha256": "331eb5eaac77943b9eb101bd91743768c91a5c80b5a84e73c0468b250ccd764f"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-040-RD-oblique.jpg",
+          "sourceFilename": "KP-PL-040-RD-02-斜側視圖-01.jpg",
+          "sha256": "94832c49ec9100a7e39a76298abdf7b93002297271fae0c06f88400f0b792f1f"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-040",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-040-BG-front.jpg",
+          "sourceFilename": "KP-PL-040-BG-01-正視圖-01.jpg",
+          "sha256": "1ef257e278d0c2c5b287d25886c1e866be12a877e80747abf7e9fe3bdf1a94b5"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-040-BG-oblique.jpg",
+          "sourceFilename": "KP-PL-040-BG-02-斜側視圖-01.jpg",
+          "sha256": "5143924bdbc99808443ba53d45d47c927f0863858538e097e331408cb80a0bda"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-040",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-040-BR-front.jpg",
+          "sourceFilename": "KP-PL-040-BR-01-正視圖-01.jpg",
+          "sha256": "db2c629c2f7ebded5ae8ed04f39e1e200349ab1c5434fdc99f52e64f8cad99c3"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-040-BR-oblique.jpg",
+          "sourceFilename": "KP-PL-040-BR-02-斜側視圖-01.jpg",
+          "sha256": "bea19a2168abca20c14fa792d48bbff04391ce766a96d6172fff1b3bcabbb7df"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-072",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-072-GN-front.jpg",
+          "sourceFilename": "KP-PL-072-GN-01-正視圖-01.jpg",
+          "sha256": "158d4325f7483798d9391474cc2cc5264b7875f3462c9fcb39f467e085bb0647"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-072-GN-oblique.jpg",
+          "sourceFilename": "KP-PL-072-GN-02-斜側視圖-01.jpg",
+          "sha256": "37eaa87b945518b6788ebf0f7ecc7df668a84e8e8c66790f8ba6048fa895d0c7"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-072",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-072-RD-front.jpg",
+          "sourceFilename": "KP-PL-072-RD-01-正視圖-01.jpg",
+          "sha256": "93f2a3c846158dc50a5bd2445e32b33d3038b48b20479f6902f561f9643955b5"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-072-RD-oblique.jpg",
+          "sourceFilename": "KP-PL-072-RD-02-斜側視圖-01.jpg",
+          "sha256": "006918db3a17a66fd0dd1171981ca3289704a8746781af69ae32261b2a699ef0"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-072",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-072-BG-front.jpg",
+          "sourceFilename": "KP-PL-072-BG-01-正視圖-01.jpg",
+          "sha256": "5cafc7f6cdb74f03a26acd40a0b7af12fe2f131cb071054cd9b30f3980d8bc6d"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-072-BG-oblique.jpg",
+          "sourceFilename": "KP-PL-072-BG-02-斜側視圖-01.jpg",
+          "sha256": "836f8ffd29c5c873f0c1a533ca861df6f43e3c20b8366b0d41530a3a0df8abc2"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-072",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-072-BR-front.jpg",
+          "sourceFilename": "KP-PL-072-BR-01-正視圖-01.jpg",
+          "sha256": "ed95737919a20c43f055cd8471dd77b862fef5fd17f31121bcd9f83577840744"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-072-BR-oblique.jpg",
+          "sourceFilename": "KP-PL-072-BR-02-斜側視圖-01.jpg",
+          "sha256": "5528a88d614c3b8f77683422f8e70fea6aa1195a3b64763ad67e8e5bbd576d60"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072-GN-front.jpg",
+          "sourceFilename": "KP-SK-072-GN-01-正視圖-01.jpg",
+          "sha256": "8347fe3e6f906f1a081531d40635f7f7ee686c69f27b9cefbcb866fc61e3be7b"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072-GN-oblique.jpg",
+          "sourceFilename": "KP-SK-072-GN-02-斜側視圖-01.jpg",
+          "sha256": "a97a03ae5448cee927c224e307e208ecac6cc84971372f87c13a36af0989a9a0"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072-RD-front.jpg",
+          "sourceFilename": "KP-SK-072-RD-01-正視圖-01.jpg",
+          "sha256": "73469fcd2efc8abbce6082c981a67d6d26ab17e504f8a855cf8dd9159c7ec6ce"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072-RD-oblique.jpg",
+          "sourceFilename": "KP-SK-072-RD-02-斜側視圖-01.jpg",
+          "sha256": "280a4ce108f2ef2be98b29616c796a70133a877f0281f086789ac09b45b4eaeb"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072-BG-front.jpg",
+          "sourceFilename": "KP-SK-072-BG-01-正視圖-01.jpg",
+          "sha256": "d730f1d592792d7bb41bf09cc78e748a85264f846fc0ffab592bf83da2035e2d"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072-BG-oblique.jpg",
+          "sourceFilename": "KP-SK-072-BG-02-斜側視圖-01.jpg",
+          "sha256": "c37fdb7f4995e2d8184fdc4d09479c27fa1c7068e209ea8fe2d22cddee5f9c33"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072-BR-front.jpg",
+          "sourceFilename": "KP-SK-072-BR-01-正視圖-01.jpg",
+          "sha256": "3cb3b5de229052e1a7fd7d3499826a482d183c23b28b805857d810eb3ac4111c"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072-BR-oblique.jpg",
+          "sourceFilename": "KP-SK-072-BR-02-斜側視圖-01.jpg",
+          "sha256": "087420ff9e1270daf0db11f7d0ddbdd19aef9759513bf5b9f88f3ea03811f9e1"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072S-L",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072S-L-GN-front.jpg",
+          "sourceFilename": "KP-SK-072S-L-GN-01-正視圖-01.jpg",
+          "sha256": "d0ea00e1a05f3ac942dfd833e52eee8b556d3ceb1ee7b2db7f4afb9eafca165f"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072S-L-GN-oblique.jpg",
+          "sourceFilename": "KP-SK-072S-L-GN-02-斜側視圖-01.jpg",
+          "sha256": "55fefe2066703b91702e8661cdb095c69371ceb4890c33aaf60a1c2fa1eaff86"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072S-L",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072S-L-RD-front.jpg",
+          "sourceFilename": "KP-SK-072S-L-RD-01-正視圖-01.jpg",
+          "sha256": "0ecaab7076b4f22ecc47ef45cc3d2ea30055dea503debf12e1509bc8654bbe34"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072S-L-RD-oblique.jpg",
+          "sourceFilename": "KP-SK-072S-L-RD-02-斜側視圖-01.jpg",
+          "sha256": "552e75198e87128ce241718cf22638340c349f5f177f11f8602cec78c50a60f6"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072S-L",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072S-L-BG-front.jpg",
+          "sourceFilename": "KP-SK-072S-L-BG-01-正視圖-01.jpg",
+          "sha256": "feb84ceeeb56356eeefafd0d0036d55022e98b60e71bf499b06c30f10f62d226"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072S-L-BG-oblique.jpg",
+          "sourceFilename": "KP-SK-072S-L-BG-02-斜側視圖-01.jpg",
+          "sha256": "ff8a5072c151e63b35f63092bcdb0404737347791a6a4849d4b41643c6e0de1f"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072S-L",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072S-L-BR-front.jpg",
+          "sourceFilename": "KP-SK-072S-L-BR-01-正視圖-01.jpg",
+          "sha256": "a83396fd8cb0227767cb9bdb7f7918461b6d6fe706b7b6f2b2b1ec8207229096"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072S-L-BR-oblique.jpg",
+          "sourceFilename": "KP-SK-072S-L-BR-02-斜側視圖-01.jpg",
+          "sha256": "78862e6aa8ae2ba150078ea5fb9712b246c672ea18837ae2c7d0dd2bf1b3f045"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072S-R",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072S-R-GN-front.jpg",
+          "sourceFilename": "KP-SK-072S-R-GN-01-正視圖-01.jpg",
+          "sha256": "334956bd6dc5529c90029142ab60512ea8d19bf07578fd585c34a52863875879"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072S-R-GN-oblique.jpg",
+          "sourceFilename": "KP-SK-072S-R-GN-02-斜側視圖-01.jpg",
+          "sha256": "834693148c61d07050cac1788d309aad63a1d8f83ecd4a15f8ea3bb0ed4b01c9"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072S-R",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072S-R-RD-front.jpg",
+          "sourceFilename": "KP-SK-072S-R-RD-01-正視圖-01.jpg",
+          "sha256": "02cf46911e9a6696991f9b130ca4dbe6fbf4567327cece3ef67951b425a6e882"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072S-R-RD-oblique.jpg",
+          "sourceFilename": "KP-SK-072S-R-RD-02-斜側視圖-01.jpg",
+          "sha256": "e15e69ae2e0d4ade0028d8411df207fa6d71ce9c57d8ad7a9eb5c8d72f5c5aa9"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072S-R",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072S-R-BG-front.jpg",
+          "sourceFilename": "KP-SK-072S-R-BG-01-正視圖-01.jpg",
+          "sha256": "b9ca354237f38fa812dba02aa69bdc4c17315b3751d011cd919dd5b80e91e0e6"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072S-R-BG-oblique.jpg",
+          "sourceFilename": "KP-SK-072S-R-BG-02-斜側視圖-01.jpg",
+          "sha256": "a98cbcdc46f74fbd9e7361e7316a9d88944c8fd2f25afe250e519a36d0856e8c"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-072S-R",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-072S-R-BR-front.jpg",
+          "sourceFilename": "KP-SK-072S-R-BR-01-正視圖-01.jpg",
+          "sha256": "0294c78414df0ae7d19259224868b8adc632998f6122ceec6ac0318e463b9251"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-072S-R-BR-oblique.jpg",
+          "sourceFilename": "KP-SK-072S-R-BR-02-斜側視圖-01.jpg",
+          "sha256": "aa5bb1b2ef4a034b89751c0a8e37fb0f326143de8f7cd88ba1d4525e5a1e41b7"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-100-L",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-100-L-GN-front.jpg",
+          "sourceFilename": "KP-SK-100-L-GN-01-正視圖-01.jpg",
+          "sha256": "5d31f823fa62c9f948134e7c86c784d54a60d64857fa6b67d8fa3d8eb58d6316"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-100-L-GN-oblique.jpg",
+          "sourceFilename": "KP-SK-100-L-GN-02-斜側視圖-01.jpg",
+          "sha256": "da434bc44830715f5466f4755688161fcc060b0bf062ff582d2906fa50832358"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-100-L",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-100-L-RD-front.jpg",
+          "sourceFilename": "KP-SK-100-L-RD-01-正視圖-01.jpg",
+          "sha256": "12fe87a99e739177d42a20c9e180576bf4579107ed5cb388ead9725b6ebfde9d"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-100-L-RD-oblique.jpg",
+          "sourceFilename": "KP-SK-100-L-RD-02-斜側視圖-01.jpg",
+          "sha256": "a36a87ddfa2c90d7e55dba0e560cd2b38bb027bf71364c851d41438b3a82038e"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-100-L",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-100-L-BG-front.jpg",
+          "sourceFilename": "KP-SK-100-L-BG-01-正視圖-01.jpg",
+          "sha256": "6571bb8f5739fa3305ac774faed30a6e71f623201df02fb94e32709266da0725"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-100-L-BG-oblique.jpg",
+          "sourceFilename": "KP-SK-100-L-BG-02-斜側視圖-01.jpg",
+          "sha256": "1f9536c5b7238af01ccbd0d773bdd7cd716b8f4279be592bc3360fa60f921919"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-100-L",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-100-L-BR-front.jpg",
+          "sourceFilename": "KP-SK-100-L-BR-01-正視圖-01.jpg",
+          "sha256": "cc4fc080cdf6e75eb6a86f31dfc1208c00ef1dc4b724f92d010b8b0369d93bef"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-100-L-BR-oblique.jpg",
+          "sourceFilename": "KP-SK-100-L-BR-02-斜側視圖-01.jpg",
+          "sha256": "f69f3f12b89129b50d9c7583cba009ba1ca8c1768b351621e8620b5e77a760e1"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-100-R",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-100-R-GN-front.jpg",
+          "sourceFilename": "KP-SK-100-R-GN-01-正視圖-01.jpg",
+          "sha256": "db345858b0a8e5e8ff5017d2f65f185365c4ba208e1847729e8594ed2ac4fdd6"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-100-R-GN-oblique.jpg",
+          "sourceFilename": "KP-SK-100-R-GN-02-斜側視圖-01.jpg",
+          "sha256": "73d2d8901c5377607e0aa8aff3dca22ce6190ea8281617e93697265cc6dfe7a9"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-100-R",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-100-R-RD-front.jpg",
+          "sourceFilename": "KP-SK-100-R-RD-01-正視圖-01.jpg",
+          "sha256": "e399c8e0624463d50fae51e1a16e0e3ea3dde711e4cd376a8fb8d45088b2c533"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-100-R-RD-oblique.jpg",
+          "sourceFilename": "KP-SK-100-R-RD-02-斜側視圖-01.jpg",
+          "sha256": "dc4305c3a15baf6148c8ee13406070707c9aaedbd91bffe0233e70c8e84a1311"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-100-R",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-100-R-BG-front.jpg",
+          "sourceFilename": "KP-SK-100-R-BG-01-正視圖-01.jpg",
+          "sha256": "ffa509a0e1d99fd2648895690af91821b59955d83218fc4676ca6d269efb8b86"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-100-R-BG-oblique.jpg",
+          "sourceFilename": "KP-SK-100-R-BG-02-斜側視圖-01.jpg",
+          "sha256": "2b19c515d7832df2b2460e4ecdf444102e75682b4570a9aa258e5a0ffecdf6b0"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-100-R",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-100-R-BR-front.jpg",
+          "sourceFilename": "KP-SK-100-R-BR-01-正視圖-01.jpg",
+          "sha256": "959fbf54e4a834b4d5379c755688fd795c19cc467f88de5022c4fa8b98d5d2ff"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-100-R-BR-oblique.jpg",
+          "sourceFilename": "KP-SK-100-R-BR-02-斜側視圖-01.jpg",
+          "sha256": "6ba22de34a52329ede7895f1a2c88d792175afc04b2358559d354f5ae6b09b70"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-L",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-L-GN-front.jpg",
+          "sourceFilename": "KP-SK-144-L-GN-01-正視圖-01.jpg",
+          "sha256": "550092eb951bf0eff8e68c91e31a0c03abeaf317270f668cec4f239f57e95652"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-L-GN-oblique.jpg",
+          "sourceFilename": "KP-SK-144-L-GN-02-斜側視圖-01.jpg",
+          "sha256": "5affdc36d3ce6f8d1820c2a16051eb5b9030f31d89ae929229790d99e05b2a85"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-L",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-L-RD-front.jpg",
+          "sourceFilename": "KP-SK-144-L-RD-01-正視圖-01.jpg",
+          "sha256": "03f3f982d3c668ddf9600891aa5019d1459130a14c90cd0163b4eea3ea2c0853"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-L-RD-oblique.jpg",
+          "sourceFilename": "KP-SK-144-L-RD-02-斜側視圖-01.jpg",
+          "sha256": "7fedcdb99aef5616431c5e98e7a382ddac9b610e59bff64010f05f47a635f292"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-L",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-L-BG-front.jpg",
+          "sourceFilename": "KP-SK-144-L-BG-01-正視圖-01.jpg",
+          "sha256": "4a20515b13bee31122ce377c12ef29338d131028781fed60779fc8faa0539905"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-L-BG-oblique.jpg",
+          "sourceFilename": "KP-SK-144-L-BG-02-斜側視圖-01.jpg",
+          "sha256": "37aa9876d9640f5851b7dbabd8f30b3f4be56f9e55711983956f59c4120182bb"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-L",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-L-BR-front.jpg",
+          "sourceFilename": "KP-SK-144-L-BR-01-正視圖-01.jpg",
+          "sha256": "804b664d83b0b50d37c9938c584a7497e7c449818375791a12cdb7132ceb5b1c"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-L-BR-oblique.jpg",
+          "sourceFilename": "KP-SK-144-L-BR-02-斜側視圖-01.jpg",
+          "sha256": "2135981ab478c033397a90cf6763464b940b414047dc157ff3d36da7aad34b09"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-R",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-R-GN-front.jpg",
+          "sourceFilename": "KP-SK-144-R-GN-01-正視圖-01.jpg",
+          "sha256": "9a61f2bea39d61c574eaadfcb0ed27c7cf242289d95d642968c2190820f21de4"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-R-GN-oblique.jpg",
+          "sourceFilename": "KP-SK-144-R-GN-02-斜側視圖-01.jpg",
+          "sha256": "8c599882272a54075d469a2bd0f55fb3c617695a8319d0580a2c17bbeef1ac77"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-R",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-R-RD-front.jpg",
+          "sourceFilename": "KP-SK-144-R-RD-01-正視圖-01.jpg",
+          "sha256": "97f478a40da251dc1bf2aacdc561f73a308cf10426c23deba67a9f8512880e11"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-R-RD-oblique.jpg",
+          "sourceFilename": "KP-SK-144-R-RD-02-斜側視圖-01.jpg",
+          "sha256": "2b1816362786d097eaa57c91ec006f73400146dcc4b8b91e4f99caf2734cd347"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-R",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-R-BG-front.jpg",
+          "sourceFilename": "KP-SK-144-R-BG-01-正視圖-01.jpg",
+          "sha256": "e42b44706d20fdbd4c3600d4dce33858fc86c5d2fec255f52d830ff331002f15"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-R-BG-oblique.jpg",
+          "sourceFilename": "KP-SK-144-R-BG-02-斜側視圖-01.jpg",
+          "sha256": "e1540296d7c8ff7888d3146b91c82272d00d81c40c90b058848eabf7fb7ca149"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-R",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-R-BR-front.jpg",
+          "sourceFilename": "KP-SK-144-R-BR-01-正視圖-01.jpg",
+          "sha256": "bb01eff7fd1019942480fb8492a7ae216ebfdd1a601725310e769f4512c835ed"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-R-BR-oblique.jpg",
+          "sourceFilename": "KP-SK-144-R-BR-02-斜側視圖-01.jpg",
+          "sha256": "d9148da3e0f88bfbecd100883f6c74323e10c309d188f75c8fca846a25952036"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-M",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-M-GN-front.jpg",
+          "sourceFilename": "KP-SK-144-M-GN-01-正視圖-01.jpg",
+          "sha256": "95efab9ad3042a0080164ece2a9b7e11b714ca7c07d7f9ca7531c5eb484566a9"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-M-GN-oblique.jpg",
+          "sourceFilename": "KP-SK-144-M-GN-02-斜側視圖-01.jpg",
+          "sha256": "9a0e00668b52c37389b48ef5855a11e7e479148109dbd9dde3fd0afb2711345a"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-M",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-M-RD-front.jpg",
+          "sourceFilename": "KP-SK-144-M-RD-01-正視圖-01.jpg",
+          "sha256": "66c751caaa95c99921452c4b0bb76f1c2369c1c26577c0214e274acd350dfa2a"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-M-RD-oblique.jpg",
+          "sourceFilename": "KP-SK-144-M-RD-02-斜側視圖-01.jpg",
+          "sha256": "4f2f25ce578cec26e901a4c8d2eb69b6339210bd8166192763651b17c85d8834"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-M",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-M-BG-front.jpg",
+          "sourceFilename": "KP-SK-144-M-BG-01-正視圖-01.jpg",
+          "sha256": "5b1a9d2b4fe3046daf76cb11d496ce9a48f441b03e36874f4c61d28aaaf1958d"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-M-BG-oblique.jpg",
+          "sourceFilename": "KP-SK-144-M-BG-02-斜側視圖-01.jpg",
+          "sha256": "3a5d37dcecabcfd623016f4d4beb68f6563cfe891825bed083c4b8404a9cb5e7"
+        }
+      ]
+    },
+    {
+      "sku": "KP-SK-144-M",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-SK-144-M-BR-front.jpg",
+          "sourceFilename": "KP-SK-144-M-BR-01-正視圖-01.jpg",
+          "sha256": "0a9b08a6ded5d360563a82235ff9ed60d4b80420e3552d3fe88bebd874ad313e"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-SK-144-M-BR-oblique.jpg",
+          "sourceFilename": "KP-SK-144-M-BR-02-斜側視圖-01.jpg",
+          "sha256": "63258d834e09ced7059da021464d15565912b57fe467bea04a65e4c4c0374271"
+        }
+      ]
+    },
+    {
+      "sku": "KP-ST-072",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-ST-072-GN-front.jpg",
+          "sourceFilename": "KP-ST-072-GN-01-正視圖-01.jpg",
+          "sha256": "f118991157130e07ca21a55a1401a553a78eed83280da3bc2e9609727fcc41a6"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-ST-072-GN-oblique.jpg",
+          "sourceFilename": "KP-ST-072-GN-02-斜側視圖-01.jpg",
+          "sha256": "8db33b2fedaa94f43ee3a46e7e48b1ed6ec412eab83a05ba62ce2b145379f865"
+        }
+      ]
+    },
+    {
+      "sku": "KP-ST-072",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-ST-072-RD-front.jpg",
+          "sourceFilename": "KP-ST-072-RD-01-正視圖-01.jpg",
+          "sha256": "0209a0d47ab8be4cee050d59029242e6a60265e40a9d7f4b72cd9dcb58dd4618"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-ST-072-RD-oblique.jpg",
+          "sourceFilename": "KP-ST-072-RD-02-斜側視圖-01.jpg",
+          "sha256": "39f631eb3a6836b49870ce0ba4b1be39d30baec1c9174192aeacfccf4003787b"
+        }
+      ]
+    },
+    {
+      "sku": "KP-ST-072",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-ST-072-BG-front.jpg",
+          "sourceFilename": "KP-ST-072-BG-01-正視圖-01.jpg",
+          "sha256": "0958a0cbc43aca46aafb268e2d5f558706da599c280a4168a13b460f4f96b0ad"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-ST-072-BG-oblique.jpg",
+          "sourceFilename": "KP-ST-072-BG-02-斜側視圖-01.jpg",
+          "sha256": "c003ae20453c1b8ed871f44a48bf28a16ab19ded7967c77d9e7c048023f47461"
+        }
+      ]
+    },
+    {
+      "sku": "KP-ST-072",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-ST-072-BR-front.jpg",
+          "sourceFilename": "KP-ST-072-BR-01-正視圖-01.jpg",
+          "sha256": "cb729006b01dbd9f8450edff9f5e1e7c9d790c910b350159b8c144af85a88f5f"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-ST-072-BR-oblique.jpg",
+          "sourceFilename": "KP-ST-072-BR-02-斜側視圖-01.jpg",
+          "sha256": "f0c3e0398be980ebacee127bcc78a97867094f310c8f723d479674805145fed8"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GS-016",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GS-016-GN-front.jpg",
+          "sourceFilename": "KP-GS-016-GN-01-正視圖-01.jpg",
+          "sha256": "bc670d41d537dd3415e581fc929b95604b23f83459083aa7c75c8f57fbd04cf4"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GS-016-GN-oblique.jpg",
+          "sourceFilename": "KP-GS-016-GN-02-斜側視圖-01.jpg",
+          "sha256": "72b2930c7adad09e93fe5779d7c5b7607ce724a7e9c8588000b365a7c290fdd1"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GS-016",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GS-016-RD-front.jpg",
+          "sourceFilename": "KP-GS-016-RD-01-正視圖-01.jpg",
+          "sha256": "57ca239aa524f49ba2d1cd68b70980ab5bcc2f09e0e99408e994fd141ce5ccbb"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GS-016-RD-oblique.jpg",
+          "sourceFilename": "KP-GS-016-RD-02-斜側視圖-01.jpg",
+          "sha256": "e978053937f2e596265a2cf3be684eef159e8998cd5a0e3ca838ee642e2513e2"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GS-016",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GS-016-BG-front.jpg",
+          "sourceFilename": "KP-GS-016-BG-01-正視圖-01.jpg",
+          "sha256": "e0e9bf939ec971eadc4ed2b59ae0e9c37e5ce44fd532260e5669b6bc29169de3"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GS-016-BG-oblique.jpg",
+          "sourceFilename": "KP-GS-016-BG-02-斜側視圖-01.jpg",
+          "sha256": "2f99059f833fc4d69bcb5676d5f6433ffddea1d696b3310a2c91d59b258b9d89"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GS-016",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GS-016-BR-front.jpg",
+          "sourceFilename": "KP-GS-016-BR-01-正視圖-01.jpg",
+          "sha256": "c56e3c801db86c3c34caaa136f55e74f69a8a96229a5fe00d7ea6abdc93abd01"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GS-016-BR-oblique.jpg",
+          "sourceFilename": "KP-GS-016-BR-02-斜側視圖-01.jpg",
+          "sha256": "2f6c58608bb26e2a95ad8d10fe592449e22b9789f76be1d01ddc6dde46d96280"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GS-020",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GS-020-GN-front.jpg",
+          "sourceFilename": "KP-GS-020-GN-01-正視圖-01.jpg",
+          "sha256": "ec0b8927aab5b52155b24a6b0a97e437b83d9716fea88baab6f83bc7a41c5c41"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GS-020-GN-oblique.jpg",
+          "sourceFilename": "KP-GS-020-GN-02-斜側視圖-01.jpg",
+          "sha256": "dc5085bda6a228ee5f0c4979c1a37928f5fca125c24416962d8dc3a1a34aaa13"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GS-020",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GS-020-RD-front.jpg",
+          "sourceFilename": "KP-GS-020-RD-01-正視圖-01.jpg",
+          "sha256": "4f50bae1d89389181d7abde05f00e812a2857264dcd3b12d1ef8a29e835f6d5f"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GS-020-RD-oblique.jpg",
+          "sourceFilename": "KP-GS-020-RD-02-斜側視圖-01.jpg",
+          "sha256": "8ad421c802503d0eb92022564647923cffc7544aa3ed813e09e5b251afc1ffbb"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GS-020",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GS-020-BG-front.jpg",
+          "sourceFilename": "KP-GS-020-BG-01-正視圖-01.jpg",
+          "sha256": "15cda709b987b44cc00502fadb963ac14ec8c28d8532c24c7cbff83eec782d45"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GS-020-BG-oblique.jpg",
+          "sourceFilename": "KP-GS-020-BG-02-斜側視圖-01.jpg",
+          "sha256": "3aa988231ed34408d0d9c5d2d13413611cae8fed0afd15cb433ed1b414df2a14"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GS-020",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GS-020-BR-front.jpg",
+          "sourceFilename": "KP-GS-020-BR-01-正視圖-01.jpg",
+          "sha256": "87a52fb446f6073ced6e5e727db6a5d5330f26078e68db462c2b8a578b56d52b"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GS-020-BR-oblique.jpg",
+          "sourceFilename": "KP-GS-020-BR-02-斜側視圖-01.jpg",
+          "sha256": "7760b18bd4f72f43c6f6e45c67accb41d08a8f7c0984fe0204d96c5461301c3b"
+        }
+      ]
+    },
+    {
+      "sku": "KP-CT-071",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-CT-071-GN-front.jpg",
+          "sourceFilename": "KP-CT-071-GN-01-正視圖-01.jpg",
+          "sha256": "4f7d61983e0779401f6895cefb471582aef5ff1c8ade106a1051c4a4accd2ad1"
+        }
+      ]
+    },
+    {
+      "sku": "KP-CT-071",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-CT-071-RD-front.jpg",
+          "sourceFilename": "KP-CT-071-RD-01-正視圖-01.jpg",
+          "sha256": "7cb2085937b843d0e9d0271e7e4e66da2b9d1f79ff1c4a1558298d245a44d525"
+        }
+      ]
+    },
+    {
+      "sku": "KP-CT-071",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-CT-071-BG-front.jpg",
+          "sourceFilename": "KP-CT-071-BG-01-正視圖-01.jpg",
+          "sha256": "232fb33409cda4087ef18566f80d79d10a5b0e410e074b8251a1f65d6ee9eb7d"
+        }
+      ]
+    },
+    {
+      "sku": "KP-CT-071",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-CT-071-BR-front.jpg",
+          "sourceFilename": "KP-CT-071-BR-01-正視圖-01.jpg",
+          "sha256": "bc01e70caf1dd5817da831aaa9fe1814348fdd72542e7eeaa9041bfd08b9bd2d"
+        }
+      ]
+    }
+  ]
+}

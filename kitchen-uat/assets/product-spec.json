@@ -1,0 +1,295 @@
+{
+  "source": "https://docs.google.com/spreadsheets/d/1Z2YblmYJIE40TM4ox12bP2rI2VaqiI6T3fcOQJ-c83Y/edit",
+  "readAt": "2026-12-08",
+  "models": [
+    {
+      "name": "40cm 平台",
+      "type": "平台",
+      "sku": "KP-PL-040"
+    },
+    {
+      "name": "72cm 平台",
+      "type": "平台",
+      "sku": "KP-PL-072"
+    },
+    {
+      "name": "100cm 平台",
+      "type": "平台",
+      "sku": "KP-PL-100"
+    },
+    {
+      "name": "144cm 平台",
+      "type": "平台",
+      "sku": "KP-PL-144"
+    },
+    {
+      "name": "72cm 洗台",
+      "type": "洗台",
+      "sku": "KP-SK-072"
+    },
+    {
+      "name": "72cm 洗台（小水槽）（左）",
+      "type": "洗台",
+      "sku": "KP-SK-072S-L"
+    },
+    {
+      "name": "72cm 洗台（小水槽）（右）",
+      "type": "洗台",
+      "sku": "KP-SK-072S-R"
+    },
+    {
+      "name": "100cm 洗台（左）",
+      "type": "洗台",
+      "sku": "KP-SK-100-L"
+    },
+    {
+      "name": "100cm 洗台（右）",
+      "type": "洗台",
+      "sku": "KP-SK-100-R"
+    },
+    {
+      "name": "144cm 洗台（左）",
+      "type": "洗台",
+      "sku": "KP-SK-144-L"
+    },
+    {
+      "name": "144cm 洗台（右）",
+      "type": "洗台",
+      "sku": "KP-SK-144-R"
+    },
+    {
+      "name": "144cm 洗台（中）",
+      "type": "洗台",
+      "sku": "KP-SK-144-M"
+    },
+    {
+      "name": "72cm 爐台",
+      "type": "爐台",
+      "sku": "KP-ST-072"
+    },
+    {
+      "name": "72cm 嵌爐",
+      "type": "嵌爐",
+      "sku": "KP-EB-072"
+    },
+    {
+      "name": "16kg 瓦斯箱",
+      "type": "瓦斯箱",
+      "sku": "KP-GS-016"
+    },
+    {
+      "name": "20kg 瓦斯箱",
+      "type": "瓦斯箱",
+      "sku": "KP-GS-020"
+    },
+    {
+      "name": "71cm 角台",
+      "type": "角台",
+      "sku": "KP-CT-071"
+    },
+    {
+      "name": "40cm 吊櫃",
+      "type": "吊櫃",
+      "sku": "KP-WC-040"
+    },
+    {
+      "name": "72cm 吊櫃",
+      "type": "吊櫃",
+      "sku": "KP-WC-072"
+    },
+    {
+      "name": "100cm 吊櫃",
+      "type": "吊櫃",
+      "sku": "KP-WC-100"
+    },
+    {
+      "name": "72cm 機罩",
+      "type": "機罩",
+      "sku": "KP-HD-072"
+    },
+    {
+      "name": "80cm 機罩",
+      "type": "機罩",
+      "sku": "KP-HD-080"
+    },
+    {
+      "name": "90cm 機罩",
+      "type": "機罩",
+      "sku": "KP-HD-090"
+    }
+  ],
+  "dimensions": [
+    {
+      "sku": "KP-PL-040",
+      "name": "40cm 平台",
+      "width": 40,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-PL-072",
+      "name": "72cm 平台",
+      "width": 72,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-PL-100",
+      "name": "100cm 平台",
+      "width": 100,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-PL-144",
+      "name": "144cm 平台",
+      "width": 144,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-ST-072",
+      "name": "72cm 爐台",
+      "width": 72,
+      "height": 65,
+      "depth": 56
+    },
+    {
+      "sku": "KP-EB-072",
+      "name": "72cm 嵌爐",
+      "width": 72,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-SK-072S-L",
+      "name": "72cm 洗台（小水槽）（左）",
+      "width": 72,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-SK-072S-R",
+      "name": "72cm 洗台（小水槽）（右）",
+      "width": 72,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-SK-100-L",
+      "name": "100cm 洗台（左）",
+      "width": 100,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-SK-100-R",
+      "name": "100cm 洗台（右）",
+      "width": 100,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-SK-144-L",
+      "name": "144cm 洗台（左）",
+      "width": 144,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-SK-144-M",
+      "name": "144cm 洗台（中）",
+      "width": 144,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-SK-144-R",
+      "name": "144cm 洗台（右）",
+      "width": 144,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-GS-020",
+      "name": "20kg 瓦斯箱",
+      "width": 40,
+      "height": 99,
+      "depth": 56
+    },
+    {
+      "sku": "KP-GS-016",
+      "name": "16kg 瓦斯箱",
+      "width": 40,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-CT-071",
+      "name": "71cm 角台",
+      "width": 71,
+      "height": 88,
+      "depth": 56
+    },
+    {
+      "sku": "KP-WC-100",
+      "name": "100cm 吊櫃",
+      "width": 100,
+      "height": 60,
+      "depth": 35
+    },
+    {
+      "sku": "KP-WC-72",
+      "name": "72cm 吊櫃",
+      "width": 72,
+      "height": 60,
+      "depth": 35
+    },
+    {
+      "sku": "KP-WC-40",
+      "name": "40cm 吊櫃",
+      "width": 40,
+      "height": 60,
+      "depth": 35
+    },
+    {
+      "sku": "KP-HD-072",
+      "name": "72cm 機罩",
+      "width": 72,
+      "height": 40,
+      "depth": 35
+    },
+    {
+      "sku": "KP-HD-080",
+      "name": "80cm 機罩",
+      "width": 80,
+      "height": 40,
+      "depth": 35
+    },
+    {
+      "sku": "KP-HD-090",
+      "name": "90cm 機罩",
+      "width": 90,
+      "height": 40,
+      "depth": 35
+    }
+  ],
+  "colors": [
+    {
+      "name": "茄芷紅",
+      "code": "RD"
+    },
+    {
+      "name": "茄芷綠",
+      "code": "GN"
+    },
+    {
+      "name": "枕木咖",
+      "code": "BR"
+    },
+    {
+      "name": "蜜豆奶",
+      "code": "BG"
+    }
+  ]
+}
