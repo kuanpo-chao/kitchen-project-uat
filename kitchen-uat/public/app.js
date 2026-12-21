@@ -1,6 +1,6 @@
 import { apiOrigin } from './api-config.js';
+import { createApiClient } from './api-client.js';
 const $ = id => document.getElementById(id);
-let sessionToken = '';
 const selected = new Map();
 const variants = new Map();
 const stages = [...document.querySelectorAll('.stage')];
@@ -17,21 +17,41 @@ let baseColor = '';
 let measuredWidth = null;
 let busy = false;
 
-async function api(path, data) {
-  const options = data === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) };
-  if (sessionToken) options.headers = { ...options.headers, Authorization: `Bearer ${sessionToken}` };
-  if (apiOrigin) options.credentials = 'omit';
-  let response;
-  try { response = await fetch(`${apiOrigin}/api/${path}`, options); }
-  catch { throw new Error('模擬服務目前無法連線，請稍後再試或通知展示管理者。'); }
-  const value = await response.json();
-  if (!response.ok) throw new Error(value.error || '目前無法完成，請重試。');
-  if (value.sessionToken) sessionToken = value.sessionToken;
-  return value;
+let reconnecting = false;
+const api = createApiClient({ origin: apiOrigin, onReconnect: active => { reconnecting = active; } });
+
+async function recoverConnection(error) {
+  message();
+  $('error').hidden = false;
+  const retry = button('重新連線', 'secondary', () => { message(); resolve(); });
+  let resolve;
+  const waiting = new Promise(done => { resolve = done; });
+  $('error').replaceChildren(node('p', '', error.message), retry);
+  await waiting;
+}
+
+async function readJob(path) {
+  for (;;) {
+    try { return await api(path); }
+    catch (error) {
+      if (!error.retryable) throw error;
+      await recoverConnection(error);
+    }
+  }
 }
 
 async function aiJob(path, data, runningMessage) {
-  const { id } = await api(path, data);
+  const requestId = crypto.randomUUID();
+  let submitted;
+  try { submitted = await api(path, { ...data, requestId }); }
+  catch (error) {
+    if (!error.retryable) throw error;
+    await recoverConnection(error);
+    const status = await readJob('session');
+    if (status.activeJob?.requestId !== requestId) throw new Error('服務已恢復，但未找到這次送出的任務。請重新送出。');
+    submitted = status.activeJob;
+  }
+  const { id } = submitted;
   let timing;
   const receivedAt = Date.now();
   const visual = node('img', 'processing-mark');
@@ -54,6 +74,7 @@ async function aiJob(path, data, runningMessage) {
   const duration = seconds => seconds < 60 ? `${seconds} 秒`
     : `${Math.floor(seconds / 60)} 分${seconds % 60 ? ` ${seconds % 60} 秒` : '鐘'}`;
   const tick = () => {
+    if (reconnecting) { clock.textContent = '連線短暫中斷，正在重新取得進度。後端仍會繼續處理，請保留頁面。'; return; }
     const elapsed = Math.max(0, Math.floor((Date.now() - (timing?.startedAt || receivedAt)) / 1000));
     if (!timing?.startedAt) {
       clock.textContent = `已等待 ${duration(elapsed)}${timing?.queueAhead ? ` · 前方 ${timing.queueAhead} 筆任務` : ''}，開始處理後顯示預估時間。`;
@@ -72,7 +93,7 @@ async function aiJob(path, data, runningMessage) {
   const labels = { queued: '已送出，正在排隊', preparing: '正在核對實品參考照片', analyzing: '正在辨識廚房與配置區', generating: runningMessage, verifying: '正在檢查生成圖片的外觀一致性' };
   try {
     for (;;) {
-      const result = await api(`jobs/${id}`);
+      const result = await readJob(`jobs/${id}`);
       if (result.status === 'completed') {
         $('completion-note').textContent = path === 'analyze' ? '照片分析完成。' : '圖片已完成，外觀一致性檢查已通過。';
         $('completion-note').hidden = false;

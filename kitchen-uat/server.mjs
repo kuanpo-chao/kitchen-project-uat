@@ -12,6 +12,7 @@ const files = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/api-config.js', ['api-config.js', 'text/javascript; charset=utf-8']],
+  ['/api-client.js', ['api-client.js', 'text/javascript; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/brand/logo-horizontal.svg', ['brand/logo-horizontal.svg', 'image/svg+xml']],
   ['/brand/favicon.svg', ['brand/favicon.svg', 'image/svg+xml']],
@@ -26,6 +27,11 @@ const sessionAge = 8 * 60 * 60 * 1000;
 
 function fail(status, message) {
   throw Object.assign(new Error(message), { status });
+}
+
+function designKey(input) {
+  const { requestId, ...settings } = input;
+  return createHash('sha256').update(JSON.stringify(settings)).digest('hex');
 }
 
 function json(response, status, data, headers = {}) {
@@ -218,7 +224,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
       width === null ? 'Absolute room measurements are unknown. Use visually plausible scale.' : `The user measured a ${width} cm available span. The nominal total module width is ${total} cm.`,
       ...references.map((reference, index) => `Input image ${index + 2} is ${reference.sku}, ${reference.color}, ${reference.view} view. Two views of one SKU depict the SAME module. Insert exactly the quantity specified in the module list. Use the product shape, material, pattern and hardware from these images.`),
       'Preserve the small physical brand emblem attached to the product. Do not copy the floating corner watermark or the white studio background from reference photos into the room.',
-      session.qualityFeedback?.key === createHash('sha256').update(JSON.stringify(input)).digest('hex')
+      session.qualityFeedback?.key === designKey(input)
         ? `The previous attempt with these same settings failed visual review. Correct this specific defect while continuing to follow the original product photos: ${session.qualityFeedback.note}` : '',
     ].join('\n');
     const result = await edit(image, prompt, references, job);
@@ -264,7 +270,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
         || /(?:^|;\s*)kp_uat=([a-f0-9-]+)(?:;|$)/.exec(request.headers.cookie || '')?.[1];
       const existing = sessions.get(id);
       const session = existing?.expires > now ? existing : null;
-      if (request.method === 'GET' && path === '/api/session') return json(response, 200, { member: !!session, aiReady: await worker.ready(), provider: 'codex' });
+      if (request.method === 'GET' && path === '/api/session') return json(response, 200, { member: !!session, aiReady: await worker.ready(), provider: 'codex', ...(session?.job ? { activeJob: { id: session.job.id, requestId: session.job.requestId } } : {}) });
       if (request.method === 'GET' && path === '/api/catalog') return json(response, 200, {
         products: products.map(product => ({ ...product,
           image: productImageUrl(product.sku, 'green'),
@@ -297,7 +303,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
       const input = await body(request);
       if (['queued', 'running'].includes(session.job?.status)) fail(409, '上一筆任務仍在處理，請稍候。');
       if (pending >= 4) fail(429, '目前排隊任務已滿，請稍後重試。');
-      const job = { id: randomUUID(), status: 'queued', phase: 'queued', queuedAt: now, estimateSeconds: estimates[path] };
+      const job = { id: randomUUID(), requestId: typeof input.requestId === 'string' && /^[a-f0-9-]{36}$/.test(input.requestId) ? input.requestId : null, status: 'queued', phase: 'queued', queuedAt: now, estimateSeconds: estimates[path] };
       session.job = job;
       pending++;
       queue = queue.then(async () => {
@@ -314,7 +320,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
           job.code = error.status || 500;
           job.error = error.status ? error.message : '處理失敗，請重試。';
           if (job.qualityFeedback && path === '/api/render') session.qualityFeedback = {
-            key: createHash('sha256').update(JSON.stringify(input)).digest('hex'), note: job.qualityFeedback,
+            key: designKey(input), note: job.qualityFeedback,
           };
           if (!error.status) console.error(error.name, error.code || '');
         } finally {
