@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { request as httpRequest } from 'node:http';
 import { test } from 'node:test';
 import { createUatServer } from './server.mjs';
 import { productViews, readProductImage } from './product-images.mjs';
@@ -7,6 +8,23 @@ import { productViews, readProductImage } from './product-images.mjs';
 const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=';
 const image = `data:image/png;base64,${png}`;
 const renderedImage = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWP4XKAIAAPeAYVBDsdhAAAAAElFTkSuQmCC';
+
+test('public demo accepts only its configured HTTPS origin and issues secure cookies', async t => {
+  const { url } = await session(t, { publicOrigin: 'https://demo.example.com', worker: { ready: async () => true } });
+  const send = (host, origin) => new Promise((resolve, reject) => {
+    const req = httpRequest(`${url}/api/sign-in`, { method: 'POST', headers: { Host: host, Origin: origin } }, res => {
+      res.resume(); res.on('end', () => resolve({ status: res.statusCode, cookie: res.headers['set-cookie']?.[0] }));
+    });
+    req.on('error', reject); req.end();
+  });
+  const allowed = await send('demo.example.com', 'https://demo.example.com');
+  assert.equal(allowed.status, 200);
+  assert.match(allowed.cookie, /; Secure/);
+  assert.equal((await send('demo.example.com', 'http://demo.example.com')).status, 403);
+  assert.equal((await send('demo.example.com', 'https://untrusted.example')).status, 403);
+  assert.equal((await send('untrusted.example', 'https://untrusted.example')).status, 403);
+  assert.throws(() => createUatServer({ publicOrigin: 'http://demo.example.com' }));
+});
 
 async function session(t, options) {
   const server = createUatServer(options).listen(0, '127.0.0.1');

@@ -109,7 +109,11 @@ const qualitySchema = {
 };
 const estimates = { '/api/analyze': [20, 90], '/api/render': [180, 480], '/api/recolor': [120, 420] };
 
-export function createUatServer({ worker = createCodexWorker(), readReference = readProductImage } = {}) {
+export function createUatServer({ worker = createCodexWorker(), readReference = readProductImage, publicOrigin = process.env.UAT_PUBLIC_ORIGIN } = {}) {
+  const publicUrl = publicOrigin ? new URL(publicOrigin) : null;
+  if (publicUrl && (publicUrl.protocol !== 'https:' || publicUrl.origin !== publicOrigin || publicUrl.username || publicUrl.password)) {
+    throw new Error('UAT_PUBLIC_ORIGIN 必須是完整 HTTPS 來源，不含路徑。');
+  }
   const sessions = new Map();
   let queue = Promise.resolve();
   let pending = 0;
@@ -228,7 +232,8 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
     response.setHeader('Referrer-Policy', 'no-referrer');
     response.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob: https://static.wixstatic.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
     try {
-      if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(request.headers.host || '')) fail(403, '請使用本機 UAT 網址。');
+      const isPublic = !!publicUrl && request.headers.host === publicUrl.host;
+      if (!isPublic && !/^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(request.headers.host || '')) fail(403, '請使用指定的 UAT 網址。');
       const { pathname: path } = new URL(request.url, 'http://localhost');
       if (request.method === 'GET' && path.startsWith('/api/product-image/')) {
         const match = /^\/api\/product-image\/([A-Z0-9-]+)\/(green|red|beige|brown)\/(front|oblique)$/.exec(path);
@@ -268,14 +273,14 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
         }, ...job.result });
       }
       if (request.method !== 'POST' || !['/api/sign-in', '/api/analyze', '/api/render', '/api/recolor'].includes(path)) fail(404, '找不到這個頁面。');
-      if (request.headers.origin !== `http://${request.headers.host}`) fail(403, '請從本機測試頁送出請求。');
+      if (request.headers.origin !== (isPublic ? publicUrl.origin : `http://${request.headers.host}`)) fail(403, '請從指定的測試頁送出請求。');
       if (path === '/api/sign-in') {
         for (const [key, value] of sessions) if (value.expires <= now) sessions.delete(key);
         if (session) return json(response, 200, { member: true });
         if (sessions.size >= 100) fail(429, '測試工作階段已滿，請稍後再試。');
         const member = randomUUID();
         sessions.set(member, { expires: now + sessionAge });
-        return json(response, 200, { member: true }, { 'Set-Cookie': `kp_uat=${member}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${sessionAge / 1000}` });
+        return json(response, 200, { member: true }, { 'Set-Cookie': `kp_uat=${member}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${sessionAge / 1000}${isPublic ? '; Secure' : ''}` });
       }
       if (!session) fail(401, '請先登入 UAT 測試會員。');
       const input = await body(request);
