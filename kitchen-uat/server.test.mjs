@@ -90,6 +90,7 @@ test('live UAT routes validate membership, photo inspection, rendering, recolor 
   assert.equal(products.find(product => product.sku === 'KP-ST-072').height, 65);
   assert.ok(products.find(product => product.sku === 'KP-SK-072S-R').images.beige);
   assert.ok(products.find(product => product.sku === 'KP-PL-100').images.green);
+  assert.equal(products.find(product => product.sku === 'KP-SK-072').ready, true);
   assert.equal((await call('/api/analyze', { image, consent: true })).status, 401);
   assert.equal((await call('/api/sign-in', {}, 'https://example.com')).status, 403);
   assert.equal((await call('/api/sign-in', {})).status, 200);
@@ -167,7 +168,6 @@ test('exact model and color images are required and read from the verified local
   const input = { image, color: 'green', width: null, items: [{ sku: 'KP-WC-040', quantity: 1 }] };
   assert.equal((await call('/api/render', input)).status, 422);
   assert.equal((await call('/api/render', { ...input, items: [{ sku: 'KP-SK-072-S0', quantity: 1 }] })).status, 400);
-  assert.equal((await call('/api/render', { ...input, items: [{ sku: 'KP-SK-072', quantity: 1 }] })).status, 422);
   assert.equal(edits, 0);
   const front = productViews('KP-SK-100-R', 'beige')[0];
   assert.match(front.sourceFilename, /^KP-SK-100-R-BG-01-/);

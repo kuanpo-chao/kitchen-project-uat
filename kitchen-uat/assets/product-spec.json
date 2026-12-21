@@ -1,6 +1,12 @@
 {
   "source": "https://docs.google.com/spreadsheets/d/1Z2YblmYJIE40TM4ox12bP2rI2VaqiI6T3fcOQJ-c83Y/edit",
   "readAt": "2026-12-08",
+  "localUpdates": {
+    "readAt": "2026-12-21",
+    "KP-SK-072": "Dimensions verified from Product Images_20261218/LOGO實貼加浮水印版/KP-SK-072/KP-SK-072_尺寸標示圖.jpg; 720mm width, 880mm total height, 560mm depth.",
+    "KP-GC-016": "Final model name verified from the current official product page; existing GS URL retained.",
+    "KP-GC-020": "Final model name confirmed by owner; existing GS URL retained."
+  },
   "models": [
     {
       "name": "40cm 平台",
@@ -119,6 +125,13 @@
     }
   ],
   "dimensions": [
+    {
+      "sku": "KP-SK-072",
+      "name": "72cm 洗台",
+      "width": 72,
+      "height": 88,
+      "depth": 56
+    },
     {
       "sku": "KP-PL-040",
       "name": "40cm 平台",
