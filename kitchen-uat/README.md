@@ -19,6 +19,9 @@ Kitchen Project 廚房計畫的本機驗收網頁。需要 Node.js 22 以上。�
 
 ## Wix 接線範圍
 
+- 2026-12-21 更新：產品圖片使用使用者提供的 `Product Images_20261218/LOGO實貼加浮水印版` 最終素材，含商品實體標誌與品牌浮水印。共 68 個配色、132 張正式正視及斜側參考 PNG；角台僅有正視圖。16kg 瓦斯箱依官網核對改為 KP-GC-016，20kg 依使用者確認改為 KP-GC-020，商品頁保留官網既有 GS 路徑。雲端來源試算表未被修改。
+- 公開操作介面為 https://kuanpo-chao.github.io/kitchen-project-uat/ ，不發布流程圖頁面或檔案。GitHub Pages 僅託管介面，AI 仍由本機 Codex 執行。
+
 - `assets/product-spec.json` 是 2026-12-08 唯讀取得的「Kitchen Project_產品規範」快照，包含 23 個產品型號及四款實售色。BG 的正式色名為蜜豆奶。KP-SK-072 在尺寸表中尚缺尺寸，因此目前顯示待確認。`catalog.mjs` 保留已核對的 Wix 商品頁路徑，新型號缺少連結時顯示「商品頁待串接」。
 - `assets/product-image-index.json` 按完整型號、色碼、正式正視圖及斜側圖檔名對應本機素材，記錄原始檔名與 SHA-256。頁面與生成流程使用相同索引，讀取時驗證雜湊。缺少正式產品照片時停止生成並顯示缺件。尺寸圖、底座確認稿及開門圖不會自動作為主圖。
 - 需要更新素材時，在 `kitchen-uat` 執行 `node import-product-images.mjs "產品照片根目錄"`，再重新啟動服務。匯入僅讀取來源照片並複製到專案內。更新規範快照時應先唯讀核對來源試算表，再修改本機資料。

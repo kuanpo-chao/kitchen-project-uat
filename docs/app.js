@@ -1,0 +1,445 @@
+import { apiOrigin } from './api-config.js';
+const $ = id => document.getElementById(id);
+let sessionToken = '';
+const selected = new Map();
+const variants = new Map();
+const stages = [...document.querySelectorAll('.stage')];
+const sceneLabels = { empty: '空廚房', existing: '有現有廚具', clutter: '有可移動雜物', retake: '需要重拍或補拍' };
+let catalog = [];
+let colors = [];
+let filter = '全部';
+let image = '';
+let report;
+let initialColor = 'green';
+let activeColor = '';
+let targetColor = '';
+let baseColor = '';
+let measuredWidth = null;
+let busy = false;
+
+async function api(path, data) {
+  const options = data === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) };
+  if (sessionToken) options.headers = { ...options.headers, Authorization: `Bearer ${sessionToken}` };
+  if (apiOrigin) options.credentials = 'omit';
+  let response;
+  try { response = await fetch(`${apiOrigin}/api/${path}`, options); }
+  catch { throw new Error('模擬服務目前無法連線，請稍後再試或通知展示管理者。'); }
+  const value = await response.json();
+  if (!response.ok) throw new Error(value.error || '目前無法完成，請重試。');
+  if (value.sessionToken) sessionToken = value.sessionToken;
+  return value;
+}
+
+async function aiJob(path, data, runningMessage) {
+  const { id } = await api(path, data);
+  let timing;
+  const receivedAt = Date.now();
+  const visual = node('img', 'processing-mark');
+  visual.src = './brand/favicon.svg';
+  visual.alt = '';
+  visual.setAttribute('aria-hidden', 'true');
+  const content = node('div', 'processing-content');
+  const title = node('strong', 'processing-title', runningMessage);
+  title.setAttribute('role', 'status');
+  const clock = node('p', 'processing-time', '正在取得預估時間…');
+  clock.setAttribute('aria-live', 'off');
+  const note = node('p', 'processing-note', '請保留此頁面，完成後會自動顯示結果。');
+  const track = node('div', 'processing-track');
+  track.setAttribute('aria-hidden', 'true');
+  track.append(node('span'));
+  content.append(title, clock, track, note);
+  $('busy').replaceChildren(visual, content);
+  $('busy').classList.add('processing');
+  $('busy').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const duration = seconds => seconds < 60 ? `${seconds} 秒`
+    : `${Math.floor(seconds / 60)} 分${seconds % 60 ? ` ${seconds % 60} 秒` : '鐘'}`;
+  const tick = () => {
+    const elapsed = Math.max(0, Math.floor((Date.now() - (timing?.startedAt || receivedAt)) / 1000));
+    if (!timing?.startedAt) {
+      clock.textContent = `已等待 ${duration(elapsed)}${timing?.queueAhead ? ` · 前方 ${timing.queueAhead} 筆任務` : ''}，開始處理後顯示預估時間。`;
+      return;
+    }
+    const [lower, upper] = timing.estimateSeconds;
+    const remaining = elapsed < upper ? `預估還需 ${duration(Math.max(1, lower - elapsed))}–${duration(Math.max(1, upper - elapsed))}`
+      : '處理時間超過初估，仍在進行中';
+    clock.textContent = `已處理 ${duration(elapsed)} · ${remaining}`;
+    if (timing.phase === 'verifying') {
+      const phaseElapsed = Math.max(0, Math.floor((Date.now() - timing.phaseStartedAt) / 1000));
+      clock.textContent = `已處理 ${duration(elapsed)} · ${phaseElapsed < 90 ? '正在檢查商品細節、透視與光影，檢查初估約 20–90 秒。' : '外觀檢查時間較長，仍在進行中。'}`;
+    }
+  };
+  const timer = setInterval(tick, 1000);
+  const labels = { queued: '已送出，正在排隊', preparing: '正在核對實品參考照片', analyzing: '正在辨識廚房與配置區', generating: runningMessage, verifying: '正在檢查生成圖片的外觀一致性' };
+  try {
+    for (;;) {
+      const result = await api(`jobs/${id}`);
+      if (result.status === 'completed') {
+        $('completion-note').textContent = path === 'analyze' ? '照片分析完成。' : '圖片已完成，外觀一致性檢查已通過。';
+        $('completion-note').hidden = false;
+        return result;
+      }
+      timing = result.timing;
+      const label = labels[timing?.phase] || runningMessage;
+      if (title.textContent !== label) title.textContent = label;
+      $('busy').dataset.phase = timing?.phase || 'queued';
+      tick();
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+  } finally {
+    clearInterval(timer);
+    $('busy').classList.remove('processing');
+    delete $('busy').dataset.phase;
+  }
+}
+
+function node(tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (value) element.textContent = value;
+  return element;
+}
+
+function button(text, className, action) {
+  const control = node('button', className, text);
+  control.type = 'button';
+  control.addEventListener('click', action);
+  return control;
+}
+
+function go(step, focus = true) {
+  for (const stage of stages) stage.hidden = stage.id !== `stage-${step}`;
+  for (const entry of $('steps').children) {
+    if (entry.dataset.step === String(step)) entry.setAttribute('aria-current', 'step');
+    else entry.removeAttribute('aria-current');
+  }
+  if (focus) {
+    $(`stage-${step}`).querySelector('h2:not([hidden])')?.focus({ preventScroll: true });
+    $('steps').scrollIntoView({ block: 'start' });
+  }
+}
+
+function message(text = '') {
+  $('error').hidden = !text;
+  $('error').textContent = text;
+  if (text) $('error').scrollIntoView({ block: 'nearest' });
+}
+
+async function run(text, action) {
+  if (busy) return;
+  busy = true;
+  message();
+  $('completion-note').hidden = true;
+  $('busy').textContent = text;
+  $('busy').hidden = false;
+  stages.forEach(stage => { stage.inert = true; });
+  try { await action(); }
+  catch (error) { message(error.message || '目前無法完成，請重試。'); }
+  finally {
+    busy = false;
+    $('busy').hidden = true;
+    stages.forEach(stage => { stage.inert = false; });
+  }
+}
+
+const totalCount = () => [...selected.values()].reduce((sum, quantity) => sum + quantity, 0);
+const chosen = () => catalog.filter(product => selected.has(product.sku));
+const totalWidth = () => chosen().reduce((sum, product) => sum + product.width * selected.get(product.sku), 0);
+const colorName = id => colors.find(color => color.id === id)?.name || '';
+
+function updateReady() {
+  $('analyze').disabled = !image || !selected.size || !$('consent').checked;
+}
+
+function changeQuantity(sku, by) {
+  if (by > 0 && totalCount() >= 4) return;
+  const quantity = (selected.get(sku) || 0) + by;
+  if (quantity > 0) selected.set(sku, quantity);
+  else selected.delete(sku);
+  message();
+  showCatalog();
+  showSelection();
+}
+
+function showCatalog() {
+  const types = ['全部', ...new Set(catalog.map(product => product.type))];
+  $('filters').replaceChildren(...types.map(type => {
+    const tab = button(type, 'pill', () => { filter = type; showCatalog(); $('filters').querySelector('[aria-pressed=true]')?.focus(); });
+    tab.setAttribute('aria-pressed', String(filter === type));
+    return tab;
+  }));
+  $('products').replaceChildren(...catalog.filter(product => filter === '全部' || product.type === filter).map(product => {
+    const picked = selected.has(product.sku);
+    const card = button('', 'product', () => {
+      changeQuantity(product.sku, picked ? -selected.get(product.sku) : 1);
+      const updated = [...$('products').children].find(element => element.dataset.sku === product.sku);
+      updated?.focus();
+    });
+    card.dataset.sku = product.sku;
+    card.setAttribute('aria-pressed', String(picked));
+    const available = Object.values(product.images).some(Boolean);
+    card.disabled = !available || !product.ready || (!picked && totalCount() >= 4);
+    const photo = product.image ? node('img', 'product-photo') : node('span', 'product-photo missing-photo', '照片待補');
+    if (product.image) {
+      photo.src = product.image;
+      photo.alt = `${product.sku} ${colorName('green')}實品照`;
+      photo.loading = 'lazy';
+    }
+    const content = node('span');
+    content.append(node('strong', '', product.name), node('small', '', `${product.sku}${product.ready ? ` · ${product.width} × ${product.height} × ${product.depth} cm` : ''}`));
+    if (!available) content.append(node('small', 'asset-warning', '實品照片待補，暫時無法模擬'));
+    else if (!product.ready) content.append(node('small', 'asset-warning', '尺寸資料待確認'));
+    card.append(photo, content);
+    return card;
+  }));
+}
+
+function showSelection() {
+  $('selected-count').textContent = `${totalCount()} 件`;
+  $('empty-selection').hidden = !!selected.size;
+  $('selected').replaceChildren(...chosen().map(product => {
+    const row = node('li');
+    const quantity = selected.get(product.sku);
+    const controls = node('div', 'qty');
+    for (const delta of [-1, 1]) {
+      const control = button(delta < 0 ? '−' : '+', '', () => {
+        changeQuantity(product.sku, delta);
+        const newRow = [...$('selected').children].find(element => element.dataset.sku === product.sku);
+        (newRow?.querySelector(`button[data-delta="${delta}"]:not(:disabled)`) || newRow?.querySelector('button') || $('photo')).focus();
+      });
+      control.dataset.delta = delta;
+      control.disabled = delta > 0 && totalCount() >= 4;
+      control.setAttribute('aria-label', `${delta > 0 ? '增加' : '減少'} ${product.name}`);
+      controls.append(control);
+      if (delta < 0) controls.append(node('span', '', String(quantity)));
+    }
+    row.dataset.sku = product.sku;
+    row.append(node('span', '', product.name), controls);
+    return row;
+  }));
+  updateReady();
+}
+
+function colorButtons(container, current, select) {
+  $(container).replaceChildren(...colors.map(color => {
+    const option = button('', 'swatch', () => { select(color.id); $(container).querySelector('[aria-pressed=true]')?.focus(); });
+    option.setAttribute('aria-pressed', String(color.id === current));
+    const missing = chosen().some(product => !product.images[color.id]);
+    option.disabled = missing;
+    if (missing) option.title = '所選商品的這款門板色照片尚未確認';
+    const dot = node('span', 'dot');
+    dot.dataset.color = color.id;
+    dot.setAttribute('aria-hidden', 'true');
+    option.append(dot, document.createTextNode(color.name));
+    return option;
+  }));
+}
+
+function showInitialColors() {
+  colorButtons('initial-colors', initialColor, color => { initialColor = color; showInitialColors(); });
+  showReferences('reference-preview', initialColor);
+  checkWidth();
+}
+
+function showReferences(container, color) {
+  $(container).replaceChildren(...chosen().map(product => {
+    const figure = node('figure');
+    const reference = node('img');
+    const source = product.images[color];
+    if (source) reference.src = source;
+    reference.alt = `${product.sku} ${colorName(color)}實品參考照`;
+    figure.append(reference, node('figcaption', '', `${product.sku} · ${colorName(color)}`));
+    return figure;
+  }));
+}
+
+async function normalize(file) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('請選擇 JPG、PNG 或 WebP 照片。');
+  if (file.size > 8 * 1024 * 1024) throw new Error('照片超過 8 MB，請縮小或另選一張。');
+  let bitmap;
+  try { bitmap = await createImageBitmap(file); } catch { throw new Error('無法讀取這張照片，請重新選檔。'); }
+  try {
+    if (Math.min(bitmap.width, bitmap.height) < 320) throw new Error('照片解析度太低。請重拍，並包含完整配置區。');
+    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    const canvas = node('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const context = canvas.getContext('2d', { alpha: false });
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', .9);
+  } finally { bitmap.close(); }
+}
+
+$('photo').addEventListener('change', () => {
+  const file = $('photo').files[0];
+  $('photo').value = '';
+  if (!file) return;
+  void run('正在準備上傳預覽…', async () => {
+    image = await normalize(file);
+    $('consent').checked = false;
+    $('upload-preview').src = image;
+    $('upload-preview').hidden = false;
+    $('upload-label').textContent = '更換照片';
+    updateReady();
+  });
+});
+$('consent').addEventListener('change', updateReady);
+$('sign-in').onclick = () => run('正在開啟模擬會員工作階段…', async () => {
+  await api('sign-in', {});
+  $('member-status').textContent = '模擬會員已登入';
+  go(2, false);
+});
+
+$('analyze').onclick = () => run('AI 正在檢查照片與廚房狀況…', async () => {
+  ({ report } = await aiJob('analyze', { image, consent: $('consent').checked }, '正在分析廚房照片…'));
+  if (report.scene === 'retake') {
+    $('completion-note').hidden = true;
+    throw new Error(`請重拍或補拍。${report.note}`);
+  }
+  $('configure-photo').src = image;
+  $('scene').textContent = sceneLabels[report.scene];
+  $('scene-note').textContent = report.note;
+  $('remove-row').hidden = !report.existing;
+  $('clutter-row').hidden = !report.clutter;
+  $('remove-existing').checked = false;
+  $('clear-clutter').checked = false;
+  $('total-width').textContent = totalWidth();
+  showInitialColors();
+  checkWidth();
+  $('configure').hidden = false;
+  $('results').hidden = true;
+  go(3, false);
+});
+
+function checkWidth() {
+  const field = $('width');
+  const corner = chosen().some(product => product.type === '角台');
+  if (corner) field.value = '';
+  field.disabled = corner;
+  const provided = field.value !== '';
+  const short = provided && field.valueAsNumber < totalWidth();
+  const invalid = !field.validity.valid || short;
+  $('generate').disabled = invalid || chosen().some(product => !product.images[initialColor]);
+  $('width-hint').textContent = corner ? '已選角台，先依照片進行轉角概念模擬。' : short ? '牆寬小於目前模組的標稱總寬。請調整商品或略過量測，先看概念。'
+    : invalid ? '請輸入 20 至 1,500 公分。' : provided ? '模擬將以這個寬度作為配置參考。' : '';
+}
+$('width').addEventListener('input', checkWidth);
+$('back-upload').onclick = () => { message(); go(2); };
+
+function showResult() {
+  $('rendered').src = variants.get(activeColor);
+  showReferences('result-references', activeColor);
+  $('result-caption').textContent = `AI 模擬 · ${colorName(activeColor)}`;
+  $('result-note').textContent = measuredWidth === null ? '概念預覽｜尺寸待確認' : `概念預覽｜已提供 ${measuredWidth} 公分牆寬作為參考`;
+  $('download-note').hidden = true;
+  $('variants').replaceChildren(...[...variants.keys()].map(color => {
+    const option = button(colorName(color), 'pill', () => { activeColor = color; showResult(); $('variants').querySelector('[aria-pressed=true]')?.focus(); });
+    option.setAttribute('aria-pressed', String(color === activeColor));
+    return option;
+  }));
+  colorButtons('recolor-options', targetColor, color => { targetColor = color; showResult(); });
+  $('recolor').disabled = !targetColor || targetColor === activeColor;
+  $('recolor').textContent = variants.has(targetColor) ? '查看已生成版本' : '生成門板改色版本';
+}
+
+$('generate').onclick = () => run('AI 正在生成廚房模擬圖，請稍候…', async () => {
+  const width = $('width').value === '' ? null : $('width').valueAsNumber;
+  const result = await aiJob('render', { image, width, color: initialColor,
+    items: chosen().map(product => ({ sku: product.sku, quantity: selected.get(product.sku) })),
+    removeExisting: $('remove-existing').checked, clearClutter: $('clear-clutter').checked }, '正在生成廚房模擬圖…');
+  measuredWidth = width;
+  baseColor = initialColor;
+  activeColor = baseColor;
+  targetColor = '';
+  variants.clear();
+  variants.set(baseColor, result.image);
+  $('original').src = image;
+  $('configure').hidden = true;
+  $('results').hidden = false;
+  showResult();
+  $('steps').scrollIntoView({ block: 'start' });
+});
+
+$('recolor').onclick = () => run('AI 正在局部修改門板顏色…', async () => {
+  if (!variants.has(targetColor)) {
+    const result = await aiJob('recolor', { image: variants.get(baseColor), color: targetColor }, '正在修改門板顏色…');
+    variants.set(targetColor, result.image);
+  }
+  activeColor = targetColor;
+  showResult();
+});
+$('edit-plan').onclick = () => { message(); $('results').hidden = true; $('configure').hidden = false; go(3); };
+
+$('download').onclick = () => run('正在加入品牌浮水印與 T&C 字樣…', async () => {
+  const preview = new Image();
+  preview.src = variants.get(activeColor);
+  await preview.decode();
+  const logo = new Image();
+  logo.src = './brand/logo-horizontal.svg';
+  await logo.decode();
+  const canvas = node('canvas');
+  canvas.width = preview.naturalWidth;
+  const unit = Math.min(preview.naturalWidth, preview.naturalHeight) / 1000;
+  const logoWidth = Math.min(preview.naturalWidth - 32, Math.max(190, 220 * unit));
+  const logoHeight = logoWidth * logo.naturalHeight / logo.naturalWidth;
+  const padding = Math.max(16, 20 * unit);
+  const textSize = Math.max(12, 16 * unit);
+  const footer = Math.ceil(logoHeight + padding * 3 + textSize * 1.5);
+  canvas.height = preview.naturalHeight + footer;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(preview, 0, 0);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, preview.naturalHeight, canvas.width, footer);
+  ctx.drawImage(logo, padding, preview.naturalHeight + padding, logoWidth, logoHeight);
+  await document.fonts.load(`${textSize}px "Source Han Sans TW"`, '模擬示意');
+  ctx.font = `${textSize}px "Source Han Sans TW", sans-serif`;
+  ctx.fillStyle = '#1e242b';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('T&C｜AI 模擬示意', padding, preview.naturalHeight + logoHeight + padding * 2 + textSize * .75);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('匯出圖片失敗，請重試。');
+  const link = node('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `Kitchen-Project-${activeColor}.png`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  $('download-note').hidden = false;
+});
+
+$('shop').onclick = () => {
+  message();
+  $('shop-intro').textContent = `已沿用你的模擬選擇。進入 Wix 商品頁後，可選取同一款門板色「${colorName(activeColor)}」。`;
+  $('shop-list').replaceChildren(...chosen().map(product => {
+    const row = node('li');
+    const details = node('div');
+    details.append(node('strong', '', product.name), node('div', 'muted small', `${product.sku} · ${selected.get(product.sku)} 件 · ${colorName(activeColor)}`));
+    const link = node(product.url ? 'a' : 'span', product.url ? '' : 'muted small', product.url ? '開啟 Wix 商品頁 →' : '商品頁待串接');
+    if (product.url) {
+      link.href = product.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
+    row.append(details, link);
+    return row;
+  }));
+  go(4);
+};
+$('back-result').onclick = () => { message(); go(3, false); $('results-title').focus(); };
+
+try {
+  const [config, session] = await Promise.all([api('catalog'), api('session')]);
+  ({ products: catalog, colors } = config);
+  if (apiOrigin) catalog = catalog.map(product => ({ ...product,
+    image: product.image ? apiOrigin + product.image : null,
+    images: Object.fromEntries(Object.entries(product.images).map(([color, image]) => [color, image ? apiOrigin + image : null])),
+  }));
+  $('service-note').hidden = session.aiReady;
+  showCatalog();
+  showSelection();
+  go(session.member ? 2 : 1, false);
+  if (session.member) $('member-status').textContent = '模擬會員已登入';
+} catch (error) {
+  $('sign-in').disabled = true;
+  message(error.message);
+}

@@ -7,15 +7,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-PL-040-GN-front.jpg",
-          "sourceFilename": "KP-PL-040-GN-01-正視圖-01.jpg",
-          "sha256": "b20800c6bc194d5a1a09aad99f80741c2ca207400439f6d29ced1a3f43d9f9eb"
+          "filename": "KP-PL-040-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-040-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "a855e49cbcd9b7dc5d466b1a7d27409797cd0464200f39abd95a6e1686d8da0b"
         },
         {
           "view": "oblique",
-          "filename": "KP-PL-040-GN-oblique.jpg",
-          "sourceFilename": "KP-PL-040-GN-02-斜側視圖-01.jpg",
-          "sha256": "2fe1be5c3a42444c983acc908c2c1d6a6f96009793c234fb607a92ac0dfec16a"
+          "filename": "KP-PL-040-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-040-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "07dd36fcd066598c6887513c5e190e5d3b1cc3fa5e3ecdc301fdf27322eabb3d"
         }
       ]
     },
@@ -26,15 +28,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-PL-040-RD-front.jpg",
-          "sourceFilename": "KP-PL-040-RD-01-正視圖-01.jpg",
-          "sha256": "331eb5eaac77943b9eb101bd91743768c91a5c80b5a84e73c0468b250ccd764f"
+          "filename": "KP-PL-040-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-040-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "8148a7c3e8649df479a079891a6ebd79c1cc280852cd63fb6ee98836cb526da0"
         },
         {
           "view": "oblique",
-          "filename": "KP-PL-040-RD-oblique.jpg",
-          "sourceFilename": "KP-PL-040-RD-02-斜側視圖-01.jpg",
-          "sha256": "94832c49ec9100a7e39a76298abdf7b93002297271fae0c06f88400f0b792f1f"
+          "filename": "KP-PL-040-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-040-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "dad4492245748b4eebd26482767c9eb8cbb8fe6a7068cd368c3e7783b67d1a64"
         }
       ]
     },
@@ -45,15 +49,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-PL-040-BG-front.jpg",
-          "sourceFilename": "KP-PL-040-BG-01-正視圖-01.jpg",
-          "sha256": "1ef257e278d0c2c5b287d25886c1e866be12a877e80747abf7e9fe3bdf1a94b5"
+          "filename": "KP-PL-040-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-040-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "8468c156cbf0b335527a9eab8dea4621ddfbdd4fc9b07ce585f01d1665942562"
         },
         {
           "view": "oblique",
-          "filename": "KP-PL-040-BG-oblique.jpg",
-          "sourceFilename": "KP-PL-040-BG-02-斜側視圖-01.jpg",
-          "sha256": "5143924bdbc99808443ba53d45d47c927f0863858538e097e331408cb80a0bda"
+          "filename": "KP-PL-040-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-040-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "117f1e4645f5953fe87fae458b6c8ab991360f064259fc23b57ac6c48035971e"
         }
       ]
     },
@@ -64,15 +70,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-PL-040-BR-front.jpg",
-          "sourceFilename": "KP-PL-040-BR-01-正視圖-01.jpg",
-          "sha256": "db2c629c2f7ebded5ae8ed04f39e1e200349ab1c5434fdc99f52e64f8cad99c3"
+          "filename": "KP-PL-040-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-040-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "5c61f659962c6d8d1744e3b61d31a27b4aedfb861595727bc773abf2c61b3822"
         },
         {
           "view": "oblique",
-          "filename": "KP-PL-040-BR-oblique.jpg",
-          "sourceFilename": "KP-PL-040-BR-02-斜側視圖-01.jpg",
-          "sha256": "bea19a2168abca20c14fa792d48bbff04391ce766a96d6172fff1b3bcabbb7df"
+          "filename": "KP-PL-040-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-040-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "63bbb7d890676d1fefe6ce7dbb0fe7cbbdc487299c27210879ccf8f3e19b85fa"
         }
       ]
     },
@@ -83,15 +91,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-PL-072-GN-front.jpg",
-          "sourceFilename": "KP-PL-072-GN-01-正視圖-01.jpg",
-          "sha256": "158d4325f7483798d9391474cc2cc5264b7875f3462c9fcb39f467e085bb0647"
+          "filename": "KP-PL-072-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-072-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "564b883f6abf37803f651b7e0de48e522759253b82be2b4b1c1411a92173a13b"
         },
         {
           "view": "oblique",
-          "filename": "KP-PL-072-GN-oblique.jpg",
-          "sourceFilename": "KP-PL-072-GN-02-斜側視圖-01.jpg",
-          "sha256": "37eaa87b945518b6788ebf0f7ecc7df668a84e8e8c66790f8ba6048fa895d0c7"
+          "filename": "KP-PL-072-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-072-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "07a1008ec49f20bcc55ee082cd379e285594a6fb1ba0ac0ee1509e2534331764"
         }
       ]
     },
@@ -102,15 +112,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-PL-072-RD-front.jpg",
-          "sourceFilename": "KP-PL-072-RD-01-正視圖-01.jpg",
-          "sha256": "93f2a3c846158dc50a5bd2445e32b33d3038b48b20479f6902f561f9643955b5"
+          "filename": "KP-PL-072-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-072-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "07e0462bdee670053c378d40b433b7c786a3c4a40f0007ad1f21fe3145109474"
         },
         {
           "view": "oblique",
-          "filename": "KP-PL-072-RD-oblique.jpg",
-          "sourceFilename": "KP-PL-072-RD-02-斜側視圖-01.jpg",
-          "sha256": "006918db3a17a66fd0dd1171981ca3289704a8746781af69ae32261b2a699ef0"
+          "filename": "KP-PL-072-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-072-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "48e343ad0e78c499a3f85ed4a661039d5176e4f00ffed377d3f6cfbb8e227bf1"
         }
       ]
     },
@@ -121,15 +133,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-PL-072-BG-front.jpg",
-          "sourceFilename": "KP-PL-072-BG-01-正視圖-01.jpg",
-          "sha256": "5cafc7f6cdb74f03a26acd40a0b7af12fe2f131cb071054cd9b30f3980d8bc6d"
+          "filename": "KP-PL-072-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-072-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "fbe7358159525f9d2a7f167f7e13055afd24712a7191fbb69edba870047c63b2"
         },
         {
           "view": "oblique",
-          "filename": "KP-PL-072-BG-oblique.jpg",
-          "sourceFilename": "KP-PL-072-BG-02-斜側視圖-01.jpg",
-          "sha256": "836f8ffd29c5c873f0c1a533ca861df6f43e3c20b8366b0d41530a3a0df8abc2"
+          "filename": "KP-PL-072-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-072-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "e3238ab50542fb81e64ad75002cb536102d98261322b696544df841e87d89991"
         }
       ]
     },
@@ -140,15 +154,185 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-PL-072-BR-front.jpg",
-          "sourceFilename": "KP-PL-072-BR-01-正視圖-01.jpg",
-          "sha256": "ed95737919a20c43f055cd8471dd77b862fef5fd17f31121bcd9f83577840744"
+          "filename": "KP-PL-072-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-072-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "033bb6b8b9cd6959d7ec6b0226bac817bd996b481e18db07c08a0bc19fe87712"
         },
         {
           "view": "oblique",
-          "filename": "KP-PL-072-BR-oblique.jpg",
-          "sourceFilename": "KP-PL-072-BR-02-斜側視圖-01.jpg",
-          "sha256": "5528a88d614c3b8f77683422f8e70fea6aa1195a3b64763ad67e8e5bbd576d60"
+          "filename": "KP-PL-072-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-072-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "453155508ec61cbef58f6b5845efc65c4b454ecaa6be0aaddca325509709df2f"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-100",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-100-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-100-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "162cdd37233c84bd89f6ce50ac615741ac41a825cca5e3b75f9a3b927d26e042"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-100-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-100-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "74c9ea0cf0dac3967d0e4c29847ad168a44ce987dd361ae78ce4f9225b4fa7d9"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-100",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-100-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-100-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "a5dac4e9960537dc4104fcb163a217b8923a2c487fc4bfdf49864ee443dd0d5c"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-100-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-100-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "9b50421aad0ca73fee01eca0e74e001d7e7647e2476349c26ba4a4128d4d4c81"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-100",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-100-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-100-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "42e35a6250e1d6132c4de20198da9f8e0a3ab3dd6edf619b3950876045ea63ea"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-100-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-100-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "9e623545b78a18d016bec6b550ae2a011411b540ece41daa20510746a4f9b550"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-100",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-100-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-100-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "1aee799726ae6d2b57115af7e710144bb827db9b3edb6a77d9b58e27f4956903"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-100-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-100-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "08b74b5f50d06390c01ac105cacf8d069a3c77926732e8b8e5a34094c037801c"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-144",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-144-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-144-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "2622e3ea0d68ec48f079e39a166914fc81daf46e86742af7d766eda09922115f"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-144-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-144-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "d0cda90ff6dc2a1b92e1f8d98c7a493e0309724629216d980731e9e5ea49a1c4"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-144",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-144-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-144-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "644d4a709bfec4d646753dadd5def09fd68cca962b7040747d4a5e5b2afe962b"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-144-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-144-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "5b66bb1d5c29b4b3c9a6759988b90fea5f5420da985b5d69e2b06184d749c1fe"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-144",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-144-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-144-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "b16e2c3f3535a4cca7791f0c68968be9f185d74b1eaaba6e1dad10dba922ceb6"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-144-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-144-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "1f5121caa442983d93f124390d19f7f954f5df07f8383a11f9b2984399539ec5"
+        }
+      ]
+    },
+    {
+      "sku": "KP-PL-144",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-PL-144-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-144-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "b010d50b45d04f63f360b939b8945758d1f849923c000f0eef214a3257ac1a20"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-PL-144-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-PL-144-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "3d637ae4fa78fe89fa1edb7ed909f21974de17a54e35a9a7f2cf355c74c58053"
         }
       ]
     },
@@ -159,15 +343,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072-GN-front.jpg",
-          "sourceFilename": "KP-SK-072-GN-01-正視圖-01.jpg",
-          "sha256": "8347fe3e6f906f1a081531d40635f7f7ee686c69f27b9cefbcb866fc61e3be7b"
+          "filename": "KP-SK-072-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "15caf463e4a39f56e9dd645ac959f015e5b1d79f32c2e9108e2eefc199cd8b6c"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072-GN-oblique.jpg",
-          "sourceFilename": "KP-SK-072-GN-02-斜側視圖-01.jpg",
-          "sha256": "a97a03ae5448cee927c224e307e208ecac6cc84971372f87c13a36af0989a9a0"
+          "filename": "KP-SK-072-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "fdd32a7e6ec3b07de1ae415328f61744ec60240f7e3f5c9e08f9d0f8f2332e46"
         }
       ]
     },
@@ -178,15 +364,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072-RD-front.jpg",
-          "sourceFilename": "KP-SK-072-RD-01-正視圖-01.jpg",
-          "sha256": "73469fcd2efc8abbce6082c981a67d6d26ab17e504f8a855cf8dd9159c7ec6ce"
+          "filename": "KP-SK-072-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "4dcce01b6d1bc9f3004cf6fb752700377c6b601d639c0289c4e7ef38aceb980b"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072-RD-oblique.jpg",
-          "sourceFilename": "KP-SK-072-RD-02-斜側視圖-01.jpg",
-          "sha256": "280a4ce108f2ef2be98b29616c796a70133a877f0281f086789ac09b45b4eaeb"
+          "filename": "KP-SK-072-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "768afc3da6a91cbb7676573fc0db8e1884d75fba5b5909a6dd49eb62e1dbc339"
         }
       ]
     },
@@ -197,15 +385,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072-BG-front.jpg",
-          "sourceFilename": "KP-SK-072-BG-01-正視圖-01.jpg",
-          "sha256": "d730f1d592792d7bb41bf09cc78e748a85264f846fc0ffab592bf83da2035e2d"
+          "filename": "KP-SK-072-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "2668f89468c8325bcb25acc933acacbc72daf5d45535dd14e5d87f2a8530b86d"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072-BG-oblique.jpg",
-          "sourceFilename": "KP-SK-072-BG-02-斜側視圖-01.jpg",
-          "sha256": "c37fdb7f4995e2d8184fdc4d09479c27fa1c7068e209ea8fe2d22cddee5f9c33"
+          "filename": "KP-SK-072-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "8542b620e7383366ed09fa12a81a0f70a0b86212cc92ddc72e31161bcfc5029a"
         }
       ]
     },
@@ -216,15 +406,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072-BR-front.jpg",
-          "sourceFilename": "KP-SK-072-BR-01-正視圖-01.jpg",
-          "sha256": "3cb3b5de229052e1a7fd7d3499826a482d183c23b28b805857d810eb3ac4111c"
+          "filename": "KP-SK-072-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "f78f132d4196e4c4f3a8dd8d3cb931de4aee6442432f6cf8727a87ce6ee564c8"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072-BR-oblique.jpg",
-          "sourceFilename": "KP-SK-072-BR-02-斜側視圖-01.jpg",
-          "sha256": "087420ff9e1270daf0db11f7d0ddbdd19aef9759513bf5b9f88f3ea03811f9e1"
+          "filename": "KP-SK-072-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "8a293f99eca1715795389e538d39a040903f284cb045ff5141260acc5a3e84a2"
         }
       ]
     },
@@ -235,15 +427,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072S-L-GN-front.jpg",
-          "sourceFilename": "KP-SK-072S-L-GN-01-正視圖-01.jpg",
-          "sha256": "d0ea00e1a05f3ac942dfd833e52eee8b556d3ceb1ee7b2db7f4afb9eafca165f"
+          "filename": "KP-SK-072S-L-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-L-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "0fefcf074535f45a7720172a49978d0a1b53d87c98e423f76b824ea09dd14cf1"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072S-L-GN-oblique.jpg",
-          "sourceFilename": "KP-SK-072S-L-GN-02-斜側視圖-01.jpg",
-          "sha256": "55fefe2066703b91702e8661cdb095c69371ceb4890c33aaf60a1c2fa1eaff86"
+          "filename": "KP-SK-072S-L-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-L-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "0c8f5e1d6408249c6088bc626207166840d095d610802eef4c4397ef4014fd40"
         }
       ]
     },
@@ -254,15 +448,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072S-L-RD-front.jpg",
-          "sourceFilename": "KP-SK-072S-L-RD-01-正視圖-01.jpg",
-          "sha256": "0ecaab7076b4f22ecc47ef45cc3d2ea30055dea503debf12e1509bc8654bbe34"
+          "filename": "KP-SK-072S-L-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-L-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "e4e3f748683180cbb5ac15b1bb475f58bda1371b19d4aad20622ce0d9e56a44c"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072S-L-RD-oblique.jpg",
-          "sourceFilename": "KP-SK-072S-L-RD-02-斜側視圖-01.jpg",
-          "sha256": "552e75198e87128ce241718cf22638340c349f5f177f11f8602cec78c50a60f6"
+          "filename": "KP-SK-072S-L-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-L-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "59beeeedbf2edf4bbaa302fdc74d1f1eca67a5a8b02aa63f5d7014cdb70494ec"
         }
       ]
     },
@@ -273,15 +469,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072S-L-BG-front.jpg",
-          "sourceFilename": "KP-SK-072S-L-BG-01-正視圖-01.jpg",
-          "sha256": "feb84ceeeb56356eeefafd0d0036d55022e98b60e71bf499b06c30f10f62d226"
+          "filename": "KP-SK-072S-L-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-L-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "4c05442fd59ac0a9f5bfe3af6ea1121cc22194e1276ff106faaf5392ba47203d"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072S-L-BG-oblique.jpg",
-          "sourceFilename": "KP-SK-072S-L-BG-02-斜側視圖-01.jpg",
-          "sha256": "ff8a5072c151e63b35f63092bcdb0404737347791a6a4849d4b41643c6e0de1f"
+          "filename": "KP-SK-072S-L-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-L-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "803201a1fb966465fed819aedddfe1c8d02a88e968610563ea085c4fbe3e6ee4"
         }
       ]
     },
@@ -292,15 +490,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072S-L-BR-front.jpg",
-          "sourceFilename": "KP-SK-072S-L-BR-01-正視圖-01.jpg",
-          "sha256": "a83396fd8cb0227767cb9bdb7f7918461b6d6fe706b7b6f2b2b1ec8207229096"
+          "filename": "KP-SK-072S-L-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-L-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "2b2f7476060ea662a7dbb3483e129b76e3a7da55baa8af67916c3717a0970d04"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072S-L-BR-oblique.jpg",
-          "sourceFilename": "KP-SK-072S-L-BR-02-斜側視圖-01.jpg",
-          "sha256": "78862e6aa8ae2ba150078ea5fb9712b246c672ea18837ae2c7d0dd2bf1b3f045"
+          "filename": "KP-SK-072S-L-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-L-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "c28f7fcfe704215b873983eb97b2358cbad1b656a9e7a64511e3d9ee8d02b175"
         }
       ]
     },
@@ -311,15 +511,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072S-R-GN-front.jpg",
-          "sourceFilename": "KP-SK-072S-R-GN-01-正視圖-01.jpg",
-          "sha256": "334956bd6dc5529c90029142ab60512ea8d19bf07578fd585c34a52863875879"
+          "filename": "KP-SK-072S-R-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-R-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "8cdb4c570b6a7b33df0dcde9c4bea830ec778149d050ea3596ad8128565a8028"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072S-R-GN-oblique.jpg",
-          "sourceFilename": "KP-SK-072S-R-GN-02-斜側視圖-01.jpg",
-          "sha256": "834693148c61d07050cac1788d309aad63a1d8f83ecd4a15f8ea3bb0ed4b01c9"
+          "filename": "KP-SK-072S-R-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-R-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "c3bfb2a869693ea91cf2fc6c0bdd8a9b5eef27d15268498911efd97a0143502f"
         }
       ]
     },
@@ -330,15 +532,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072S-R-RD-front.jpg",
-          "sourceFilename": "KP-SK-072S-R-RD-01-正視圖-01.jpg",
-          "sha256": "02cf46911e9a6696991f9b130ca4dbe6fbf4567327cece3ef67951b425a6e882"
+          "filename": "KP-SK-072S-R-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-R-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "4d0239f655362b11ef7f2c9ee1f1895707fa87d1823149297841d5fbf6c06865"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072S-R-RD-oblique.jpg",
-          "sourceFilename": "KP-SK-072S-R-RD-02-斜側視圖-01.jpg",
-          "sha256": "e15e69ae2e0d4ade0028d8411df207fa6d71ce9c57d8ad7a9eb5c8d72f5c5aa9"
+          "filename": "KP-SK-072S-R-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-R-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "f260c2797653bde3982d92a94f296c94b38da61721e9da5088dc4dd9ade5f036"
         }
       ]
     },
@@ -349,15 +553,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072S-R-BG-front.jpg",
-          "sourceFilename": "KP-SK-072S-R-BG-01-正視圖-01.jpg",
-          "sha256": "b9ca354237f38fa812dba02aa69bdc4c17315b3751d011cd919dd5b80e91e0e6"
+          "filename": "KP-SK-072S-R-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-R-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "40aeeb4053beaa265248683a5d5a73dd872feb2b9f854d3c957c76fec33f6b28"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072S-R-BG-oblique.jpg",
-          "sourceFilename": "KP-SK-072S-R-BG-02-斜側視圖-01.jpg",
-          "sha256": "a98cbcdc46f74fbd9e7361e7316a9d88944c8fd2f25afe250e519a36d0856e8c"
+          "filename": "KP-SK-072S-R-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-R-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "c0be37e45e328cebb82d2e015a2b15f604f908cd932aadb3d7ebb8e49974df32"
         }
       ]
     },
@@ -368,15 +574,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-072S-R-BR-front.jpg",
-          "sourceFilename": "KP-SK-072S-R-BR-01-正視圖-01.jpg",
-          "sha256": "0294c78414df0ae7d19259224868b8adc632998f6122ceec6ac0318e463b9251"
+          "filename": "KP-SK-072S-R-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-R-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "9054df13308b53b6cc21e5260c03c2b316f22fcda2bd9eca3fa807d7c8998028"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-072S-R-BR-oblique.jpg",
-          "sourceFilename": "KP-SK-072S-R-BR-02-斜側視圖-01.jpg",
-          "sha256": "aa5bb1b2ef4a034b89751c0a8e37fb0f326143de8f7cd88ba1d4525e5a1e41b7"
+          "filename": "KP-SK-072S-R-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-072S-R-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "4e086a3714490e6b69884e7a3d45496a2fcec5ab2ba5538cb81095a10296da0f"
         }
       ]
     },
@@ -387,15 +595,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-100-L-GN-front.jpg",
-          "sourceFilename": "KP-SK-100-L-GN-01-正視圖-01.jpg",
-          "sha256": "5d31f823fa62c9f948134e7c86c784d54a60d64857fa6b67d8fa3d8eb58d6316"
+          "filename": "KP-SK-100-L-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-L-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "001f64a72144bf4db4a2cca06a06a8198f3df969e12c9363386722885b916974"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-100-L-GN-oblique.jpg",
-          "sourceFilename": "KP-SK-100-L-GN-02-斜側視圖-01.jpg",
-          "sha256": "da434bc44830715f5466f4755688161fcc060b0bf062ff582d2906fa50832358"
+          "filename": "KP-SK-100-L-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-L-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "4cc1f800899aa063747677d62cc1ef5b1d4c56aa231ed02fdc8d6623a51794d0"
         }
       ]
     },
@@ -406,15 +616,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-100-L-RD-front.jpg",
-          "sourceFilename": "KP-SK-100-L-RD-01-正視圖-01.jpg",
-          "sha256": "12fe87a99e739177d42a20c9e180576bf4579107ed5cb388ead9725b6ebfde9d"
+          "filename": "KP-SK-100-L-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-L-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "291ddae04ea1ead9994fff4727f4cdd8ce8c43902bf2b52c9318032c2fc31526"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-100-L-RD-oblique.jpg",
-          "sourceFilename": "KP-SK-100-L-RD-02-斜側視圖-01.jpg",
-          "sha256": "a36a87ddfa2c90d7e55dba0e560cd2b38bb027bf71364c851d41438b3a82038e"
+          "filename": "KP-SK-100-L-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-L-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "338b778138ce8c02fc45710bfc0d2ecea2ae844d05eb709e04b1e40c4efd6bf2"
         }
       ]
     },
@@ -425,15 +637,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-100-L-BG-front.jpg",
-          "sourceFilename": "KP-SK-100-L-BG-01-正視圖-01.jpg",
-          "sha256": "6571bb8f5739fa3305ac774faed30a6e71f623201df02fb94e32709266da0725"
+          "filename": "KP-SK-100-L-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-L-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "9f96d61d5f790aab8fdfdc2018e302683b0b084ca535474b4c1311308419dce1"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-100-L-BG-oblique.jpg",
-          "sourceFilename": "KP-SK-100-L-BG-02-斜側視圖-01.jpg",
-          "sha256": "1f9536c5b7238af01ccbd0d773bdd7cd716b8f4279be592bc3360fa60f921919"
+          "filename": "KP-SK-100-L-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-L-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "4f198d0f0813c1ecc6b1a140d73a849f3e0d87bf02f83f47a7a0a9e3e4fad99c"
         }
       ]
     },
@@ -444,15 +658,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-100-L-BR-front.jpg",
-          "sourceFilename": "KP-SK-100-L-BR-01-正視圖-01.jpg",
-          "sha256": "cc4fc080cdf6e75eb6a86f31dfc1208c00ef1dc4b724f92d010b8b0369d93bef"
+          "filename": "KP-SK-100-L-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-L-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "b4b373f09383fc123e30fd7026cd63ac31d426d92fdfd5c4b00b30503db171f0"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-100-L-BR-oblique.jpg",
-          "sourceFilename": "KP-SK-100-L-BR-02-斜側視圖-01.jpg",
-          "sha256": "f69f3f12b89129b50d9c7583cba009ba1ca8c1768b351621e8620b5e77a760e1"
+          "filename": "KP-SK-100-L-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-L-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "c98c274eaba5ff7d587b5e9556f02cf14f550c5a48382d654b3fec0ec83c5ec5"
         }
       ]
     },
@@ -463,15 +679,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-100-R-GN-front.jpg",
-          "sourceFilename": "KP-SK-100-R-GN-01-正視圖-01.jpg",
-          "sha256": "db345858b0a8e5e8ff5017d2f65f185365c4ba208e1847729e8594ed2ac4fdd6"
+          "filename": "KP-SK-100-R-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-R-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "82d5569d06bcee5a0db96cbdbc357a9d68c4751be9d7fd9edee70bb65649ebc8"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-100-R-GN-oblique.jpg",
-          "sourceFilename": "KP-SK-100-R-GN-02-斜側視圖-01.jpg",
-          "sha256": "73d2d8901c5377607e0aa8aff3dca22ce6190ea8281617e93697265cc6dfe7a9"
+          "filename": "KP-SK-100-R-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-R-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "416065ff951c567a3fc3da522a4feaa9483845a468e9dc122084af28bbe30653"
         }
       ]
     },
@@ -482,15 +700,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-100-R-RD-front.jpg",
-          "sourceFilename": "KP-SK-100-R-RD-01-正視圖-01.jpg",
-          "sha256": "e399c8e0624463d50fae51e1a16e0e3ea3dde711e4cd376a8fb8d45088b2c533"
+          "filename": "KP-SK-100-R-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-R-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "295ef1559c815326006f5d858d89f9acd7669e8cc15b0befb2dea96feb8f0b96"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-100-R-RD-oblique.jpg",
-          "sourceFilename": "KP-SK-100-R-RD-02-斜側視圖-01.jpg",
-          "sha256": "dc4305c3a15baf6148c8ee13406070707c9aaedbd91bffe0233e70c8e84a1311"
+          "filename": "KP-SK-100-R-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-R-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "c4ee9e93227bf1955bb4153f90f29fee165e540a559cfaae3980438f94a6c272"
         }
       ]
     },
@@ -501,15 +721,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-100-R-BG-front.jpg",
-          "sourceFilename": "KP-SK-100-R-BG-01-正視圖-01.jpg",
-          "sha256": "ffa509a0e1d99fd2648895690af91821b59955d83218fc4676ca6d269efb8b86"
+          "filename": "KP-SK-100-R-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-R-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "d10b902d90ea7a5fdd7f7085ea55e8a5161f96f46dede1f9dd8289920d256a3e"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-100-R-BG-oblique.jpg",
-          "sourceFilename": "KP-SK-100-R-BG-02-斜側視圖-01.jpg",
-          "sha256": "2b19c515d7832df2b2460e4ecdf444102e75682b4570a9aa258e5a0ffecdf6b0"
+          "filename": "KP-SK-100-R-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-R-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "87e3dca8a6f206c7bbb8f980f56310c1ddce18126ce914a695e5942b505a4983"
         }
       ]
     },
@@ -520,15 +742,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-100-R-BR-front.jpg",
-          "sourceFilename": "KP-SK-100-R-BR-01-正視圖-01.jpg",
-          "sha256": "959fbf54e4a834b4d5379c755688fd795c19cc467f88de5022c4fa8b98d5d2ff"
+          "filename": "KP-SK-100-R-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-R-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "0351df910d4f9fc7c2a150fc85df385be52fca3d4512701e2bf8b98471de5f7b"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-100-R-BR-oblique.jpg",
-          "sourceFilename": "KP-SK-100-R-BR-02-斜側視圖-01.jpg",
-          "sha256": "6ba22de34a52329ede7895f1a2c88d792175afc04b2358559d354f5ae6b09b70"
+          "filename": "KP-SK-100-R-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-100-R-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "254cf511f0531e6d5a3c562e2eac644414c673151dd87b3a4729d75fa90e62c6"
         }
       ]
     },
@@ -539,15 +763,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-L-GN-front.jpg",
-          "sourceFilename": "KP-SK-144-L-GN-01-正視圖-01.jpg",
-          "sha256": "550092eb951bf0eff8e68c91e31a0c03abeaf317270f668cec4f239f57e95652"
+          "filename": "KP-SK-144-L-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-L-GN-01-正視圖-Logo.png",
+          "sha256": "cee123318de19d1fa25b228e332ba7ef87638dbbae2f2c7ad0f43c4797057b9e"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-L-GN-oblique.jpg",
-          "sourceFilename": "KP-SK-144-L-GN-02-斜側視圖-01.jpg",
-          "sha256": "5affdc36d3ce6f8d1820c2a16051eb5b9030f31d89ae929229790d99e05b2a85"
+          "filename": "KP-SK-144-L-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-L-GN-02-斜側視圖-Logo.png",
+          "sha256": "89f7d55020e477a031ccd0a01924f31bdef4560b775742fe433afda6a6737148"
         }
       ]
     },
@@ -558,15 +784,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-L-RD-front.jpg",
-          "sourceFilename": "KP-SK-144-L-RD-01-正視圖-01.jpg",
-          "sha256": "03f3f982d3c668ddf9600891aa5019d1459130a14c90cd0163b4eea3ea2c0853"
+          "filename": "KP-SK-144-L-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-L-RD-01-正視圖-Logo.png",
+          "sha256": "5a2e77710450cf92a44bd1df08920df92637c69c4798a02feb7ab80d194044db"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-L-RD-oblique.jpg",
-          "sourceFilename": "KP-SK-144-L-RD-02-斜側視圖-01.jpg",
-          "sha256": "7fedcdb99aef5616431c5e98e7a382ddac9b610e59bff64010f05f47a635f292"
+          "filename": "KP-SK-144-L-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-L-RD-02-斜側視圖-Logo.png",
+          "sha256": "6ab64211b0d0ddf25b592cfa518ce4af497cb9f5225825d5130d46a03714e9a1"
         }
       ]
     },
@@ -577,15 +805,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-L-BG-front.jpg",
-          "sourceFilename": "KP-SK-144-L-BG-01-正視圖-01.jpg",
-          "sha256": "4a20515b13bee31122ce377c12ef29338d131028781fed60779fc8faa0539905"
+          "filename": "KP-SK-144-L-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-L-BG-01-正視圖-Logo.png",
+          "sha256": "92a22ac0bd0ce6222c4da69924fa83c1204630cfb1ca600d52fcef677ba2a426"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-L-BG-oblique.jpg",
-          "sourceFilename": "KP-SK-144-L-BG-02-斜側視圖-01.jpg",
-          "sha256": "37aa9876d9640f5851b7dbabd8f30b3f4be56f9e55711983956f59c4120182bb"
+          "filename": "KP-SK-144-L-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-L-BG-02-斜側視圖-Logo.png",
+          "sha256": "30696a678af925e2f22da3b19a8f446f9fa878ff172f76def96a53817613d29a"
         }
       ]
     },
@@ -596,15 +826,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-L-BR-front.jpg",
-          "sourceFilename": "KP-SK-144-L-BR-01-正視圖-01.jpg",
-          "sha256": "804b664d83b0b50d37c9938c584a7497e7c449818375791a12cdb7132ceb5b1c"
+          "filename": "KP-SK-144-L-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-L-BR-01-正視圖-Logo.png",
+          "sha256": "1c9e37bf7a4030e8fcff344eed4a4d651e8fc7d915062029c57859b58defda95"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-L-BR-oblique.jpg",
-          "sourceFilename": "KP-SK-144-L-BR-02-斜側視圖-01.jpg",
-          "sha256": "2135981ab478c033397a90cf6763464b940b414047dc157ff3d36da7aad34b09"
+          "filename": "KP-SK-144-L-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-L-BR-02-斜側視圖-Logo.png",
+          "sha256": "1560d261d4a8472bc226572aa798dd52a13d614c17ad46fa388690ade6be4a12"
         }
       ]
     },
@@ -615,15 +847,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-R-GN-front.jpg",
-          "sourceFilename": "KP-SK-144-R-GN-01-正視圖-01.jpg",
-          "sha256": "9a61f2bea39d61c574eaadfcb0ed27c7cf242289d95d642968c2190820f21de4"
+          "filename": "KP-SK-144-R-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-R-GN-01-正視圖-Logo.png",
+          "sha256": "127d471619c21ad1a68bb3e948e3b887e13b3c2cb8c19344171b7edcb1cb9046"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-R-GN-oblique.jpg",
-          "sourceFilename": "KP-SK-144-R-GN-02-斜側視圖-01.jpg",
-          "sha256": "8c599882272a54075d469a2bd0f55fb3c617695a8319d0580a2c17bbeef1ac77"
+          "filename": "KP-SK-144-R-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-R-GN-02-斜側視圖-Logo.png",
+          "sha256": "1bcf299a6f5b017bd98dd5b9b8f90ecda18330a05e3f077cd7c3db38a9927f54"
         }
       ]
     },
@@ -634,15 +868,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-R-RD-front.jpg",
-          "sourceFilename": "KP-SK-144-R-RD-01-正視圖-01.jpg",
-          "sha256": "97f478a40da251dc1bf2aacdc561f73a308cf10426c23deba67a9f8512880e11"
+          "filename": "KP-SK-144-R-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-R-RD-01-正視圖-Logo.png",
+          "sha256": "2d3fc7a6422d3248b5b9db1f260f01f7b3758cda919b4290c7870a38712be981"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-R-RD-oblique.jpg",
-          "sourceFilename": "KP-SK-144-R-RD-02-斜側視圖-01.jpg",
-          "sha256": "2b1816362786d097eaa57c91ec006f73400146dcc4b8b91e4f99caf2734cd347"
+          "filename": "KP-SK-144-R-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-R-RD-02-斜側視圖-Logo.png",
+          "sha256": "618d03b65082fe9dcdea1c05ef2db21070d68241eadd746ae8333a56bd30b197"
         }
       ]
     },
@@ -653,15 +889,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-R-BG-front.jpg",
-          "sourceFilename": "KP-SK-144-R-BG-01-正視圖-01.jpg",
-          "sha256": "e42b44706d20fdbd4c3600d4dce33858fc86c5d2fec255f52d830ff331002f15"
+          "filename": "KP-SK-144-R-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-R-BG-01-正視圖-Logo.png",
+          "sha256": "d271121271ae48e67399e4641ab43e2de443e042d5dae0da68ef05f846ac224e"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-R-BG-oblique.jpg",
-          "sourceFilename": "KP-SK-144-R-BG-02-斜側視圖-01.jpg",
-          "sha256": "e1540296d7c8ff7888d3146b91c82272d00d81c40c90b058848eabf7fb7ca149"
+          "filename": "KP-SK-144-R-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-R-BG-02-斜側視圖-Logo.png",
+          "sha256": "a7445104aa53f1298c9a700ea727cba00a7037af1c4f023a69eea9391492d8a6"
         }
       ]
     },
@@ -672,15 +910,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-R-BR-front.jpg",
-          "sourceFilename": "KP-SK-144-R-BR-01-正視圖-01.jpg",
-          "sha256": "bb01eff7fd1019942480fb8492a7ae216ebfdd1a601725310e769f4512c835ed"
+          "filename": "KP-SK-144-R-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-R-BR-01-正視圖-Logo.png",
+          "sha256": "bab3442f560c3d8c2af94fa3b7a97ccf78a5378a5c7a6b8cfd16add981657b65"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-R-BR-oblique.jpg",
-          "sourceFilename": "KP-SK-144-R-BR-02-斜側視圖-01.jpg",
-          "sha256": "d9148da3e0f88bfbecd100883f6c74323e10c309d188f75c8fca846a25952036"
+          "filename": "KP-SK-144-R-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-R-BR-02-斜側視圖-Logo.png",
+          "sha256": "98b2ba635bd82c9303cec2fa079b5f7fed582d3e0c468e55bc4f6edd14211c9c"
         }
       ]
     },
@@ -691,15 +931,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-M-GN-front.jpg",
-          "sourceFilename": "KP-SK-144-M-GN-01-正視圖-01.jpg",
-          "sha256": "95efab9ad3042a0080164ece2a9b7e11b714ca7c07d7f9ca7531c5eb484566a9"
+          "filename": "KP-SK-144-M-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-M-GN-01-正視圖-Logo.png",
+          "sha256": "faf3e641894fdd9e1bfbe0626394438dd0cf2d9cbee3384cf8b2b8f8bb529b95"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-M-GN-oblique.jpg",
-          "sourceFilename": "KP-SK-144-M-GN-02-斜側視圖-01.jpg",
-          "sha256": "9a0e00668b52c37389b48ef5855a11e7e479148109dbd9dde3fd0afb2711345a"
+          "filename": "KP-SK-144-M-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-M-GN-02-斜側視圖-Logo.png",
+          "sha256": "921ecf2ba646714c1d944d260bfd18bbe6971c6f077cd02ece510e51f1ca5872"
         }
       ]
     },
@@ -710,15 +952,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-M-RD-front.jpg",
-          "sourceFilename": "KP-SK-144-M-RD-01-正視圖-01.jpg",
-          "sha256": "66c751caaa95c99921452c4b0bb76f1c2369c1c26577c0214e274acd350dfa2a"
+          "filename": "KP-SK-144-M-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-M-RD-01-正視圖-Logo.png",
+          "sha256": "a3352e22a611883d04b938940742dd7c28b88dc789ef8f176cc9df21301672ed"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-M-RD-oblique.jpg",
-          "sourceFilename": "KP-SK-144-M-RD-02-斜側視圖-01.jpg",
-          "sha256": "4f2f25ce578cec26e901a4c8d2eb69b6339210bd8166192763651b17c85d8834"
+          "filename": "KP-SK-144-M-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-M-RD-02-斜側視圖-Logo.png",
+          "sha256": "c1ea114c3daad9f444612fbb86b3ef496c58ddeca272b1c3297458225141a33a"
         }
       ]
     },
@@ -729,15 +973,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-M-BG-front.jpg",
-          "sourceFilename": "KP-SK-144-M-BG-01-正視圖-01.jpg",
-          "sha256": "5b1a9d2b4fe3046daf76cb11d496ce9a48f441b03e36874f4c61d28aaaf1958d"
+          "filename": "KP-SK-144-M-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-M-BG-01-正視圖-Logo.png",
+          "sha256": "e8e63d7b356a4683aefe347d9b78a2c9b6819d0f48f9b6eb4f6c019bfe90beef"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-M-BG-oblique.jpg",
-          "sourceFilename": "KP-SK-144-M-BG-02-斜側視圖-01.jpg",
-          "sha256": "3a5d37dcecabcfd623016f4d4beb68f6563cfe891825bed083c4b8404a9cb5e7"
+          "filename": "KP-SK-144-M-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-M-BG-02-斜側視圖-Logo.png",
+          "sha256": "10f192020dc725e977b9ab4aa06e4411b4c576b282f9ee4f954bf67b0b6f5aec"
         }
       ]
     },
@@ -748,15 +994,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-SK-144-M-BR-front.jpg",
-          "sourceFilename": "KP-SK-144-M-BR-01-正視圖-01.jpg",
-          "sha256": "0a9b08a6ded5d360563a82235ff9ed60d4b80420e3552d3fe88bebd874ad313e"
+          "filename": "KP-SK-144-M-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-M-BR-01-正視圖-Logo.png",
+          "sha256": "c77c3e46ccb0923965b986fe7b965e5287cee3327a469deb8d37bbbedb66d8ce"
         },
         {
           "view": "oblique",
-          "filename": "KP-SK-144-M-BR-oblique.jpg",
-          "sourceFilename": "KP-SK-144-M-BR-02-斜側視圖-01.jpg",
-          "sha256": "63258d834e09ced7059da021464d15565912b57fe467bea04a65e4c4c0374271"
+          "filename": "KP-SK-144-M-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-SK-144-M-BR-02-斜側視圖-Logo.png",
+          "sha256": "200f53403ad004c92a0fcff5af6d27a08f9c67bdeba8cbedb04cea0850e1986b"
         }
       ]
     },
@@ -767,15 +1015,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-ST-072-GN-front.jpg",
-          "sourceFilename": "KP-ST-072-GN-01-正視圖-01.jpg",
-          "sha256": "f118991157130e07ca21a55a1401a553a78eed83280da3bc2e9609727fcc41a6"
+          "filename": "KP-ST-072-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-ST-072-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "2d466f9a5d39749a22875e35ab9c8367825e4a1a39a73b44b4298d27a511e8cb"
         },
         {
           "view": "oblique",
-          "filename": "KP-ST-072-GN-oblique.jpg",
-          "sourceFilename": "KP-ST-072-GN-02-斜側視圖-01.jpg",
-          "sha256": "8db33b2fedaa94f43ee3a46e7e48b1ed6ec412eab83a05ba62ce2b145379f865"
+          "filename": "KP-ST-072-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-ST-072-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "89ab3003bb0f338f5e752a898f1605a38caea0822fc9ff7db8807fb298389f2a"
         }
       ]
     },
@@ -786,15 +1036,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-ST-072-RD-front.jpg",
-          "sourceFilename": "KP-ST-072-RD-01-正視圖-01.jpg",
-          "sha256": "0209a0d47ab8be4cee050d59029242e6a60265e40a9d7f4b72cd9dcb58dd4618"
+          "filename": "KP-ST-072-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-ST-072-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "47f41258ff22daa6c622e2269efc005137eb96d94b84615bf2b9f67b6967de98"
         },
         {
           "view": "oblique",
-          "filename": "KP-ST-072-RD-oblique.jpg",
-          "sourceFilename": "KP-ST-072-RD-02-斜側視圖-01.jpg",
-          "sha256": "39f631eb3a6836b49870ce0ba4b1be39d30baec1c9174192aeacfccf4003787b"
+          "filename": "KP-ST-072-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-ST-072-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "dea65adc33a5619cc7758703f4e49b64ab50f79e40b5a92e4d29e44650a54f8f"
         }
       ]
     },
@@ -805,15 +1057,17 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-ST-072-BG-front.jpg",
-          "sourceFilename": "KP-ST-072-BG-01-正視圖-01.jpg",
-          "sha256": "0958a0cbc43aca46aafb268e2d5f558706da599c280a4168a13b460f4f96b0ad"
+          "filename": "KP-ST-072-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-ST-072-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "e71dd10e80c9176f593e78c6602b4663d3c4bf6d1de11484c163e8456c5e9835"
         },
         {
           "view": "oblique",
-          "filename": "KP-ST-072-BG-oblique.jpg",
-          "sourceFilename": "KP-ST-072-BG-02-斜側視圖-01.jpg",
-          "sha256": "c003ae20453c1b8ed871f44a48bf28a16ab19ded7967c77d9e7c048023f47461"
+          "filename": "KP-ST-072-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-ST-072-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "08a88b0264a71d05d7a415f8331066f69a3003faa7da6727166f0de19356a5e2"
         }
       ]
     },
@@ -824,167 +1078,269 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-ST-072-BR-front.jpg",
-          "sourceFilename": "KP-ST-072-BR-01-正視圖-01.jpg",
-          "sha256": "cb729006b01dbd9f8450edff9f5e1e7c9d790c910b350159b8c144af85a88f5f"
+          "filename": "KP-ST-072-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-ST-072-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "38fe2aa98326d853dfe83c4b57130cda9ca5d49fa48ba99a72bd613271492dc9"
         },
         {
           "view": "oblique",
-          "filename": "KP-ST-072-BR-oblique.jpg",
-          "sourceFilename": "KP-ST-072-BR-02-斜側視圖-01.jpg",
-          "sha256": "f0c3e0398be980ebacee127bcc78a97867094f310c8f723d479674805145fed8"
+          "filename": "KP-ST-072-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-ST-072-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "7c7a3ad850c67fca201ec2099abc221f58f75ddf85e538af194695e1ca947808"
         }
       ]
     },
     {
-      "sku": "KP-GS-016",
+      "sku": "KP-EB-072",
       "color": "green",
       "code": "GN",
       "views": [
         {
           "view": "front",
-          "filename": "KP-GS-016-GN-front.jpg",
-          "sourceFilename": "KP-GS-016-GN-01-正視圖-01.jpg",
-          "sha256": "bc670d41d537dd3415e581fc929b95604b23f83459083aa7c75c8f57fbd04cf4"
+          "filename": "KP-EB-072-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-EB-072-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "e23ea976910ec9a667506d66a78eee2f527fbbae390f36cf79ebf98114b8a0c4"
         },
         {
           "view": "oblique",
-          "filename": "KP-GS-016-GN-oblique.jpg",
-          "sourceFilename": "KP-GS-016-GN-02-斜側視圖-01.jpg",
-          "sha256": "72b2930c7adad09e93fe5779d7c5b7607ce724a7e9c8588000b365a7c290fdd1"
+          "filename": "KP-EB-072-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-EB-072-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "d2742813b34b978f9cd5323f68a0f1897d851e7ee1a627145412b98acbf5c0b3"
         }
       ]
     },
     {
-      "sku": "KP-GS-016",
+      "sku": "KP-EB-072",
       "color": "red",
       "code": "RD",
       "views": [
         {
           "view": "front",
-          "filename": "KP-GS-016-RD-front.jpg",
-          "sourceFilename": "KP-GS-016-RD-01-正視圖-01.jpg",
-          "sha256": "57ca239aa524f49ba2d1cd68b70980ab5bcc2f09e0e99408e994fd141ce5ccbb"
+          "filename": "KP-EB-072-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-EB-072-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "7c3384146ffc43c2fadfb24354461cf05875af46ae11496b427125ebfa4c0ea8"
         },
         {
           "view": "oblique",
-          "filename": "KP-GS-016-RD-oblique.jpg",
-          "sourceFilename": "KP-GS-016-RD-02-斜側視圖-01.jpg",
-          "sha256": "e978053937f2e596265a2cf3be684eef159e8998cd5a0e3ca838ee642e2513e2"
+          "filename": "KP-EB-072-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-EB-072-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "79e20a906878afee2a74776b41bc42923351acf3dcf7d633b2e758f0de95d65d"
         }
       ]
     },
     {
-      "sku": "KP-GS-016",
+      "sku": "KP-EB-072",
       "color": "beige",
       "code": "BG",
       "views": [
         {
           "view": "front",
-          "filename": "KP-GS-016-BG-front.jpg",
-          "sourceFilename": "KP-GS-016-BG-01-正視圖-01.jpg",
-          "sha256": "e0e9bf939ec971eadc4ed2b59ae0e9c37e5ce44fd532260e5669b6bc29169de3"
+          "filename": "KP-EB-072-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-EB-072-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "a52b0e672229346bebd2aabfa603bd1b914b7920fb9e9acf2d872e99ad3cdbf6"
         },
         {
           "view": "oblique",
-          "filename": "KP-GS-016-BG-oblique.jpg",
-          "sourceFilename": "KP-GS-016-BG-02-斜側視圖-01.jpg",
-          "sha256": "2f99059f833fc4d69bcb5676d5f6433ffddea1d696b3310a2c91d59b258b9d89"
+          "filename": "KP-EB-072-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-EB-072-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "7308ba24a6ed49c4301c091df438f2f12b1f82afbc60416f0b527104b257f597"
         }
       ]
     },
     {
-      "sku": "KP-GS-016",
+      "sku": "KP-EB-072",
       "color": "brown",
       "code": "BR",
       "views": [
         {
           "view": "front",
-          "filename": "KP-GS-016-BR-front.jpg",
-          "sourceFilename": "KP-GS-016-BR-01-正視圖-01.jpg",
-          "sha256": "c56e3c801db86c3c34caaa136f55e74f69a8a96229a5fe00d7ea6abdc93abd01"
+          "filename": "KP-EB-072-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-EB-072-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "b47c704a6ef45111dc8d604ed967357c79c9aadd6711e76a25f687302b5410cd"
         },
         {
           "view": "oblique",
-          "filename": "KP-GS-016-BR-oblique.jpg",
-          "sourceFilename": "KP-GS-016-BR-02-斜側視圖-01.jpg",
-          "sha256": "2f6c58608bb26e2a95ad8d10fe592449e22b9789f76be1d01ddc6dde46d96280"
+          "filename": "KP-EB-072-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-EB-072-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "35177e0ebead3d2ac32958cf4aec3e74fc28d42258bfdbc443f6e80985a1fdfc"
         }
       ]
     },
     {
-      "sku": "KP-GS-020",
+      "sku": "KP-GC-016",
       "color": "green",
       "code": "GN",
       "views": [
         {
           "view": "front",
-          "filename": "KP-GS-020-GN-front.jpg",
-          "sourceFilename": "KP-GS-020-GN-01-正視圖-01.jpg",
-          "sha256": "ec0b8927aab5b52155b24a6b0a97e437b83d9716fea88baab6f83bc7a41c5c41"
+          "filename": "KP-GC-016-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-016-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "995fca79d5759aab5d1acbce67d435b6fe53b87da6b10382546fbaa9e4da166a"
         },
         {
           "view": "oblique",
-          "filename": "KP-GS-020-GN-oblique.jpg",
-          "sourceFilename": "KP-GS-020-GN-02-斜側視圖-01.jpg",
-          "sha256": "dc5085bda6a228ee5f0c4979c1a37928f5fca125c24416962d8dc3a1a34aaa13"
+          "filename": "KP-GC-016-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-016-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "f0b4ee10e2682f6d5dd1620dafb69b768c58f10594c77fba698bf4baed83f51c"
         }
       ]
     },
     {
-      "sku": "KP-GS-020",
+      "sku": "KP-GC-016",
       "color": "red",
       "code": "RD",
       "views": [
         {
           "view": "front",
-          "filename": "KP-GS-020-RD-front.jpg",
-          "sourceFilename": "KP-GS-020-RD-01-正視圖-01.jpg",
-          "sha256": "4f50bae1d89389181d7abde05f00e812a2857264dcd3b12d1ef8a29e835f6d5f"
+          "filename": "KP-GC-016-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-016-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "ede8035f2c8bf1611358a489cd2506bb2d6faf9d10b10dd59f4c1ad8ac706a13"
         },
         {
           "view": "oblique",
-          "filename": "KP-GS-020-RD-oblique.jpg",
-          "sourceFilename": "KP-GS-020-RD-02-斜側視圖-01.jpg",
-          "sha256": "8ad421c802503d0eb92022564647923cffc7544aa3ed813e09e5b251afc1ffbb"
+          "filename": "KP-GC-016-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-016-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "a91f6ec834963325f3ae54ad428a5b8a6209bf3e2bba46dd8a4c8a44eed0b00b"
         }
       ]
     },
     {
-      "sku": "KP-GS-020",
+      "sku": "KP-GC-016",
       "color": "beige",
       "code": "BG",
       "views": [
         {
           "view": "front",
-          "filename": "KP-GS-020-BG-front.jpg",
-          "sourceFilename": "KP-GS-020-BG-01-正視圖-01.jpg",
-          "sha256": "15cda709b987b44cc00502fadb963ac14ec8c28d8532c24c7cbff83eec782d45"
+          "filename": "KP-GC-016-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-016-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "9c9024f5cee7b54e3605072f2f8a77c9c4240db12c0549ea8e9110db9e48a5ec"
         },
         {
           "view": "oblique",
-          "filename": "KP-GS-020-BG-oblique.jpg",
-          "sourceFilename": "KP-GS-020-BG-02-斜側視圖-01.jpg",
-          "sha256": "3aa988231ed34408d0d9c5d2d13413611cae8fed0afd15cb433ed1b414df2a14"
+          "filename": "KP-GC-016-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-016-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "ed9f586594de9764988111c6c185b32f7db25c6544af5a6c4f47bbe0404896a7"
         }
       ]
     },
     {
-      "sku": "KP-GS-020",
+      "sku": "KP-GC-016",
       "color": "brown",
       "code": "BR",
       "views": [
         {
           "view": "front",
-          "filename": "KP-GS-020-BR-front.jpg",
-          "sourceFilename": "KP-GS-020-BR-01-正視圖-01.jpg",
-          "sha256": "87a52fb446f6073ced6e5e727db6a5d5330f26078e68db462c2b8a578b56d52b"
+          "filename": "KP-GC-016-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-016-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "29aaa91deab0b862d65e20c156f0ec0e3ebd687992cf4906927d2b6447f6a882"
         },
         {
           "view": "oblique",
-          "filename": "KP-GS-020-BR-oblique.jpg",
-          "sourceFilename": "KP-GS-020-BR-02-斜側視圖-01.jpg",
-          "sha256": "7760b18bd4f72f43c6f6e45c67accb41d08a8f7c0984fe0204d96c5461301c3b"
+          "filename": "KP-GC-016-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-016-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "f86ab3124967a6ad5ff167d64ecff8cc251d1b9f54235de5bb2e6bd316a0c0a8"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GC-020",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GC-020-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-020-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "34775e4490c8ad2f96e388ec02e2ff40084b1468673d37a31e9cb27ca9ac4548"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GC-020-GN-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-020-GN-02-斜側視圖-01-實體Logo.png",
+          "sha256": "44d29e1ea296a06c3caf41f69cb0457b929120858a18bfd18202de895aa07629"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GC-020",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GC-020-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-020-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "36a28e17a8ae206bc98e3fa46f9e665e0285f797e208adff14c6b1f80548d682"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GC-020-RD-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-020-RD-02-斜側視圖-01-實體Logo.png",
+          "sha256": "096c5d9516c305cdde3e6f3877594868d686bccecc3b38d85cc44a4439e6d50d"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GC-020",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GC-020-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-020-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "73813fc1d2e10a8669a2c2194ff32043387228b5855607fde3dfdf71ba45cc56"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GC-020-BG-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-020-BG-02-斜側視圖-01-實體Logo.png",
+          "sha256": "f63c416fe2e21822fc615021cefa65b22645986c93576c37ac30e263b165ab85"
+        }
+      ]
+    },
+    {
+      "sku": "KP-GC-020",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-GC-020-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-020-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "197c5f65f1101d526f2374c39977992bb214e681e9bacf89cb7198292c5635e5"
+        },
+        {
+          "view": "oblique",
+          "filename": "KP-GC-020-BR-oblique.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-GC-020-BR-02-斜側視圖-01-實體Logo.png",
+          "sha256": "e5e62941ca0cf800efef6201e120dcd102458fabc11c6d8d41f1ebd43cdcb39d"
         }
       ]
     },
@@ -995,9 +1351,10 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-CT-071-GN-front.jpg",
-          "sourceFilename": "KP-CT-071-GN-01-正視圖-01.jpg",
-          "sha256": "4f7d61983e0779401f6895cefb471582aef5ff1c8ade106a1051c4a4accd2ad1"
+          "filename": "KP-CT-071-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-CT-071-GN-01-正視圖-01-實體Logo.png",
+          "sha256": "64cc45408bb75c2b950a2eedc4380ffa6095d5ac5c3a6ac476d27374a7fe90ee"
         }
       ]
     },
@@ -1008,9 +1365,10 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-CT-071-RD-front.jpg",
-          "sourceFilename": "KP-CT-071-RD-01-正視圖-01.jpg",
-          "sha256": "7cb2085937b843d0e9d0271e7e4e66da2b9d1f79ff1c4a1558298d245a44d525"
+          "filename": "KP-CT-071-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-CT-071-RD-01-正視圖-01-實體Logo.png",
+          "sha256": "e1c3ea5bfcff31b7386d02b30df6e859472a2a14efc842d96d09f5fe8c905087"
         }
       ]
     },
@@ -1021,9 +1379,10 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-CT-071-BG-front.jpg",
-          "sourceFilename": "KP-CT-071-BG-01-正視圖-01.jpg",
-          "sha256": "232fb33409cda4087ef18566f80d79d10a5b0e410e074b8251a1f65d6ee9eb7d"
+          "filename": "KP-CT-071-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-CT-071-BG-01-正視圖-01-實體Logo.png",
+          "sha256": "8123b9354737a86e0fc30b9f0b928c7b8fad31585c73d324d3048fc994da8877"
         }
       ]
     },
@@ -1034,9 +1393,10 @@
       "views": [
         {
           "view": "front",
-          "filename": "KP-CT-071-BR-front.jpg",
-          "sourceFilename": "KP-CT-071-BR-01-正視圖-01.jpg",
-          "sha256": "bc01e70caf1dd5817da831aaa9fe1814348fdd72542e7eeaa9041bfd08b9bd2d"
+          "filename": "KP-CT-071-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "KP-CT-071-BR-01-正視圖-01-實體Logo.png",
+          "sha256": "e9c2582d7cd4f3e0b673529163c6fb08194901e9933c34a5989a436750dcc511"
         }
       ]
     }

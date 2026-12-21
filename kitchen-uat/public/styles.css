@@ -1,24 +1,24 @@
 @font-face {
   font-family: "Source Han Sans TW";
-  src: url("/brand/fonts/SourceHanSansTW-Regular.otf") format("opentype");
+  src: url("./brand/fonts/SourceHanSansTW-Regular.otf") format("opentype");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Source Han Sans TW";
-  src: url("/brand/fonts/SourceHanSansTW-Bold.otf") format("opentype");
+  src: url("./brand/fonts/SourceHanSansTW-Bold.otf") format("opentype");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: Montserrat;
-  src: url("/brand/fonts/Montserrat-Regular.ttf") format("truetype");
+  src: url("./brand/fonts/Montserrat-Regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Montserrat;
-  src: url("/brand/fonts/Montserrat-Medium.ttf") format("truetype");
+  src: url("./brand/fonts/Montserrat-Medium.ttf") format("truetype");
   font-weight: 500 800;
   font-display: swap;
 }
@@ -180,3 +180,4 @@ footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1
   .shop-list a { white-space: normal; }
   footer { font-size: 10px; }
 }
+

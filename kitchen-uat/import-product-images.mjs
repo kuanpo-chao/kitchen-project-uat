@@ -17,13 +17,15 @@ for (const product of products) {
   for (const [color, code] of Object.entries(colorCodes)) {
     const views = [];
     for (const [number, view, label] of [['01', 'front', '正視圖'], ['02', 'oblique', '斜側視圖']]) {
-      const expected = `${product.sku}-${code}-${number}-${label}-01.jpg`;
+      const candidates = [`${product.sku}-${code}-${number}-${label}-01-實體Logo.png`, `${product.sku}-${code}-${number}-${label}-Logo.png`].filter(name => files.includes(name));
+      if (candidates.length > 1) throw new Error(`Ambiguous product view: ${product.sku}/${code}/${view}`);
+      const expected = candidates[0];
       // Exact original filename excludes size charts, drafts and similar SKUs.
-      if (!files.includes(expected)) continue;
+      if (!expected) continue;
       const bytes = await readFile(join(source, product.sku, expected));
-      const filename = `${product.sku}-${code}-${view}.jpg`;
+      const filename = `${product.sku}-${code}-${view}.png`;
       await writeFile(new URL(filename, destination), bytes);
-      views.push({ view, filename, sourceFilename: expected, sha256: createHash('sha256').update(bytes).digest('hex') });
+      views.push({ view, filename, contentType: 'image/png', sourceFilename: expected, sha256: createHash('sha256').update(bytes).digest('hex') });
     }
     if (views.some(image => image.view === 'front')) entries.push({ sku: product.sku, color, code, views });
     else missing.push({ sku: product.sku, color, reason: 'Missing exact front product photo' });

@@ -11,6 +11,7 @@ const palette = new Map(colors.map(color => [color.id, color]));
 const files = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
+  ['/api-config.js', ['api-config.js', 'text/javascript; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/brand/logo-horizontal.svg', ['brand/logo-horizontal.svg', 'image/svg+xml']],
   ['/brand/favicon.svg', ['brand/favicon.svg', 'image/svg+xml']],
@@ -18,10 +19,6 @@ const files = new Map([
   ['/brand/fonts/SourceHanSansTW-Bold.otf', ['brand/fonts/SourceHanSansTW-Bold.otf', 'font/otf']],
   ['/brand/fonts/Montserrat-Regular.ttf', ['brand/fonts/Montserrat-Regular.ttf', 'font/ttf']],
   ['/brand/fonts/Montserrat-Medium.ttf', ['brand/fonts/Montserrat-Medium.ttf', 'font/ttf']],
-  ['/flow-v2.html', ['flow-v2.html', 'text/html; charset=utf-8']],
-  ['/flow-v2.svg', ['flow-v2.svg', 'image/svg+xml']],
-  ['/flow-v2.pdf', ['flow-v2.pdf', 'application/pdf']],
-  ['/flow-v2.png', ['flow-v2.png', 'image/png']],
 ]);
 const maxImageBytes = 8 * 1024 * 1024;
 const maxBody = Math.ceil(maxImageBytes * 4 / 3) + 8192;
@@ -109,11 +106,12 @@ const qualitySchema = {
 };
 const estimates = { '/api/analyze': [20, 90], '/api/render': [180, 480], '/api/recolor': [120, 420] };
 
-export function createUatServer({ worker = createCodexWorker(), readReference = readProductImage, publicOrigin = process.env.UAT_PUBLIC_ORIGIN } = {}) {
+export function createUatServer({ worker = createCodexWorker(), readReference = readProductImage, publicOrigin = process.env.UAT_PUBLIC_ORIGIN, frontendOrigin = process.env.UAT_FRONTEND_ORIGIN } = {}) {
   const publicUrl = publicOrigin ? new URL(publicOrigin) : null;
   if (publicUrl && (publicUrl.protocol !== 'https:' || publicUrl.origin !== publicOrigin || publicUrl.username || publicUrl.password)) {
     throw new Error('UAT_PUBLIC_ORIGIN 必須是完整 HTTPS 來源，不含路徑。');
   }
+  if (frontendOrigin && (new URL(frontendOrigin).origin !== frontendOrigin || !frontendOrigin.startsWith('https://'))) throw new Error('UAT_FRONTEND_ORIGIN 必須是 HTTPS 來源。');
   const sessions = new Map();
   let queue = Promise.resolve();
   let pending = 0;
@@ -128,7 +126,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
     try {
       for (const reference of references) {
         const bytes = await readReference(reference.source);
-        reference.image = photo(`data:image/jpeg;base64,${bytes.toString('base64')}`).value;
+        reference.image = photo(`data:${reference.contentType || 'image/jpeg'};base64,${bytes.toString('base64')}`).value;
       }
       return references;
     } catch {
@@ -219,6 +217,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
       'Integrate the units into the SOURCE photograph as a photorealistic interior photograph. Match its lens, horizon and vanishing points. Align feet to the actual floor plane and backs to the wall. Maintain physically plausible scale and depth, natural occlusion and continuous contact shadows. Adapt steel reflections and white balance to the room illumination while retaining authentic product material texture. Remove the studio white background from the inserted products. Keep the source photograph crop and aspect ratio. Do not stylize, beautify the room, add extra modules or invent different cabinet designs. Do not add labels, logos or text.',
       width === null ? 'Absolute room measurements are unknown. Use visually plausible scale.' : `The user measured a ${width} cm available span. The nominal total module width is ${total} cm.`,
       ...references.map((reference, index) => `Input image ${index + 2} is ${reference.sku}, ${reference.color}, ${reference.view} view. Two views of one SKU depict the SAME module. Insert exactly the quantity specified in the module list. Use the product shape, material, pattern and hardware from these images.`),
+      'Preserve the small physical brand emblem attached to the product. Do not copy the floating corner watermark or the white studio background from reference photos into the room.',
       session.qualityFeedback?.key === createHash('sha256').update(JSON.stringify(input)).digest('hex')
         ? `The previous attempt with these same settings failed visual review. Correct this specific defect while continuing to follow the original product photos: ${session.qualityFeedback.note}` : '',
     ].join('\n');
@@ -234,13 +233,24 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
     try {
       const isPublic = !!publicUrl && request.headers.host === publicUrl.host;
       if (!isPublic && !/^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(request.headers.host || '')) fail(403, '請使用指定的 UAT 網址。');
+      const fromFrontend = !!frontendOrigin && request.headers.origin === frontendOrigin;
+      if (fromFrontend) {
+        response.setHeader('Access-Control-Allow-Origin', frontendOrigin);
+        response.setHeader('Vary', 'Origin');
+        response.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+        response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      }
+      if (request.method === 'OPTIONS') {
+        if (!fromFrontend) fail(403, '此來源未開放存取。');
+        response.writeHead(204); return response.end();
+      }
       const { pathname: path } = new URL(request.url, 'http://localhost');
       if (request.method === 'GET' && path.startsWith('/api/product-image/')) {
         const match = /^\/api\/product-image\/([A-Z0-9-]+)\/(green|red|beige|brown)\/(front|oblique)$/.exec(path);
         const reference = match && productViews(match[1], match[2]).find(view => view.view === match[3]);
         if (!reference) fail(404, '這款產品照片尚未確認。');
         const bytes = await readReference(reference);
-        response.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-cache' });
+        response.writeHead(200, { 'Content-Type': reference.contentType || 'image/jpeg', 'Cache-Control': 'no-cache' });
         return response.end(bytes);
       }
       if (request.method === 'GET' && files.has(path)) {
@@ -250,7 +260,8 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
         return response.end(contents);
       }
       const now = Date.now();
-      const id = /(?:^|;\s*)kp_uat=([a-f0-9-]+)(?:;|$)/.exec(request.headers.cookie || '')?.[1];
+      const id = /^Bearer ([a-f0-9-]+)$/.exec(request.headers.authorization || '')?.[1]
+        || /(?:^|;\s*)kp_uat=([a-f0-9-]+)(?:;|$)/.exec(request.headers.cookie || '')?.[1];
       const existing = sessions.get(id);
       const session = existing?.expires > now ? existing : null;
       if (request.method === 'GET' && path === '/api/session') return json(response, 200, { member: !!session, aiReady: await worker.ready(), provider: 'codex' });
@@ -273,14 +284,14 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
         }, ...job.result });
       }
       if (request.method !== 'POST' || !['/api/sign-in', '/api/analyze', '/api/render', '/api/recolor'].includes(path)) fail(404, '找不到這個頁面。');
-      if (request.headers.origin !== (isPublic ? publicUrl.origin : `http://${request.headers.host}`)) fail(403, '請從指定的測試頁送出請求。');
+      if (!fromFrontend && request.headers.origin !== (isPublic ? publicUrl.origin : `http://${request.headers.host}`)) fail(403, '請從指定的測試頁送出請求。');
       if (path === '/api/sign-in') {
         for (const [key, value] of sessions) if (value.expires <= now) sessions.delete(key);
-        if (session) return json(response, 200, { member: true });
+        if (session) return json(response, 200, { member: true, ...(fromFrontend ? { sessionToken: id } : {}) });
         if (sessions.size >= 100) fail(429, '測試工作階段已滿，請稍後再試。');
         const member = randomUUID();
         sessions.set(member, { expires: now + sessionAge });
-        return json(response, 200, { member: true }, { 'Set-Cookie': `kp_uat=${member}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${sessionAge / 1000}${isPublic ? '; Secure' : ''}` });
+        return json(response, 200, { member: true, ...(fromFrontend ? { sessionToken: member } : {}) }, { 'Set-Cookie': `kp_uat=${member}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${sessionAge / 1000}${isPublic ? '; Secure' : ''}` });
       }
       if (!session) fail(401, '請先登入 UAT 測試會員。');
       const input = await body(request);

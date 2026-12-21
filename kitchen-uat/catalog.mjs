@@ -18,8 +18,8 @@ const slugs = {
   'KP-SK-144-R': 'kp-sk-144-r-144-公分洗台-右',
   'KP-ST-072': 'kp-st-072-72-公分爐台',
   'KP-EB-072': 'kp-eb-072-72-公分嵌爐台',
-  'KP-GS-016': 'kp-gs-016-16kg瓦斯箱',
-  'KP-GS-020': 'kp-gs-020-20kg瓦斯箱',
+  'KP-GC-016': 'kp-gs-016-16kg瓦斯箱',
+  'KP-GC-020': 'kp-gs-020-20kg瓦斯箱',
 };
 const descriptions = {
   PL: 'stainless steel worktop, no sink or cooktop',
@@ -27,6 +27,7 @@ const descriptions = {
   ST: 'low stove support module, no sink',
   EB: 'built-in cooktop module, no sink',
   GS: 'closed gas cylinder cabinet, no visible cylinder',
+  GC: 'closed gas cylinder cabinet, no visible cylinder',
   CT: 'corner cabinet module, use the reference shape to form a corner layout',
   WC: 'wall-mounted cabinet',
   HD: 'hood cabinet',
@@ -48,3 +49,5 @@ export const products = spec.models.map(model => {
     image: null,
   };
 });
+
+

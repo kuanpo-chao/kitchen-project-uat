@@ -2,7 +2,7 @@
 
 管理資訊系統期末報告 Vibe Coding 專案。使用實際商品參考照，將使用者廚房照片模擬成廚具配置，支援四款實售門板色、品牌浮水印與 Wix 商品頁導購。
 
-[開啟課堂 UAT](https://cat-prozac-app-loved.trycloudflare.com)（暫時網址，主持人的電腦與服務需保持開啟）。
+[開啟課堂 UAT](https://kuanpo-chao.github.io/kitchen-project-uat/)（GitHub Pages 操作介面；實際 AI 服務仍需主持人的電腦保持開啟）。
 
 ## 執行 UAT
 
@@ -26,6 +26,8 @@ cloudflared tunnel --url http://127.0.0.1:4182
 ```
 
 取得網址後，在本機 `kitchen-uat/.env` 設定 `UAT_PUBLIC_ORIGIN=https://實際取得的網址.trycloudflare.com`，再重新啟動 UAT。只能填入來源，不包含結尾斜線與路徑。服務只接受指定公開來源與本機來源，公開會員 cookie 使用 Secure。
+
+GitHub Pages 介面需另設 `UAT_FRONTEND_ORIGIN=https://kuanpo-chao.github.io`。執行 `node build-pages.mjs https://實際後端網址.trycloudflare.com` 更新 `docs/`，提交並推送後由 GitHub Pages 發布。跨站工作階段憑證只留在頁面記憶體，不依賴第三方 cookie；重新整理後需再次點選模擬會員登入。
 
 電腦、Codex 登入狀態、UAT 與連線工具都需保持運作。每次重建連線網址可能改變，需同步更新設定。這是短期展示，並非永久上線服務；持有網址的人可以操作模擬會員並消耗主持人的方案用量。
 

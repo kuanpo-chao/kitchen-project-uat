@@ -1,4 +1,6 @@
+import { apiOrigin } from './api-config.js';
 const $ = id => document.getElementById(id);
+let sessionToken = '';
 const selected = new Map();
 const variants = new Map();
 const stages = [...document.querySelectorAll('.stage')];
@@ -17,9 +19,14 @@ let busy = false;
 
 async function api(path, data) {
   const options = data === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) };
-  const response = await fetch(`/api/${path}`, options);
+  if (sessionToken) options.headers = { ...options.headers, Authorization: `Bearer ${sessionToken}` };
+  if (apiOrigin) options.credentials = 'omit';
+  let response;
+  try { response = await fetch(`${apiOrigin}/api/${path}`, options); }
+  catch { throw new Error('模擬服務目前無法連線，請稍後再試或通知展示管理者。'); }
   const value = await response.json();
   if (!response.ok) throw new Error(value.error || '目前無法完成，請重試。');
+  if (value.sessionToken) sessionToken = value.sessionToken;
   return value;
 }
 
@@ -28,7 +35,7 @@ async function aiJob(path, data, runningMessage) {
   let timing;
   const receivedAt = Date.now();
   const visual = node('img', 'processing-mark');
-  visual.src = '/brand/favicon.svg';
+  visual.src = './brand/favicon.svg';
   visual.alt = '';
   visual.setAttribute('aria-hidden', 'true');
   const content = node('div', 'processing-content');
@@ -369,7 +376,7 @@ $('download').onclick = () => run('正在加入品牌浮水印與 T&C 字樣…'
   preview.src = variants.get(activeColor);
   await preview.decode();
   const logo = new Image();
-  logo.src = '/brand/logo-horizontal.svg';
+  logo.src = './brand/logo-horizontal.svg';
   await logo.decode();
   const canvas = node('canvas');
   canvas.width = preview.naturalWidth;
@@ -423,6 +430,10 @@ $('back-result').onclick = () => { message(); go(3, false); $('results-title').f
 try {
   const [config, session] = await Promise.all([api('catalog'), api('session')]);
   ({ products: catalog, colors } = config);
+  if (apiOrigin) catalog = catalog.map(product => ({ ...product,
+    image: product.image ? apiOrigin + product.image : null,
+    images: Object.fromEntries(Object.entries(product.images).map(([color, image]) => [color, image ? apiOrigin + image : null])),
+  }));
   $('service-note').hidden = session.aiReady;
   showCatalog();
   showSelection();

@@ -26,6 +26,23 @@ test('public demo accepts only its configured HTTPS origin and issues secure coo
   assert.throws(() => createUatServer({ publicOrigin: 'http://demo.example.com' }));
 });
 
+test('GitHub Pages can authenticate without third-party cookies; other origins cannot', async t => {
+  const frontendOrigin = 'https://kuanpo-chao.github.io';
+  const { url } = await session(t, { frontendOrigin, worker: { ready: async () => true } });
+  const preflight = await fetch(`${url}/api/sign-in`, { method: 'OPTIONS', headers: { Origin: frontendOrigin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type,authorization' } });
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('access-control-allow-origin'), frontendOrigin);
+  const login = await fetch(`${url}/api/sign-in`, { method: 'POST', headers: { Origin: frontendOrigin } });
+  const { sessionToken } = await login.json();
+  assert.match(sessionToken, /^[a-f0-9-]+$/);
+  const status = await fetch(`${url}/api/session`, { headers: { Origin: frontendOrigin, Authorization: `Bearer ${sessionToken}` } });
+  assert.equal((await status.json()).member, true);
+  const rejected = await fetch(`${url}/api/sign-in`, { method: 'POST', headers: { Origin: 'https://evil.example' } });
+  assert.equal(rejected.status, 403);
+  assert.equal(rejected.headers.get('access-control-allow-origin'), null);
+  for (const path of ['/flow-v2.html', '/flow-v2.svg', '/flow-v2.png', '/flow-v2.pdf']) assert.equal((await fetch(url + path)).status, 404);
+});
+
 async function session(t, options) {
   const server = createUatServer(options).listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -72,7 +89,7 @@ test('live UAT routes validate membership, photo inspection, rendering, recolor 
   assert.deepEqual(colors.map(color => color.name), ['茄芷紅', '茄芷綠', '枕木咖', '蜜豆奶']);
   assert.equal(products.find(product => product.sku === 'KP-ST-072').height, 65);
   assert.ok(products.find(product => product.sku === 'KP-SK-072S-R').images.beige);
-  assert.equal(products.find(product => product.sku === 'KP-PL-100').images.green, null);
+  assert.ok(products.find(product => product.sku === 'KP-PL-100').images.green);
   assert.equal((await call('/api/analyze', { image, consent: true })).status, 401);
   assert.equal((await call('/api/sign-in', {}, 'https://example.com')).status, 403);
   assert.equal((await call('/api/sign-in', {})).status, 200);
@@ -94,7 +111,7 @@ test('live UAT routes validate membership, photo inspection, rendering, recolor 
   assert.match(prompt, /sink basin on the right/);
   assert.equal(source, image);
   assert.equal(references.length, 4);
-  assert.ok(references.every(reference => reference.startsWith('data:image/jpeg;base64,')));
+  assert.ok(references.every(reference => reference.startsWith('data:image/png;base64,')));
   assert.match(prompt, /Input image 2 is KP-SK-100-R, 茄芷綠, front/);
   assert.match(prompt, /Input image 3 is KP-SK-100-R, 茄芷綠, oblique/);
   assert.match(calls.at(-1).prompt, /contact shadows/);
@@ -147,7 +164,7 @@ test('exact model and color images are required and read from the verified local
   const { call, url } = await session(t, { worker });
   await call('/api/sign-in', {});
   await call('/api/analyze', { image, consent: true });
-  const input = { image, color: 'green', width: null, items: [{ sku: 'KP-PL-100', quantity: 1 }] };
+  const input = { image, color: 'green', width: null, items: [{ sku: 'KP-WC-040', quantity: 1 }] };
   assert.equal((await call('/api/render', input)).status, 422);
   assert.equal((await call('/api/render', { ...input, items: [{ sku: 'KP-SK-072-S0', quantity: 1 }] })).status, 400);
   assert.equal((await call('/api/render', { ...input, items: [{ sku: 'KP-SK-072', quantity: 1 }] })).status, 422);
@@ -226,3 +243,4 @@ test('running jobs expose real phases and estimates and prevent duplicate submis
   assert.equal((await fetch(`${url}/api/analyze`, options)).status, 409);
   release();
 });
+

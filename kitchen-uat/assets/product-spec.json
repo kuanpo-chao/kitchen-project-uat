@@ -75,12 +75,12 @@
     {
       "name": "16kg 瓦斯箱",
       "type": "瓦斯箱",
-      "sku": "KP-GS-016"
+      "sku": "KP-GC-016"
     },
     {
       "name": "20kg 瓦斯箱",
       "type": "瓦斯箱",
-      "sku": "KP-GS-020"
+      "sku": "KP-GC-020"
     },
     {
       "name": "71cm 角台",
@@ -211,14 +211,14 @@
       "depth": 56
     },
     {
-      "sku": "KP-GS-020",
+      "sku": "KP-GC-020",
       "name": "20kg 瓦斯箱",
       "width": 40,
       "height": 99,
       "depth": 56
     },
     {
-      "sku": "KP-GS-016",
+      "sku": "KP-GC-016",
       "name": "16kg 瓦斯箱",
       "width": 40,
       "height": 88,
@@ -293,3 +293,5 @@
     }
   ]
 }
+
+
