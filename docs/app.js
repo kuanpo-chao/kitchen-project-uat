@@ -439,6 +439,7 @@ try {
   showSelection();
   go(session.member ? 2 : 1, false);
   if (session.member) $('member-status').textContent = '模擬會員已登入';
+  $('sign-in').disabled = false;
 } catch (error) {
   $('sign-in').disabled = true;
   message(error.message);

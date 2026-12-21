@@ -49,5 +49,3 @@ export const products = spec.models.map(model => {
     image: null,
   };
 });
-
-

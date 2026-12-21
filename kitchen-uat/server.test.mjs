@@ -243,4 +243,3 @@ test('running jobs expose real phases and estimates and prevent duplicate submis
   assert.equal((await fetch(`${url}/api/analyze`, options)).status, 409);
   release();
 });
-
