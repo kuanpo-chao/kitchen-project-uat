@@ -282,7 +282,9 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
         if (!session) fail(401, '請先登入 UAT 測試會員。');
         const job = session.job;
         if (!job || path !== `/api/jobs/${job.id}`) fail(404, '找不到這筆任務，請重新送出。');
-        if (job.status === 'failed') return json(response, job.code, { error: job.error });
+        // The status resource was fetched successfully even when its AI task failed.
+        // Keep application failures in the envelope so proxies do not replace 5xx JSON.
+        if (job.status === 'failed') return json(response, 200, { status: 'failed', code: job.code, error: job.error });
         const ahead = [...sessions.values()].map(value => value.job).filter(other => other && other !== job && other.queuedAt <= job.queuedAt && ['queued', 'running'].includes(other.status)).length;
         return json(response, 200, { status: job.status, timing: {
           phase: job.phase, queuedAt: job.queuedAt, startedAt: job.startedAt,

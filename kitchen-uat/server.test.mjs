@@ -59,6 +59,7 @@ async function session(t, options) {
     for (;;) {
       const poll = await fetch(`${url}/api/jobs/${result.body.id}`, { headers: { Cookie: cookie } });
       const job = await poll.json();
+      if (job.status === 'failed') return { status: job.code, body: job };
       if (!poll.ok || job.status === 'completed') return { status: poll.status, body: job };
       await new Promise(resolve => setTimeout(resolve, 10));
     }
@@ -153,6 +154,22 @@ test('Codex worker failure is returned from the job and permits a retry', async 
   assert.match(result.body.error, /登入 Codex/);
   loggedIn = true;
   assert.equal((await call('/api/analyze', { image, consent: true })).body.report.scene, 'empty');
+});
+
+test('AI failure details use a successful status-resource envelope to survive public proxies', async t => {
+  const origin = 'https://kuanpo-chao.github.io';
+  const { url } = await session(t, { frontendOrigin: origin, worker: { ready: async () => true, inspect: async () => { throw Object.assign(new Error('外觀檢查未通過，已保留照片。'), { status: 502 }); } } });
+  const login = await fetch(`${url}/api/sign-in`, { method: 'POST', headers: { Origin: origin } });
+  const { sessionToken } = await login.json();
+  const headers = { Origin: origin, Authorization: `Bearer ${sessionToken}`, 'Content-Type': 'application/json' };
+  const submitted = await fetch(`${url}/api/analyze`, { method: 'POST', headers, body: JSON.stringify({ image, consent: true, requestId: '12345678-1234-1234-1234-123456789012' }) });
+  const { id } = await submitted.json();
+  const status = await fetch(`${url}/api/jobs/${id}`, { headers });
+  assert.equal(status.status, 200);
+  assert.equal(status.headers.get('access-control-allow-origin'), origin);
+  assert.deepEqual(await status.json(), { status: 'failed', code: 502, error: '外觀檢查未通過，已保留照片。' });
+  const recovered = await fetch(`${url}/api/session`, { headers });
+  assert.deepEqual((await recovered.json()).activeJob, { id, requestId: '12345678-1234-1234-1234-123456789012' });
 });
 
 test('exact model and color images are required and read from the verified local index', async t => {

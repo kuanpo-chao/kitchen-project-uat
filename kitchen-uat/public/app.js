@@ -94,6 +94,7 @@ async function aiJob(path, data, runningMessage) {
   try {
     for (;;) {
       const result = await readJob(`jobs/${id}`);
+      if (result.status === 'failed') throw new Error(result.error || '本次模擬未能完成，請重試。');
       if (result.status === 'completed') {
         $('completion-note').textContent = path === 'analyze' ? '照片分析完成。' : '圖片已完成，外觀一致性檢查已通過。';
         $('completion-note').hidden = false;
