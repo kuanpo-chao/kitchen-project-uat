@@ -1,5 +1,5 @@
-import { apiOrigin } from './api-config.js';
-import { createApiClient } from './api-client.js';
+import { apiOrigin } from './api-config.js?v=342f08ce601e';
+import { createApiClient } from './api-client.js?v=ad1b26df4fca';
 const $ = id => document.getElementById(id);
 const selected = new Map();
 const variants = new Map();

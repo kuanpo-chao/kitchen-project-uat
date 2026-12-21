@@ -14,7 +14,11 @@ export function createApiClient({ origin = '', fetcher = fetch, pause = ms => ne
         const timer = setTimeout(() => controller.abort(), 20000);
         try {
           response = await fetcher(`${origin}/api/${path}`, { ...options, signal: controller.signal });
-          const raw = await response.text();
+          clearTimeout(timer);
+          const bodyTimer = setTimeout(() => controller.abort(), 90000);
+          let raw;
+          try { raw = await response.text(); }
+          finally { clearTimeout(bodyTimer); }
           try { value = JSON.parse(raw); }
           catch { throw new Error('Invalid gateway response'); }
         } finally { clearTimeout(timer); }
