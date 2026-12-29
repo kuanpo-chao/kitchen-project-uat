@@ -1,17 +1,17 @@
 export function createApiClient({ origin = '', fetcher = fetch, pause = ms => new Promise(resolve => setTimeout(resolve, ms)), onReconnect = () => {} } = {}) {
   let sessionToken = '';
-  async function request(path, data) {
+  async function request(path, data, policy = {}) {
     const headers = data === undefined ? {} : { 'Content-Type': 'application/json' };
     if (sessionToken) headers.Authorization = `Bearer ${sessionToken}`;
     const options = { headers, ...(data === undefined ? {} : { method: 'POST', body: JSON.stringify(data) }), ...(origin ? { credentials: 'omit' } : {}) };
     // Retry reads only. A failed POST may already have created an AI job.
-    const attempts = data === undefined ? 6 : 1;
+    const attempts = data === undefined ? (policy.attempts ?? 6) : 1;
     for (let attempt = 0; attempt < attempts; attempt++) {
       let response;
       let value;
       try {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 20000);
+        const timer = setTimeout(() => controller.abort(), policy.timeoutMs ?? 20000);
         try {
           response = await fetcher(`${origin}/api/${path}`, { ...options, signal: controller.signal });
           clearTimeout(timer);

@@ -1,1 +1,1 @@
-export const apiOrigin = "https://cat-prozac-app-loved.trycloudflare.com";
+export const apiOrigin = "https://email-simultaneously-discipline-steel.trycloudflare.com";

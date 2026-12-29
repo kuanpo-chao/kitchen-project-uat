@@ -16,6 +16,7 @@ let targetColor = '';
 let baseColor = '';
 let measuredWidth = null;
 let busy = false;
+let initialized = false;
 
 let reconnecting = false;
 const api = createApiClient({ origin: apiOrigin, onReconnect: active => { reconnecting = active; } });
@@ -308,6 +309,10 @@ $('photo').addEventListener('change', () => {
 });
 $('consent').addEventListener('change', updateReady);
 $('sign-in').onclick = () => run('正在開啟模擬會員工作階段…', async () => {
+  if (!initialized) {
+    try { await initialize(false); }
+    catch { throw new Error('模擬服務尚未連線，請稍後再按「重新連線並繼續」。'); }
+  }
   await api('sign-in', {});
   $('member-status').textContent = '模擬會員已登入';
   go(2, false);
@@ -449,8 +454,9 @@ $('shop').onclick = () => {
 };
 $('back-result').onclick = () => { message(); go(3, false); $('results-title').focus(); };
 
-try {
-  const [config, session] = await Promise.all([api('catalog'), api('session')]);
+async function initialize(navigate = true) {
+  const policy = { attempts: 2, timeoutMs: 8000 };
+  const [config, session] = await Promise.all([api('catalog', undefined, policy), api('session', undefined, policy)]);
   ({ products: catalog, colors } = config);
   if (apiOrigin) catalog = catalog.map(product => ({ ...product,
     image: product.image ? apiOrigin + product.image : null,
@@ -459,10 +465,18 @@ try {
   $('service-note').hidden = session.aiReady;
   showCatalog();
   showSelection();
-  go(session.member ? 2 : 1, false);
+  if (navigate) go(session.member ? 2 : 1, false);
   if (session.member) $('member-status').textContent = '模擬會員已登入';
+  initialized = true;
+  $('sign-in').textContent = '以測試會員繼續 →';
+}
+
+$('sign-in').textContent = '正在連線，請稍候…';
+try {
+  await initialize();
+} catch {
+  message('模擬服務尚未連線。請稍後按「重新連線並繼續」，無須重新整理頁面。');
+  $('sign-in').textContent = '重新連線並繼續 →';
+} finally {
   $('sign-in').disabled = false;
-} catch (error) {
-  $('sign-in').disabled = true;
-  message(error.message);
 }
