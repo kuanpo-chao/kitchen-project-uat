@@ -13,6 +13,7 @@ const files = new Map([
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/api-config.js', ['api-config.js', 'text/javascript; charset=utf-8']],
   ['/api-client.js', ['api-client.js', 'text/javascript; charset=utf-8']],
+  ['/image-export.js', ['image-export.js', 'text/javascript; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/brand/logo-horizontal.svg', ['brand/logo-horizontal.svg', 'image/svg+xml']],
   ['/brand/favicon.svg', ['brand/favicon.svg', 'image/svg+xml']],
@@ -112,9 +113,10 @@ const qualitySchema = {
     productMatch: { type: 'boolean' },
     roomPreserved: { type: 'boolean' },
     realistic: { type: 'boolean' },
+    noGraphicBranding: { type: 'boolean' },
     note: { type: 'string' },
   },
-  required: ['productMatch', 'roomPreserved', 'realistic', 'note'],
+  required: ['productMatch', 'roomPreserved', 'realistic', 'noGraphicBranding', 'note'],
 };
 const estimates = { '/api/analyze': [20, 90], '/api/render': [180, 480], '/api/recolor': [120, 420] };
 
@@ -175,7 +177,8 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
     job.phase = 'generating';
     job.phaseStartedAt = Date.now();
     const referenceImages = references.map(reference => reference.image);
-    const result = photo(await worker.edit(image.value, prompt, referenceImages));
+    const cleanPrompt = prompt + '\nRemove pre-existing graphic brand banners, margin logos and T&C captions from the source image. Do not add any graphic watermark, footer or terms text. Preserve physical emblems attached to the product. The application adds one official brand footer only when exporting.';
+    const result = photo(await worker.edit(image.value, cleanPrompt, referenceImages));
     if (result.hash === image.hash) fail(502, '生成服務回傳了原始照片，請重試。');
     job.phase = 'verifying';
     job.phaseStartedAt = Date.now();
@@ -185,10 +188,11 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
       'Check productMatch against the reference door count, panel seams and texture, handle shape and location, sink side, countertop profile, cabinet legs and module count. References showing two angles depict the SAME unit.',
       'Check roomPreserved for the same camera, wall/floor geometry, windows, doors, fixed utilities and objects outside the authorized replacement zone.',
       'Check realistic for correct shared perspective, contact with floor, plausible scale, coherent scene lighting, contact shadows and stainless reflections. Reject floating feet, intersecting units, warped handles, duplicate sinks or obvious pasted white backgrounds.',
+      'Set noGraphicBranding true only when the result has no graphic watermark, brand footer, margin logo or T&C captions. Physical emblems attached to cabinet surfaces are allowed and must not be treated as graphic watermarks.',
       recolor ? 'The source is an existing simulation. Only the selected cabinet door material/color may change.' : 'Old cabinetry and movable clutter may be removed only as explicitly authorized in the requested operation.',
       'Return the required JSON. Be conservative about clearly visible defects. Explain any issue briefly in Traditional Chinese. These are visual checks, not a measurement or installation certification.',
     ].join('\n'), qualitySchema, [image.value, ...referenceImages]);
-    if (quality?.productMatch !== true || quality.roomPreserved !== true || quality.realistic !== true || typeof quality.note !== 'string') {
+    if (quality?.productMatch !== true || quality.roomPreserved !== true || quality.realistic !== true || quality.noGraphicBranding !== true || typeof quality.note !== 'string') {
       const note = typeof quality?.note === 'string' ? quality.note.slice(0, 240) : '商品細節、背景或光影未通過檢查。';
       job.qualityFeedback = note;
       fail(502, `模擬圖未通過外觀一致性檢查。${note} 已保留原照與選項，可重新生成。`);

@@ -1,5 +1,6 @@
 import { apiOrigin } from './api-config.js';
 import { createApiClient } from './api-client.js';
+import { contentHeight, tagExport } from './image-export.js';
 const $ = id => document.getElementById(id);
 const selected = new Map();
 const variants = new Map();
@@ -325,15 +326,16 @@ async function normalize(file) {
   let bitmap;
   try { bitmap = await createImageBitmap(file); } catch { throw new Error('無法讀取這張照片，請重新選檔。'); }
   try {
-    if (Math.min(bitmap.width, bitmap.height) < 320) throw new Error('照片解析度太低。請重拍，並包含完整配置區。');
-    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    const height = contentHeight(new Uint8Array(await file.arrayBuffer()), bitmap.width, bitmap.height);
+    if (Math.min(bitmap.width, height) < 320) throw new Error('照片解析度太低。請重拍，並包含完整配置區。');
+    const scale = Math.min(1, 1600 / Math.max(bitmap.width, height));
     const canvas = node('canvas');
     canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
+    canvas.height = Math.round(height * scale);
     const context = canvas.getContext('2d', { alpha: false });
     context.fillStyle = '#fff';
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    context.drawImage(bitmap, 0, 0, bitmap.width, height, 0, 0, canvas.width, canvas.height);
     return canvas.toDataURL('image/jpeg', .9);
   } finally { bitmap.close(); }
 }
@@ -401,7 +403,7 @@ $('back-upload').onclick = () => { message(); go(2); };
 function showResult() {
   $('rendered').src = variants.get(activeColor);
   showReferences('result-references', activeColor);
-  $('result-caption').textContent = `AI 模擬 · ${colorName(activeColor)}`;
+  $('result-caption').textContent = `AI 模擬 · ${chosen().map(product => product.name).join('、')} · ${colorName(activeColor)}`;
   $('result-note').textContent = measuredWidth === null ? '概念預覽｜尺寸待確認' : `概念預覽｜已提供 ${measuredWidth} 公分牆寬作為參考`;
   $('download-note').hidden = true;
   $('variants').replaceChildren(...[...variants.keys()].map(color => {
@@ -446,30 +448,33 @@ $('download').onclick = () => run('正在加入品牌浮水印與 T&C 字樣…'
   const preview = new Image();
   preview.src = variants.get(activeColor);
   await preview.decode();
+  const pictureBytes = Uint8Array.from(atob(variants.get(activeColor).split(',')[1]), character => character.charCodeAt(0));
+  const pictureHeight = contentHeight(pictureBytes, preview.naturalWidth, preview.naturalHeight);
   const logo = new Image();
   logo.src = './brand/logo-horizontal.svg';
   await logo.decode();
   const canvas = node('canvas');
   canvas.width = preview.naturalWidth;
-  const unit = Math.min(preview.naturalWidth, preview.naturalHeight) / 1000;
+  const unit = Math.min(preview.naturalWidth, pictureHeight) / 1000;
   const logoWidth = Math.min(preview.naturalWidth - 32, Math.max(190, 220 * unit));
   const logoHeight = logoWidth * logo.naturalHeight / logo.naturalWidth;
   const padding = Math.max(16, 20 * unit);
   const textSize = Math.max(12, 16 * unit);
   const footer = Math.ceil(logoHeight + padding * 3 + textSize * 1.5);
-  canvas.height = preview.naturalHeight + footer;
+  canvas.height = pictureHeight + footer;
   const ctx = canvas.getContext('2d');
-  ctx.drawImage(preview, 0, 0);
+  ctx.drawImage(preview, 0, 0, preview.naturalWidth, pictureHeight, 0, 0, preview.naturalWidth, pictureHeight);
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, preview.naturalHeight, canvas.width, footer);
-  ctx.drawImage(logo, padding, preview.naturalHeight + padding, logoWidth, logoHeight);
+  ctx.fillRect(0, pictureHeight, canvas.width, footer);
+  ctx.drawImage(logo, padding, pictureHeight + padding, logoWidth, logoHeight);
   await document.fonts.load(`${textSize}px "Source Han Sans TW"`, '模擬示意');
   ctx.font = `${textSize}px "Source Han Sans TW", sans-serif`;
   ctx.fillStyle = '#1e242b';
   ctx.textBaseline = 'middle';
-  ctx.fillText('T&C｜AI 模擬示意', padding, preview.naturalHeight + logoHeight + padding * 2 + textSize * .75);
-  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-  if (!blob) throw new Error('匯出圖片失敗，請重試。');
+  ctx.fillText('T&C｜AI 模擬示意', padding, pictureHeight + logoHeight + padding * 2 + textSize * .75);
+  const output = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!output) throw new Error('匯出圖片失敗，請重試。');
+  const blob = await tagExport(output, preview.naturalWidth, pictureHeight);
   const link = node('a');
   link.href = URL.createObjectURL(blob);
   link.download = `Kitchen-Project-${activeColor}.png`;
@@ -480,12 +485,12 @@ $('download').onclick = () => run('正在加入品牌浮水印與 T&C 字樣…'
 
 $('shop').onclick = () => {
   message();
-  $('shop-intro').textContent = `已沿用你的模擬選擇。進入 Wix 商品頁後，可選取同一款門板色「${colorName(activeColor)}」。`;
+  $('shop-intro').textContent = '立即前往廚房計畫 Kitchen Project 選購';
   $('shop-list').replaceChildren(...chosen().map(product => {
     const row = node('li');
     const details = node('div');
     details.append(node('strong', '', product.name), node('div', 'muted small', `${product.sku} · ${selected.get(product.sku)} 件 · ${colorName(activeColor)}`));
-    const link = node(product.url ? 'a' : 'span', product.url ? '' : 'muted small', product.url ? '開啟 Wix 商品頁 →' : '商品頁待串接');
+    const link = node(product.url ? 'a' : 'span', product.url ? '' : 'muted small', product.url ? '前往查看商品 →' : '商品頁待串接');
     if (product.url) {
       link.href = product.url;
       link.target = '_blank';

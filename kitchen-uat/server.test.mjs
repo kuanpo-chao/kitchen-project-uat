@@ -75,7 +75,7 @@ test('live UAT routes validate membership, photo inspection, rendering, recolor 
     ready: async () => true,
     inspect: async (image, prompt, schema, references) => {
       calls.push({ kind: 'inspect', image, prompt, schema, references });
-      return schema.properties.productMatch ? { productMatch: true, roomPreserved: true, realistic: true, note: '通過。' } : report;
+      return schema.properties.productMatch ? { productMatch: true, roomPreserved: true, realistic: true, noGraphicBranding: true, note: '通過。' } : report;
     },
     edit: async (source, prompt, references) => {
       calls.push({ kind: 'edit', image: source, prompt, references });
@@ -211,7 +211,7 @@ test('unchanged images and failed visual checks are withheld while preserving re
       assert.equal(source, renderedImage);
       assert.equal(refs[0], image);
       assert.equal(refs.length, 4);
-      return { productMatch: acceptable, roomPreserved: true, realistic: acceptable, note: acceptable ? '通過。' : '把手變形。' };
+      return { productMatch: acceptable, roomPreserved: true, realistic: acceptable, noGraphicBranding: true, note: acceptable ? '通過。' : '把手變形。' };
     },
     edit: async (source, prompt) => { lastPrompt = prompt; return noChange ? image : renderedImage; },
   };
@@ -291,7 +291,7 @@ test('five-unit corner bundle uses its exact photos and technical guidance witho
   const edits = [];
   const worker = {
     ready: async () => true,
-    inspect: async (_source, _prompt, schema) => schema.properties.productMatch ? { productMatch: true, roomPreserved: true, realistic: true, note: '通過。' } : { scene: 'empty', existing: false, clutter: false, note: '空廚房。' },
+    inspect: async (_source, _prompt, schema) => schema.properties.productMatch ? { productMatch: true, roomPreserved: true, realistic: true, noGraphicBranding: true, note: '通過。' } : { scene: 'empty', existing: false, clutter: false, note: '空廚房。' },
     edit: async (source, prompt, references) => { edits.push({ prompt, references }); return source === image ? renderedImage : image; },
   };
   const { call } = await session(t, { worker });
