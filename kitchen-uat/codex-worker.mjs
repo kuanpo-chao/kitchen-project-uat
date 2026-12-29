@@ -15,10 +15,31 @@ export function createCodexWorker({ executable = process.env.UAT_CODEX_BIN || 'c
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
     !/^(OPENAI_API_KEY|CODEX_API_KEY|CODEX_ACCESS_TOKEN|GEMINI_API_KEY|GOOGLE_API_KEY)$/i.test(key)));
   const generatedRoot = join(env.CODEX_HOME || join(homedir(), '.codex'), 'generated_images');
+  let installedExecutable;
+  let checkedAt = 0;
+
+  async function resolveExecutable() {
+    if (process.platform !== 'win32' || executable !== 'codex') return executable;
+    if (installedExecutable && Date.now() - checkedAt < 60000) {
+      try { await stat(installedExecutable); return installedExecutable; } catch { installedExecutable = null; }
+    }
+    try {
+      // Background services may retain PATH entries from an older desktop release.
+      const { stdout } = await execute('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
+        '(Get-AppxPackage -Name OpenAI.Codex | Sort-Object Version -Descending | Select-Object -First 1).InstallLocation'],
+      { env, timeout: 10000, windowsHide: true });
+      const directory = stdout.trim();
+      if (directory && isAbsolute(directory)) {
+        const candidate = join(directory, 'app', 'resources', 'codex.exe');
+        if ((await stat(candidate)).isFile()) { installedExecutable = candidate; checkedAt = Date.now(); return candidate; }
+      }
+    } catch { /* A standalone CLI installation can still be found through PATH. */ }
+    return executable;
+  }
 
   async function ready() {
     try {
-      const { stdout, stderr } = await execute(executable, ['login', 'status'], { env, timeout: 10000, windowsHide: true });
+      const { stdout, stderr } = await execute(await resolveExecutable(), ['login', 'status'], { env, timeout: 10000, windowsHide: true });
       return /Logged in using ChatGPT/i.test(`${stdout}\n${stderr}`);
     } catch {
       return false;
@@ -53,7 +74,7 @@ export function createCodexWorker({ executable = process.env.UAT_CODEX_BIN || 'c
 
       let stdout;
       try {
-        const task = execute(executable, args, { env, cwd: dir, timeout: schema ? 120000 : 360000, maxBuffer: 4 * 1024 * 1024, windowsHide: true });
+        const task = execute(await resolveExecutable(), args, { env, cwd: dir, timeout: schema ? 120000 : 360000, maxBuffer: 4 * 1024 * 1024, windowsHide: true });
         task.child.stdin.on('error', () => {});
         task.child.stdin.end(`${instruction}\n\n${prompt}\n\nAttached image paths in input order:\n${inputs.slice(0, images.length).join('\n')}\nFor image editing, include the source image and all reference images as tool inputs, preserving this order.`);
         ({ stdout } = await task);
