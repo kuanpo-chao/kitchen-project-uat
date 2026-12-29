@@ -173,31 +173,58 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
     return report;
   }
 
-  async function edit(image, prompt, references, job, recolor = false) {
-    job.phase = 'generating';
-    job.phaseStartedAt = Date.now();
+  async function edit(image, prompt, references, job, recolor = false, previousFailure = null) {
     const referenceImages = references.map(reference => reference.image);
-    const cleanPrompt = prompt + '\nRemove pre-existing graphic brand banners, margin logos and T&C captions from the source image. Do not add any graphic watermark, footer or terms text. Preserve physical emblems attached to the product. The application adds one official brand footer only when exporting.';
-    const result = photo(await worker.edit(image.value, cleanPrompt, referenceImages));
-    if (result.hash === image.hash) fail(502, '生成服務回傳了原始照片，請重試。');
-    job.phase = 'verifying';
-    job.phaseStartedAt = Date.now();
-    const quality = await worker.inspect(result.value, [
-      'Visually review the attached kitchen simulation. Image 1 is the generated result, image 2 is the source room or source simulation, and images 3 onward are the exact product references.',
-      `Requested operation (image numbers inside this request refer to the earlier generation step, use the review image roles above for this inspection): ${prompt}`,
-      'Check productMatch against the reference door count, panel seams and texture, handle shape and location, sink side, countertop profile, cabinet legs and module count. References showing two angles depict the SAME unit.',
-      'Check roomPreserved for the same camera, wall/floor geometry, windows, doors, fixed utilities and objects outside the authorized replacement zone.',
-      'Check realistic for correct shared perspective, contact with floor, plausible scale, coherent scene lighting, contact shadows and stainless reflections. Reject floating feet, intersecting units, warped handles, duplicate sinks or obvious pasted white backgrounds.',
-      'Set noGraphicBranding true only when the result has no graphic watermark, brand footer, margin logo or T&C captions. Physical emblems attached to cabinet surfaces are allowed and must not be treated as graphic watermarks.',
-      recolor ? 'The source is an existing simulation. Only the selected cabinet door material/color may change.' : 'Old cabinetry and movable clutter may be removed only as explicitly authorized in the requested operation.',
-      'Return the required JSON. Be conservative about clearly visible defects. Explain any issue briefly in Traditional Chinese. These are visual checks, not a measurement or installation certification.',
-    ].join('\n'), qualitySchema, [image.value, ...referenceImages]);
-    if (quality?.productMatch !== true || quality.roomPreserved !== true || quality.realistic !== true || quality.noGraphicBranding !== true || typeof quality.note !== 'string') {
-      const note = typeof quality?.note === 'string' ? quality.note.slice(0, 240) : '商品細節、背景或光影未通過檢查。';
-      job.qualityFeedback = note;
-      fail(502, `模擬圖未通過外觀一致性檢查。${note} 已保留原照與選項，可重新生成。`);
+    const brandingRule = '\nRemove pre-existing graphic brand banners, margin logos and T&C captions from the source image. Do not add any graphic watermark, footer or terms text. Preserve physical emblems attached to the product. The application adds one official brand footer only when exporting.';
+    let candidate = previousFailure?.candidate ? photo(previousFailure.candidate) : image;
+    let repairNote = previousFailure?.note || '';
+    for (let attempt = previousFailure?.candidate ? 1 : 0; attempt <= 1; attempt++) {
+      const repairing = attempt === 1;
+      job.repairAttempt = attempt;
+      job.phase = repairing ? 'repairing' : 'generating';
+      job.phaseStartedAt = Date.now();
+      if (repairing) job.estimateSeconds = [job.estimateSeconds[0] + 120, job.estimateSeconds[1] + 420];
+      const repairPrompt = [
+        'The previous attempt with these same settings failed visual review. LOCALLY REPAIR input image 1, the existing candidate. Do not regenerate the whole room or redesign the products.',
+        `Correct this specific visible defect: ${repairNote}`,
+        'Input image 2 is the ORIGINAL room photograph or original simulation. Use it to preserve the room geometry and camera. Images 3 onward are exact product or technical references.',
+        'Keep all already correct modules, door counts, selected material, sink orientation, handle offsets, room layout and lighting unchanged. Restore only the defective detail. Preserve realistic occlusion: do not invent extra visible feet where the corresponding foot should be hidden.',
+        'Desired configuration and constraints (image-number references from the original step are omitted):',
+        ...prompt.split('\n').filter(line => !line.startsWith('Input image ')),
+        ...referenceInstructions(references).map(line => line.replace(/^Input image (\d+)/, (_, number) => `Input image ${Number(number) + 1}`)),
+      ].join('\n');
+      const result = photo(await worker.edit(candidate.value, (repairing ? repairPrompt : prompt) + brandingRule, repairing ? [image.value, ...referenceImages] : referenceImages));
+      if (result.hash === image.hash) fail(502, '生成服務回傳了原始照片，請重試。');
+      if (repairing && result.hash === candidate.hash) {
+        job.qualityFeedback = repairNote;
+        job.qualityCandidate = candidate.value;
+        fail(502, `局部修正尚未產生變更。${repairNote} 已保留原照、選項與待修正圖片，可再次修正。`);
+      }
+      job.phase = 'verifying';
+      job.phaseStartedAt = Date.now();
+      const quality = await worker.inspect(result.value, [
+        'Visually review the attached kitchen simulation. Image 1 is the generated result, image 2 is the source room or source simulation, and images 3 onward are the exact product references.',
+        `Requested operation (image numbers inside this request refer to the earlier generation step, use the review image roles above for this inspection): ${prompt}`,
+        'Check productMatch against the reference door count, panel seams and texture, handle shape and location, sink side, countertop profile, cabinet legs and module count. References showing two angles depict the SAME unit.',
+      'Use product PHOTOGRAPHS as the appearance authority. Technical diagrams provide dimensions and proportions only; their illustrative feet and hardware are not visibility requirements for the photographed camera angle.',
+        'Judge only confidently visible defects. A foot hidden by perspective, another module, shadows, cabinet panels or an object is not evidence that it is missing. Do not require all rear or far-side feet to be visible. Mark missing support only when its expected visible attachment or floor-contact location clearly lacks the part relative to the product reference.',
+        'Check roomPreserved for the same camera, wall/floor geometry, windows, doors, fixed utilities and objects outside the authorized replacement zone.',
+        'Check realistic for correct shared perspective, contact with floor, plausible scale, coherent scene lighting, contact shadows and stainless reflections. Reject floating feet, intersecting units, warped handles, duplicate sinks or obvious pasted white backgrounds.',
+        'Set noGraphicBranding true only when the result has no graphic watermark, brand footer, margin logo or T&C captions. Physical emblems attached to cabinet surfaces are allowed and must not be treated as graphic watermarks.',
+        recolor ? 'The source is an existing simulation. Only the selected cabinet door material/color may change.' : 'Old cabinetry and movable clutter may be removed only as explicitly authorized in the requested operation.',
+        'Return the required JSON. Be conservative about clearly visible defects. Explain any issue briefly in Traditional Chinese. These are visual checks, not a measurement or installation certification.',
+      ].join('\n'), qualitySchema, [image.value, ...referenceImages]);
+      if (quality?.productMatch !== true || quality.roomPreserved !== true || quality.realistic !== true || quality.noGraphicBranding !== true || typeof quality.note !== 'string') {
+        const note = typeof quality?.note === 'string' ? quality.note.slice(0, 240) : '商品細節、背景或光影未通過檢查。';
+        job.qualityFeedback = note;
+        job.qualityCandidate = result.value;
+        if (!repairing) { candidate = result; repairNote = note; continue; }
+        fail(502, `局部修正後仍有細節待確認。${note} 已保留原照、選項與待修正圖片，可再次修正。`);
+      }
+      delete job.qualityCandidate;
+      delete job.qualityFeedback;
+      return result;
     }
-    return result;
   }
 
   async function work(path, input, session, job) {
@@ -212,6 +239,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
     }
     const color = palette.get(input.color);
     if (!color) fail(400, '請選擇四種實售門板色之一。');
+    const previousFailure = session.qualityFeedback?.path === path && session.qualityFeedback.key === designKey(input) ? session.qualityFeedback : null;
     if (path === '/api/recolor') {
       if (session.render?.hash !== image.hash) fail(409, '請先生成這張廚房模擬圖，再變更門板色。');
       if (session.render.color === color.id) fail(400, '請選擇不同的門板色。');
@@ -222,7 +250,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
         'Preserve stainless steel countertop and body, handles, sink, appliances, other cabinets, walls, floor, lighting and camera. Do not add or remove objects or text. Output the full original composition.',
         ...referenceInstructions(references),
       ].join('\n');
-      return { image: (await edit(image, prompt, references, job, true)).value, qualityChecked: true };
+      return { image: (await edit(image, prompt, references, job, true, previousFailure)).value, qualityChecked: true, qualityRepairCount: job.repairAttempt || 0 };
     }
     const analysis = session.analysis;
     if (analysis?.hash !== image.hash || analysis.report.scene === 'retake') fail(409, '請先分析這張照片，並確認配置區清楚。');
@@ -242,6 +270,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
       `Place these exact Kitchen Project stainless steel modular units in ${corner ? 'a plausible corner configuration using the actual corner module and visible wall directions' : 'a plausible single run'}: ${modules}. Match number, size proportions, sink orientation and function. Respect visible pipes and obstructions. Do not imply modifications to utilities.`,
       `Use the actual ${color.name} material and visible pattern in the attached product photos for the new cabinet doors. Preserve the exact door count, handle curvature, seam positions, backsplash profile, sink orientation and adjustable legs. Treat product photographs as the visual authority.`,
       'Preserve the individual handle offset relative to each door panel, including deliberately off-center handles. Do not recenter handles or regularize the door design. Copy each panel and its hardware as one intact unit before adapting the perspective.',
+      'Preserve each module\'s independent adjustable feet, including supports near shared seams. Do not merge neighboring modules\' supports. Keep naturally hidden rear feet occluded rather than forcing every foot into view.',
       'Integrate the units into the SOURCE photograph as a photorealistic interior photograph. Match its lens, horizon and vanishing points. Align feet to the actual floor plane and backs to the wall. Maintain physically plausible scale and depth, natural occlusion and continuous contact shadows. Adapt steel reflections and white balance to the room illumination while retaining authentic product material texture. Remove the studio white background from the inserted products. Keep the source photograph crop and aspect ratio. Do not stylize, beautify the room, add extra modules or invent different cabinet designs. Do not add labels, logos or text.',
       width === null ? 'Absolute room measurements are unknown. Use visually plausible scale.' : `The user measured a ${width} cm available span. The nominal total module width is ${total} cm.`,
       ...referenceInstructions(references),
@@ -249,9 +278,9 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
       session.qualityFeedback?.key === designKey(input)
         ? `The previous attempt with these same settings failed visual review. Correct this specific defect while continuing to follow the original product photos: ${session.qualityFeedback.note}` : '',
     ].join('\n');
-    const result = await edit(image, prompt, references, job);
+    const result = await edit(image, prompt, references, job, false, previousFailure);
     session.render = { hash: result.hash, color: color.id, modules, items };
-    return { image: result.value, qualityChecked: true };
+    return { image: result.value, qualityChecked: true, qualityRepairCount: job.repairAttempt || 0 };
   }
 
   return createServer(async (request, response) => {
@@ -307,11 +336,11 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
         if (!job || path !== `/api/jobs/${job.id}`) fail(404, '找不到這筆任務，請重新送出。');
         // The status resource was fetched successfully even when its AI task failed.
         // Keep application failures in the envelope so proxies do not replace 5xx JSON.
-        if (job.status === 'failed') return json(response, 200, { status: 'failed', code: job.code, error: job.error });
+        if (job.status === 'failed') return json(response, 200, { status: 'failed', code: job.code, error: job.error, ...(job.qualityCandidate ? { repairable: true } : {}) });
         const ahead = [...sessions.values()].map(value => value.job).filter(other => other && other !== job && other.queuedAt <= job.queuedAt && ['queued', 'running'].includes(other.status)).length;
         return json(response, 200, { status: job.status, timing: {
           phase: job.phase, queuedAt: job.queuedAt, startedAt: job.startedAt,
-          phaseStartedAt: job.phaseStartedAt, estimateSeconds: job.estimateSeconds, queueAhead: ahead,
+          phaseStartedAt: job.phaseStartedAt, estimateSeconds: job.estimateSeconds, queueAhead: ahead, repairAttempt: job.repairAttempt || 0,
         }, ...job.result });
       }
       if (request.method !== 'POST' || !['/api/sign-in', '/api/analyze', '/api/render', '/api/recolor'].includes(path)) fail(404, '找不到這個頁面。');
@@ -339,13 +368,13 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
         try {
           job.result = await work(path, input, session, job);
           job.status = 'completed';
-          if (path === '/api/render') session.qualityFeedback = null;
+          if (path === '/api/render' || path === '/api/recolor') session.qualityFeedback = null;
         } catch (error) {
           job.status = 'failed';
           job.code = error.status || 500;
           job.error = error.status ? error.message : '處理失敗，請重試。';
-          if (job.qualityFeedback && path === '/api/render') session.qualityFeedback = {
-            key: designKey(input), note: job.qualityFeedback,
+          if (job.qualityFeedback && (path === '/api/render' || path === '/api/recolor')) session.qualityFeedback = {
+            path, key: designKey(input), note: job.qualityFeedback, candidate: job.qualityCandidate,
           };
           if (!error.status) console.error(error.name, error.code || '');
         } finally {

@@ -8,7 +8,7 @@
   <link rel="icon" href="./brand/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./brand/fonts/SourceHanSansTW-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=79bfaf711c3d">
-  <script type="module" src="./app.js?v=90ae680f56e6"></script>
+  <script type="module" src="./app.js?v=9ba23a604f42"></script>
 </head>
 <body>
   <header class="top"><div class="shell top-inner">
@@ -77,7 +77,7 @@
           </div>
         </div>
         <div class="actions"><button class="secondary" id="back-upload" type="button">返回選品與照片</button><button id="generate" class="primary" type="button">生成廚房模擬圖 <span aria-hidden="true">→</span></button></div>
-        <p class="estimate-note align-end">生成與外觀檢查初估約 3–8 分鐘，實際時間依照片與服務狀況調整。</p>
+        <p class="estimate-note align-end">生成與外觀檢查初估約 3–8 分鐘；若需局部修正，會自動修正一次並重新檢查，處理時間另計。</p>
       </div>
 
       <div id="results" class="panel" hidden>
@@ -89,7 +89,7 @@
         <h3>只換門板色</h3><p class="small muted">用初始模擬圖產出另一版，便於比較門板色。畫面顏色為示意。</p>
         <div id="recolor-options" class="colors" role="group" aria-label="改色選項"></div>
         <button id="recolor" type="button" class="secondary">生成門板改色版本</button>
-        <p class="estimate-note">改色與外觀檢查初估約 2–7 分鐘，排隊時間另計。</p>
+        <p class="estimate-note">改色與外觀檢查初估約 2–7 分鐘，排隊及必要的局部修正時間另計。</p>
         <div class="actions"><button class="quiet" id="edit-plan" type="button">返回調整</button><button id="download" class="secondary" type="button">下載模擬圖</button><button id="shop" class="primary" type="button">查看這套廚具 <span aria-hidden="true">→</span></button></div>
         <p id="download-note" class="small muted" role="status" hidden>已匯出含 Kitchen Project 品牌浮水印與 T&amp;C 字樣的圖片。</p>
       </div>

@@ -88,19 +88,23 @@ async function aiJob(path, data, runningMessage) {
     const remaining = elapsed < upper ? `預估還需 ${duration(Math.max(1, lower - elapsed))}–${duration(Math.max(1, upper - elapsed))}`
       : '處理時間超過初估，仍在進行中';
     clock.textContent = `已處理 ${duration(elapsed)} · ${remaining}`;
+    if (timing.phase === 'repairing') clock.textContent = `已處理 ${duration(elapsed)} · 正在局部修正商品細節，完成後會重新檢查。`;
     if (timing.phase === 'verifying') {
       const phaseElapsed = Math.max(0, Math.floor((Date.now() - timing.phaseStartedAt) / 1000));
       clock.textContent = `已處理 ${duration(elapsed)} · ${phaseElapsed < 90 ? '正在檢查商品細節、透視與光影，檢查初估約 20–90 秒。' : '外觀檢查時間較長，仍在進行中。'}`;
     }
   };
   const timer = setInterval(tick, 1000);
-  const labels = { queued: '已送出，正在排隊', preparing: '正在核對實品參考照片', analyzing: '正在辨識廚房與配置區', generating: runningMessage, verifying: '正在檢查生成圖片的外觀一致性' };
+  const labels = { queued: '已送出，正在排隊', preparing: '正在核對實品參考照片', analyzing: '正在辨識廚房與配置區', generating: runningMessage, repairing: '正在修正局部商品細節，保留已正確的配置', verifying: '正在檢查生成圖片的外觀一致性' };
   try {
     for (;;) {
       const result = await readJob(`jobs/${id}`);
-      if (result.status === 'failed') throw new Error(result.error || '本次模擬未能完成，請重試。');
+      if (result.status === 'failed') {
+        if (result.repairable) $(path === 'recolor' ? 'recolor' : 'generate').textContent = path === 'recolor' ? '再次修正改色圖' : '再次修正模擬圖';
+        throw new Error(result.error || '本次模擬未能完成，請重試。');
+      }
       if (result.status === 'completed') {
-        $('completion-note').textContent = path === 'analyze' ? '照片分析完成。' : '圖片已完成，外觀一致性檢查已通過。';
+        $('completion-note').textContent = path === 'analyze' ? '照片分析完成。' : result.qualityRepairCount ? '圖片已完成局部修正，外觀一致性檢查已通過。' : '圖片已完成，外觀一致性檢查已通過。';
         $('completion-note').hidden = false;
         return result;
       }
@@ -303,6 +307,7 @@ function colorButtons(container, current, select) {
 }
 
 function showInitialColors() {
+  $('generate').textContent = '生成廚房模擬圖 →';
   colorButtons('initial-colors', initialColor, color => { initialColor = color; showInitialColors(); });
   showReferences('reference-preview', initialColor);
   checkWidth();

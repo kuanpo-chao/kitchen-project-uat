@@ -9,6 +9,7 @@ import officialStore from './assets/store-catalog.json' with { type: 'json' };
 const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=';
 const image = `data:image/png;base64,${png}`;
 const renderedImage = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWP4XKAIAAPeAYVBDsdhAAAAAElFTkSuQmCC';
+const repairedImage = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
 
 test('public demo accepts only its configured HTTPS origin and issues secure cookies', async t => {
   const { url } = await session(t, { publicOrigin: 'https://demo.example.com', worker: { ready: async () => true } });
@@ -208,12 +209,12 @@ test('unchanged images and failed visual checks are withheld while preserving re
     inspect: async (source, prompt, schema, refs) => {
       if (!schema.properties.productMatch) return { scene: 'empty', existing: false, clutter: false, note: '空廚房。' };
       qualityChecks++;
-      assert.equal(source, renderedImage);
+      assert.equal(source, acceptable ? repairedImage : renderedImage);
       assert.equal(refs[0], image);
       assert.equal(refs.length, 4);
       return { productMatch: acceptable, roomPreserved: true, realistic: acceptable, noGraphicBranding: true, note: acceptable ? '通過。' : '把手變形。' };
     },
-    edit: async (source, prompt) => { lastPrompt = prompt; return noChange ? image : renderedImage; },
+    edit: async (source, prompt) => { lastPrompt = prompt; return noChange ? image : acceptable ? repairedImage : renderedImage; },
   };
   const { call } = await session(t, { worker });
   await call('/api/sign-in', {});
@@ -232,7 +233,7 @@ test('unchanged images and failed visual checks are withheld while preserving re
   const retry = await call('/api/render', input);
   assert.equal(retry.status, 200);
   assert.equal(retry.body.qualityChecked, true);
-  assert.equal(retry.body.image, renderedImage);
+  assert.equal(retry.body.image, repairedImage);
   assert.match(lastPrompt, /previous attempt.*failed visual review/);
   assert.match(lastPrompt, /把手變形/);
 });
@@ -311,4 +312,55 @@ test('five-unit corner bundle uses its exact photos and technical guidance witho
   assert.equal(references[0], `data:image/png;base64,${front.toString('base64')}`);
   assert.equal((await call('/api/recolor', { image: renderedImage, color: 'beige' })).status, 200);
   assert.match(edits[1].prompt, /ONLY.*蜜豆奶/);
+});
+
+test('a failed foot check triggers one local repair of the candidate before publishing', async t => {
+  const edits = [];
+  let checks = 0;
+  const worker = {
+    ready: async () => true,
+    inspect: async (source, prompt, schema) => {
+      if (!schema.properties.productMatch) return { scene: 'empty', existing: false, clutter: false, note: '可模擬。' };
+      checks++;
+      assert.match(prompt, /A foot hidden by perspective/);
+      return { productMatch: checks > 1, roomPreserved: true, realistic: true, noGraphicBranding: true, note: checks > 1 ? '已補齊可見調整腳。' : '右側料理台左前方缺少獨立調整腳。' };
+    },
+    edit: async (source, prompt, references) => {
+      edits.push({ source, prompt, references });
+      return edits.length === 1 ? renderedImage : repairedImage;
+    },
+  };
+  const { call } = await session(t, { worker });
+  await call('/api/sign-in', {});await call('/api/analyze', { image, consent: true });
+  const result = await call('/api/render', { image, width: null, color: 'red', items: [{ sku: 'KP-SK-072S-L', quantity: 1 }, { sku: 'KP-PL-040', quantity: 1 }] });
+  assert.equal(result.status, 200);
+  assert.equal(result.body.image, repairedImage);
+  assert.equal(result.body.qualityRepairCount, 1);
+  assert.equal(edits.length, 2);
+  assert.equal(edits[1].source, renderedImage);
+  assert.equal(edits[1].references[0], image);
+  assert.match(edits[1].prompt, /LOCALLY REPAIR/);
+  assert.match(edits[1].prompt, /右側料理台左前方缺少獨立調整腳/);
+  assert.match(edits[1].prompt, /Keep all already correct modules/);
+});
+
+test('failed repairs remain blocked and the next request resumes from the retained candidate', async t => {
+  const edits = [];
+  let accept = false;
+  const laterImage = `data:image/png;base64,${Buffer.concat([Buffer.from(repairedImage.split(',')[1], 'base64'), Buffer.from('next-test-output')]).toString('base64')}`;
+  const worker = {
+    ready: async () => true,
+    inspect: async (_source, _prompt, schema) => schema.properties.productMatch ? { productMatch: accept, roomPreserved: true, realistic: true, noGraphicBranding: true, note: accept ? '完成。' : '仍缺少可見腳座。' } : { scene: 'empty', existing: false, clutter: false, note: '可模擬。' },
+    edit: async (source, prompt) => { edits.push({source,prompt}); return edits.length === 1 ? renderedImage : edits.length === 2 ? repairedImage : laterImage; },
+  };
+  const { call } = await session(t, { worker });
+  await call('/api/sign-in', {});await call('/api/analyze', { image, consent: true });
+  const input = { image, width: null, color: 'red', items: [{sku:'KP-PL-040',quantity:1}], requestId:'11111111-1111-1111-1111-111111111111' };
+  const rejected = await call('/api/render', input);
+  assert.equal(rejected.status, 502);assert.equal(rejected.body.repairable, true);
+  assert.equal(rejected.body.image, undefined);assert.equal(edits.length, 2);
+  accept = true;
+  const retry = await call('/api/render', {...input,requestId:'22222222-2222-2222-2222-222222222222'});
+  assert.equal(retry.status, 200);assert.equal(edits.length, 3);
+  assert.equal(edits[2].source, repairedImage);assert.match(edits[2].prompt,/仍缺少可見腳座/);
 });
