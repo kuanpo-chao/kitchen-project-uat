@@ -3,7 +3,8 @@ import { once } from 'node:events';
 import { request as httpRequest } from 'node:http';
 import { test } from 'node:test';
 import { createUatServer } from './server.mjs';
-import { productViews, readProductImage } from './product-images.mjs';
+import { productViews, readProductImage, dimensionView } from './product-images.mjs';
+import officialStore from './assets/store-catalog.json' with { type: 'json' };
 
 const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=';
 const image = `data:image/png;base64,${png}`;
@@ -85,7 +86,7 @@ test('live UAT routes validate membership, photo inspection, rendering, recolor 
   assert.equal((await fetch(url)).status, 200);
   assert.equal((await fetch(`${url}/app.js`)).status, 200);
   const { products, colors } = (await call('/api/catalog')).body;
-  assert.equal(products.length, 23);
+  assert.equal(products.length, 22);
   assert.equal(new Set(products.filter(product => product.url).map(product => product.url)).size, products.filter(product => product.url).length);
   assert.deepEqual(colors.map(color => color.name), ['茄芷紅', '茄芷綠', '枕木咖', '蜜豆奶']);
   assert.equal(products.find(product => product.sku === 'KP-ST-072').height, 65);
@@ -104,7 +105,7 @@ test('live UAT routes validate membership, photo inspection, rendering, recolor 
   assert.equal((await call('/api/analyze', { image, consent: true })).body.report.scene, 'existing');
   assert.equal(calls.at(-1).schema.properties.scene.type, 'string');
   assert.equal((await call('/api/render', { ...initial, width: 160 })).status, 400);
-  assert.equal((await call('/api/render', { ...initial, items: [{ sku: 'KP-SK-100-R', quantity: 5 }] })).status, 400);
+  assert.equal((await call('/api/render', { ...initial, items: [{ sku: 'KP-SK-100-R', quantity: 6 }] })).status, 400);
   assert.equal((await call('/api/render', { ...initial, color: 'imaginary' })).status, 400);
   assert.equal((await call('/api/render', initial)).body.image, renderedImage);
   const { prompt, references, image: source } = calls.findLast(call => call.kind === 'edit');
@@ -112,17 +113,18 @@ test('live UAT routes validate membership, photo inspection, rendering, recolor 
   assert.match(prompt, /Keep personal belongings/);
   assert.match(prompt, /sink basin on the right/);
   assert.equal(source, image);
-  assert.equal(references.length, 4);
-  assert.ok(references.every(reference => reference.startsWith('data:image/png;base64,')));
+  assert.equal(references.length, 6);
+  assert.ok(references.every(reference => /^data:image\/(png|jpeg);base64,/.test(reference)));
   assert.match(prompt, /Input image 2 is KP-SK-100-R, 茄芷綠, front/);
-  assert.match(prompt, /Input image 3 is KP-SK-100-R, 茄芷綠, oblique/);
+  assert.match(prompt, /KP-SK-100-R, 茄芷綠, oblique/);
+  assert.match(prompt, /BACKEND-ONLY technical dimension/);
   assert.match(calls.at(-1).prompt, /contact shadows/);
   assert.equal(calls.at(-1).references[0], image);
   assert.equal((await call('/api/recolor', { image: renderedImage, color: 'green' })).status, 400);
   assert.equal((await call('/api/recolor', { image: renderedImage, color: 'beige' })).body.image, image);
   const recolor = calls.findLast(call => call.kind === 'edit');
   assert.match(recolor.prompt, /ONLY.*蜜豆奶/);
-  assert.equal(recolor.references.length, 4);
+  assert.equal(recolor.references.length, 6);
   assert.notEqual(recolor.references[0], references[0]);
   report = { scene: 'empty', existing: false, clutter: false, note: '空廚房。' };
   assert.equal((await call('/api/analyze', { image, consent: true })).body.report.scene, 'empty');
@@ -183,7 +185,7 @@ test('exact model and color images are required and read from the verified local
   await call('/api/sign-in', {});
   await call('/api/analyze', { image, consent: true });
   const input = { image, color: 'green', width: null, items: [{ sku: 'KP-WC-040', quantity: 1 }] };
-  assert.equal((await call('/api/render', input)).status, 422);
+  assert.equal((await call('/api/render', input)).status, 400);
   assert.equal((await call('/api/render', { ...input, items: [{ sku: 'KP-SK-072-S0', quantity: 1 }] })).status, 400);
   assert.equal(edits, 0);
   const front = productViews('KP-SK-100-R', 'beige')[0];
@@ -208,7 +210,7 @@ test('unchanged images and failed visual checks are withheld while preserving re
       qualityChecks++;
       assert.equal(source, renderedImage);
       assert.equal(refs[0], image);
-      assert.equal(refs.length, 3);
+      assert.equal(refs.length, 4);
       return { productMatch: acceptable, roomPreserved: true, realistic: acceptable, note: acceptable ? '通過。' : '把手變形。' };
     },
     edit: async (source, prompt) => { lastPrompt = prompt; return noChange ? image : renderedImage; },
@@ -259,4 +261,54 @@ test('running jobs expose real phases and estimates and prevent duplicate submis
   assert.ok(job.timing.startedAt >= job.timing.queuedAt);
   assert.equal((await fetch(`${url}/api/analyze`, options)).status, 409);
   release();
+});
+
+test('all official singles and bundles have four previews, varied covers and private dimensions', async t => {
+  const { call, url } = await session(t, { worker: { ready: async () => true } });
+  const { products, maxModules } = (await call('/api/catalog')).body;
+  assert.equal(maxModules, 5);
+  assert.equal(products.length, 22);
+  assert.equal(products.filter(product => product.type === '組合').length, 5);
+  assert.ok(products.every(product => !['吊櫃', '機罩'].includes(product.type)));
+  for (const product of products) {
+    assert.equal(product.name, officialStore.products.find(record => record.sku === product.sku).name);
+    assert.equal(Object.values(product.previews).filter(Boolean).length, 4);
+    assert.equal(Object.values(product.images).filter(Boolean).length, 4);
+    assert.equal(product.technicalApproved, undefined);
+  }
+  assert.equal(new Set(products.filter(product => product.type === '料理台').map(product => product.coverColor)).size, 4);
+  const preview = await fetch(`${url}${products[0].previews.red}`);
+  assert.equal(preview.headers.get('content-type'), 'image/webp');
+  assert.equal(preview.status, 200);
+  assert.ok(dimensionView('KP-PL-040'));
+  assert.equal(dimensionView('KP-BD-03'), undefined);
+  assert.equal(dimensionView('KP-BD-04'), undefined);
+  assert.equal((await fetch(`${url}/api/product-image/KP-PL-040/green/dimensions`)).status, 404);
+  assert.equal((await fetch(`${url}/assets/product-images/KP-PL-040-dimensions.jpg`)).status, 404);
+});
+
+test('five-unit corner bundle uses its exact photos and technical guidance without duplicating modules', async t => {
+  const edits = [];
+  const worker = {
+    ready: async () => true,
+    inspect: async (_source, _prompt, schema) => schema.properties.productMatch ? { productMatch: true, roomPreserved: true, realistic: true, note: '通過。' } : { scene: 'empty', existing: false, clutter: false, note: '空廚房。' },
+    edit: async (source, prompt, references) => { edits.push({ prompt, references }); return source === image ? renderedImage : image; },
+  };
+  const { call } = await session(t, { worker });
+  await call('/api/sign-in', {});
+  await call('/api/analyze', { image, consent: true });
+  const input = { image, color: 'red', width: null, items: [{ sku: 'KP-BD-05', quantity: 1 }] };
+  assert.equal((await call('/api/render', { ...input, items: [...input.items, { sku: 'KP-PL-040', quantity: 1 }] })).status, 400);
+  assert.equal((await call('/api/render', { ...input, width: 400 })).status, 400);
+  assert.equal((await call('/api/render', input)).status, 200);
+  const { prompt, references } = edits[0];
+  assert.match(prompt, /5-module L-shaped/);
+  assert.match(prompt, /COMPLETE selected bundle/);
+  assert.match(prompt, /BACKEND-ONLY technical dimension/);
+  assert.match(prompt, /Never draw dimension arrows/);
+  assert.ok(references.length <= 9);
+  const front = await readProductImage(productViews('KP-BD-05', 'red')[0]);
+  assert.equal(references[0], `data:image/png;base64,${front.toString('base64')}`);
+  assert.equal((await call('/api/recolor', { image: renderedImage, color: 'beige' })).status, 200);
+  assert.match(edits[1].prompt, /ONLY.*蜜豆奶/);
 });

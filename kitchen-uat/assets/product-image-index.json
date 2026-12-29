@@ -19,7 +19,15 @@
           "sourceFilename": "KP-PL-040-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "07dd36fcd066598c6887513c5e190e5d3b1cc3fa5e3ecdc301fdf27322eabb3d"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-040-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-040-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "a855e49cbcd9b7dc5d466b1a7d27409797cd0464200f39abd95a6e1686d8da0b",
+        "sha256": "1df22998e3e313d8bb8f6c6298152c60526378c5775c67e4016ee05910c589c7"
+      }
     },
     {
       "sku": "KP-PL-040",
@@ -40,7 +48,15 @@
           "sourceFilename": "KP-PL-040-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "dad4492245748b4eebd26482767c9eb8cbb8fe6a7068cd368c3e7783b67d1a64"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-040-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-040-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "8148a7c3e8649df479a079891a6ebd79c1cc280852cd63fb6ee98836cb526da0",
+        "sha256": "3c763271291d40968607a0d25d74752eaf384a36cc479b0432460d0bcd7436e8"
+      }
     },
     {
       "sku": "KP-PL-040",
@@ -61,7 +77,15 @@
           "sourceFilename": "KP-PL-040-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "117f1e4645f5953fe87fae458b6c8ab991360f064259fc23b57ac6c48035971e"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-040-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-040-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "8468c156cbf0b335527a9eab8dea4621ddfbdd4fc9b07ce585f01d1665942562",
+        "sha256": "c4a57365e5f000e075ed8d5f3b03cd4227e9a2806c0b73852635e1a9d40e82e6"
+      }
     },
     {
       "sku": "KP-PL-040",
@@ -82,7 +106,15 @@
           "sourceFilename": "KP-PL-040-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "63bbb7d890676d1fefe6ce7dbb0fe7cbbdc487299c27210879ccf8f3e19b85fa"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-040-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-040-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "5c61f659962c6d8d1744e3b61d31a27b4aedfb861595727bc773abf2c61b3822",
+        "sha256": "1b1219e4ff5874d1b02d589e90312992169b84f2e96ce68d4599115f2810bf06"
+      }
     },
     {
       "sku": "KP-PL-072",
@@ -103,7 +135,15 @@
           "sourceFilename": "KP-PL-072-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "07a1008ec49f20bcc55ee082cd379e285594a6fb1ba0ac0ee1509e2534331764"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-072-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-072-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "564b883f6abf37803f651b7e0de48e522759253b82be2b4b1c1411a92173a13b",
+        "sha256": "89a4185cca6cdb6d54e36cb72f971471815cc6ac94fac9537aee586db8ed3b7f"
+      }
     },
     {
       "sku": "KP-PL-072",
@@ -124,7 +164,15 @@
           "sourceFilename": "KP-PL-072-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "48e343ad0e78c499a3f85ed4a661039d5176e4f00ffed377d3f6cfbb8e227bf1"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-072-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-072-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "07e0462bdee670053c378d40b433b7c786a3c4a40f0007ad1f21fe3145109474",
+        "sha256": "d0f5409bd9ac98697b920e33bdbb8db286c6839015366253647fad20d120ef32"
+      }
     },
     {
       "sku": "KP-PL-072",
@@ -145,7 +193,15 @@
           "sourceFilename": "KP-PL-072-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "e3238ab50542fb81e64ad75002cb536102d98261322b696544df841e87d89991"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-072-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-072-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "fbe7358159525f9d2a7f167f7e13055afd24712a7191fbb69edba870047c63b2",
+        "sha256": "69c5d1602ff754d42a6bdb1ecbc36321d36481dffed31377b2415021a89f7307"
+      }
     },
     {
       "sku": "KP-PL-072",
@@ -166,7 +222,15 @@
           "sourceFilename": "KP-PL-072-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "453155508ec61cbef58f6b5845efc65c4b454ecaa6be0aaddca325509709df2f"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-072-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-072-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "033bb6b8b9cd6959d7ec6b0226bac817bd996b481e18db07c08a0bc19fe87712",
+        "sha256": "250782114b0bb41f1ca2594ba445b3d4a00d19a7a9b09ee4c8165c2461da662b"
+      }
     },
     {
       "sku": "KP-PL-100",
@@ -187,7 +251,15 @@
           "sourceFilename": "KP-PL-100-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "74c9ea0cf0dac3967d0e4c29847ad168a44ce987dd361ae78ce4f9225b4fa7d9"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-100-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-100-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "162cdd37233c84bd89f6ce50ac615741ac41a825cca5e3b75f9a3b927d26e042",
+        "sha256": "f9970ee9eea4102cddcebd52799649d3ef912a503e8efb865e69014d08369476"
+      }
     },
     {
       "sku": "KP-PL-100",
@@ -208,7 +280,15 @@
           "sourceFilename": "KP-PL-100-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "9b50421aad0ca73fee01eca0e74e001d7e7647e2476349c26ba4a4128d4d4c81"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-100-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-100-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "a5dac4e9960537dc4104fcb163a217b8923a2c487fc4bfdf49864ee443dd0d5c",
+        "sha256": "6bb7bda5af06ad81fecef07ebba6ac8fcce23d02baa066932a11dee2462ed387"
+      }
     },
     {
       "sku": "KP-PL-100",
@@ -229,7 +309,15 @@
           "sourceFilename": "KP-PL-100-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "9e623545b78a18d016bec6b550ae2a011411b540ece41daa20510746a4f9b550"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-100-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-100-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "42e35a6250e1d6132c4de20198da9f8e0a3ab3dd6edf619b3950876045ea63ea",
+        "sha256": "a744ebeede9103bbb67cc3d3ddc54dadabe9f62b6ad9aaec7b32ab6055b81a95"
+      }
     },
     {
       "sku": "KP-PL-100",
@@ -250,7 +338,15 @@
           "sourceFilename": "KP-PL-100-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "08b74b5f50d06390c01ac105cacf8d069a3c77926732e8b8e5a34094c037801c"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-100-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-100-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "1aee799726ae6d2b57115af7e710144bb827db9b3edb6a77d9b58e27f4956903",
+        "sha256": "2778f72bbadccadb4e36f64d89e4037ad18f00acfedb22adb29242c4081f14d9"
+      }
     },
     {
       "sku": "KP-PL-144",
@@ -271,7 +367,15 @@
           "sourceFilename": "KP-PL-144-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "d0cda90ff6dc2a1b92e1f8d98c7a493e0309724629216d980731e9e5ea49a1c4"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-144-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-144-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "2622e3ea0d68ec48f079e39a166914fc81daf46e86742af7d766eda09922115f",
+        "sha256": "497f0f6e3bd53421d431e0f42db50956c4deb64375e7e0255ad3df3b6b91e32a"
+      }
     },
     {
       "sku": "KP-PL-144",
@@ -292,7 +396,15 @@
           "sourceFilename": "KP-PL-144-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "5b66bb1d5c29b4b3c9a6759988b90fea5f5420da985b5d69e2b06184d749c1fe"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-144-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-144-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "644d4a709bfec4d646753dadd5def09fd68cca962b7040747d4a5e5b2afe962b",
+        "sha256": "d6aac1ba45ed8720dff98f7872a8b04da6b9ef96a349373909af4e5d12d5ca18"
+      }
     },
     {
       "sku": "KP-PL-144",
@@ -313,7 +425,15 @@
           "sourceFilename": "KP-PL-144-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "1f5121caa442983d93f124390d19f7f954f5df07f8383a11f9b2984399539ec5"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-144-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-144-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "b16e2c3f3535a4cca7791f0c68968be9f185d74b1eaaba6e1dad10dba922ceb6",
+        "sha256": "f5ef1dc1d198c613e1f60347014638db33e76cfa443d3b227308aeda3ce09642"
+      }
     },
     {
       "sku": "KP-PL-144",
@@ -334,7 +454,15 @@
           "sourceFilename": "KP-PL-144-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "3d637ae4fa78fe89fa1edb7ed909f21974de17a54e35a9a7f2cf355c74c58053"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-PL-144-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-PL-144-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "b010d50b45d04f63f360b939b8945758d1f849923c000f0eef214a3257ac1a20",
+        "sha256": "59b944ed33683347971d337453b0327b1d75db0bacce9638aade00abaa010c98"
+      }
     },
     {
       "sku": "KP-SK-072",
@@ -355,7 +483,15 @@
           "sourceFilename": "KP-SK-072-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "fdd32a7e6ec3b07de1ae415328f61744ec60240f7e3f5c9e08f9d0f8f2332e46"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "15caf463e4a39f56e9dd645ac959f015e5b1d79f32c2e9108e2eefc199cd8b6c",
+        "sha256": "fd0d3ba2800b44fe01e77ee408ba2120e2ac72a602a4db9e5165b9bed65357c8"
+      }
     },
     {
       "sku": "KP-SK-072",
@@ -376,7 +512,15 @@
           "sourceFilename": "KP-SK-072-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "768afc3da6a91cbb7676573fc0db8e1884d75fba5b5909a6dd49eb62e1dbc339"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "4dcce01b6d1bc9f3004cf6fb752700377c6b601d639c0289c4e7ef38aceb980b",
+        "sha256": "3802e694c77c5752f9995d2732e96d11a17be98d2019504bfa812ab8bb7c9e78"
+      }
     },
     {
       "sku": "KP-SK-072",
@@ -397,7 +541,15 @@
           "sourceFilename": "KP-SK-072-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "8542b620e7383366ed09fa12a81a0f70a0b86212cc92ddc72e31161bcfc5029a"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "2668f89468c8325bcb25acc933acacbc72daf5d45535dd14e5d87f2a8530b86d",
+        "sha256": "c39127686c48162398cba5ae33b9f0a2af01319d87546f83a15fe02503daadfb"
+      }
     },
     {
       "sku": "KP-SK-072",
@@ -418,7 +570,15 @@
           "sourceFilename": "KP-SK-072-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "8a293f99eca1715795389e538d39a040903f284cb045ff5141260acc5a3e84a2"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "f78f132d4196e4c4f3a8dd8d3cb931de4aee6442432f6cf8727a87ce6ee564c8",
+        "sha256": "dfa6420940806e5abe84cb24ecd79d7b086bf647c397d034aa5ff296539c2ea9"
+      }
     },
     {
       "sku": "KP-SK-072S-L",
@@ -439,7 +599,15 @@
           "sourceFilename": "KP-SK-072S-L-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "0c8f5e1d6408249c6088bc626207166840d095d610802eef4c4397ef4014fd40"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072S-L-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072S-L-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "0fefcf074535f45a7720172a49978d0a1b53d87c98e423f76b824ea09dd14cf1",
+        "sha256": "9f47401c0ad3741277e812286de3075884dd566abdac7f42f585668c9a26b0b5"
+      }
     },
     {
       "sku": "KP-SK-072S-L",
@@ -460,7 +628,15 @@
           "sourceFilename": "KP-SK-072S-L-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "59beeeedbf2edf4bbaa302fdc74d1f1eca67a5a8b02aa63f5d7014cdb70494ec"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072S-L-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072S-L-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "e4e3f748683180cbb5ac15b1bb475f58bda1371b19d4aad20622ce0d9e56a44c",
+        "sha256": "e2869c3af620ee4c878a47da014a4171684faf10223d5077b8c7ff846ef6b5e0"
+      }
     },
     {
       "sku": "KP-SK-072S-L",
@@ -481,7 +657,15 @@
           "sourceFilename": "KP-SK-072S-L-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "803201a1fb966465fed819aedddfe1c8d02a88e968610563ea085c4fbe3e6ee4"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072S-L-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072S-L-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "4c05442fd59ac0a9f5bfe3af6ea1121cc22194e1276ff106faaf5392ba47203d",
+        "sha256": "e794e8f0c74f9a57c1fabb128aa4180d40a6ab6bab344fda76e206ec098bac70"
+      }
     },
     {
       "sku": "KP-SK-072S-L",
@@ -502,7 +686,15 @@
           "sourceFilename": "KP-SK-072S-L-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "c28f7fcfe704215b873983eb97b2358cbad1b656a9e7a64511e3d9ee8d02b175"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072S-L-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072S-L-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "2b2f7476060ea662a7dbb3483e129b76e3a7da55baa8af67916c3717a0970d04",
+        "sha256": "ef4e635bba74c0d4ec32aa3ff966248e49b6f6bad32f046fe4456bd75d35c755"
+      }
     },
     {
       "sku": "KP-SK-072S-R",
@@ -523,7 +715,15 @@
           "sourceFilename": "KP-SK-072S-R-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "c3bfb2a869693ea91cf2fc6c0bdd8a9b5eef27d15268498911efd97a0143502f"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072S-R-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072S-R-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "8cdb4c570b6a7b33df0dcde9c4bea830ec778149d050ea3596ad8128565a8028",
+        "sha256": "a069be7052b8d9faf6628e5cf657fee8037768252c3829183b413a745a9c3f25"
+      }
     },
     {
       "sku": "KP-SK-072S-R",
@@ -544,7 +744,15 @@
           "sourceFilename": "KP-SK-072S-R-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "f260c2797653bde3982d92a94f296c94b38da61721e9da5088dc4dd9ade5f036"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072S-R-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072S-R-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "4d0239f655362b11ef7f2c9ee1f1895707fa87d1823149297841d5fbf6c06865",
+        "sha256": "6eda5d6f559ea5d62c51b16d75782e2ea84f1f6fe7e723ff99556006ae3f8984"
+      }
     },
     {
       "sku": "KP-SK-072S-R",
@@ -565,7 +773,15 @@
           "sourceFilename": "KP-SK-072S-R-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "c0be37e45e328cebb82d2e015a2b15f604f908cd932aadb3d7ebb8e49974df32"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072S-R-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072S-R-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "40aeeb4053beaa265248683a5d5a73dd872feb2b9f854d3c957c76fec33f6b28",
+        "sha256": "97e965a35c4715146f408ee4a205aff44684476dde0f604c4af4b9d97a735fef"
+      }
     },
     {
       "sku": "KP-SK-072S-R",
@@ -586,7 +802,15 @@
           "sourceFilename": "KP-SK-072S-R-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "4e086a3714490e6b69884e7a3d45496a2fcec5ab2ba5538cb81095a10296da0f"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-072S-R-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-072S-R-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "9054df13308b53b6cc21e5260c03c2b316f22fcda2bd9eca3fa807d7c8998028",
+        "sha256": "a782ce81c5d311739939f89cebbac46f63481438f79ece0955137c7167b65d0c"
+      }
     },
     {
       "sku": "KP-SK-100-L",
@@ -607,7 +831,15 @@
           "sourceFilename": "KP-SK-100-L-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "4cc1f800899aa063747677d62cc1ef5b1d4c56aa231ed02fdc8d6623a51794d0"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-100-L-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-100-L-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "001f64a72144bf4db4a2cca06a06a8198f3df969e12c9363386722885b916974",
+        "sha256": "2a91817f31e926a9aa45fde6c26a93b6fadaecae61d45e4e3baffe522bdbb7a8"
+      }
     },
     {
       "sku": "KP-SK-100-L",
@@ -628,7 +860,15 @@
           "sourceFilename": "KP-SK-100-L-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "338b778138ce8c02fc45710bfc0d2ecea2ae844d05eb709e04b1e40c4efd6bf2"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-100-L-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-100-L-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "291ddae04ea1ead9994fff4727f4cdd8ce8c43902bf2b52c9318032c2fc31526",
+        "sha256": "ced6031471a86a0e5d6d318c909cf96c56fcefb8b5204d1fc51cec60bbd1d2c3"
+      }
     },
     {
       "sku": "KP-SK-100-L",
@@ -649,7 +889,15 @@
           "sourceFilename": "KP-SK-100-L-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "4f198d0f0813c1ecc6b1a140d73a849f3e0d87bf02f83f47a7a0a9e3e4fad99c"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-100-L-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-100-L-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "9f96d61d5f790aab8fdfdc2018e302683b0b084ca535474b4c1311308419dce1",
+        "sha256": "4912a75df2628984ac72c96c5d267e53387f25b2d621154d17ac8461f19b17b9"
+      }
     },
     {
       "sku": "KP-SK-100-L",
@@ -670,7 +918,15 @@
           "sourceFilename": "KP-SK-100-L-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "c98c274eaba5ff7d587b5e9556f02cf14f550c5a48382d654b3fec0ec83c5ec5"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-100-L-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-100-L-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "b4b373f09383fc123e30fd7026cd63ac31d426d92fdfd5c4b00b30503db171f0",
+        "sha256": "6d1ee85b9c498ec04083d4c1e8b3301104be9b4b0713746cefd74a9c22626e62"
+      }
     },
     {
       "sku": "KP-SK-100-R",
@@ -691,7 +947,15 @@
           "sourceFilename": "KP-SK-100-R-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "416065ff951c567a3fc3da522a4feaa9483845a468e9dc122084af28bbe30653"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-100-R-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-100-R-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "82d5569d06bcee5a0db96cbdbc357a9d68c4751be9d7fd9edee70bb65649ebc8",
+        "sha256": "672f8365c769a5a55846a80e8de01494cac85ee26f11917b1f769cb6a8df4950"
+      }
     },
     {
       "sku": "KP-SK-100-R",
@@ -712,7 +976,15 @@
           "sourceFilename": "KP-SK-100-R-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "c4ee9e93227bf1955bb4153f90f29fee165e540a559cfaae3980438f94a6c272"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-100-R-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-100-R-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "295ef1559c815326006f5d858d89f9acd7669e8cc15b0befb2dea96feb8f0b96",
+        "sha256": "d7b2f0bff5fdd8c043c3ad043db1168b21dea2fb8af325b7a9294ff4ff77f87b"
+      }
     },
     {
       "sku": "KP-SK-100-R",
@@ -733,7 +1005,15 @@
           "sourceFilename": "KP-SK-100-R-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "87e3dca8a6f206c7bbb8f980f56310c1ddce18126ce914a695e5942b505a4983"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-100-R-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-100-R-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "d10b902d90ea7a5fdd7f7085ea55e8a5161f96f46dede1f9dd8289920d256a3e",
+        "sha256": "3078f736c8a49eb989b0af90629260ad7266024b37b68e739c87995dd1e8f5ae"
+      }
     },
     {
       "sku": "KP-SK-100-R",
@@ -754,7 +1034,15 @@
           "sourceFilename": "KP-SK-100-R-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "254cf511f0531e6d5a3c562e2eac644414c673151dd87b3a4729d75fa90e62c6"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-100-R-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-100-R-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "0351df910d4f9fc7c2a150fc85df385be52fca3d4512701e2bf8b98471de5f7b",
+        "sha256": "bab2397b93820667302e6516f4b23a1e22e460b11dc6ba5cf62e08e2fb80c141"
+      }
     },
     {
       "sku": "KP-SK-144-L",
@@ -775,7 +1063,15 @@
           "sourceFilename": "KP-SK-144-L-GN-02-斜側視圖-Logo.png",
           "sha256": "89f7d55020e477a031ccd0a01924f31bdef4560b775742fe433afda6a6737148"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-L-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-L-GN-01-正視圖-Logo.png",
+        "sourceSha256": "cee123318de19d1fa25b228e332ba7ef87638dbbae2f2c7ad0f43c4797057b9e",
+        "sha256": "007b8df57ca765e043b9c560ef2ab938b15a429332611df1a16bcef47b9a6058"
+      }
     },
     {
       "sku": "KP-SK-144-L",
@@ -796,7 +1092,15 @@
           "sourceFilename": "KP-SK-144-L-RD-02-斜側視圖-Logo.png",
           "sha256": "6ab64211b0d0ddf25b592cfa518ce4af497cb9f5225825d5130d46a03714e9a1"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-L-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-L-RD-01-正視圖-Logo.png",
+        "sourceSha256": "5a2e77710450cf92a44bd1df08920df92637c69c4798a02feb7ab80d194044db",
+        "sha256": "7d813cbed64a24e500eecac25d1d83b5eef0d1f74da279c2cb3348772b5a433e"
+      }
     },
     {
       "sku": "KP-SK-144-L",
@@ -817,7 +1121,15 @@
           "sourceFilename": "KP-SK-144-L-BG-02-斜側視圖-Logo.png",
           "sha256": "30696a678af925e2f22da3b19a8f446f9fa878ff172f76def96a53817613d29a"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-L-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-L-BG-01-正視圖-Logo.png",
+        "sourceSha256": "92a22ac0bd0ce6222c4da69924fa83c1204630cfb1ca600d52fcef677ba2a426",
+        "sha256": "0c1b2b00526f40358f3d41e823244e34d3eb479537c91242211ab10f0b6196e6"
+      }
     },
     {
       "sku": "KP-SK-144-L",
@@ -838,7 +1150,15 @@
           "sourceFilename": "KP-SK-144-L-BR-02-斜側視圖-Logo.png",
           "sha256": "1560d261d4a8472bc226572aa798dd52a13d614c17ad46fa388690ade6be4a12"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-L-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-L-BR-01-正視圖-Logo.png",
+        "sourceSha256": "1c9e37bf7a4030e8fcff344eed4a4d651e8fc7d915062029c57859b58defda95",
+        "sha256": "1e0e0a6e89abe50ad167bcd6d69b564a6f81af35ebe6a6a4d94b440531cfeb6e"
+      }
     },
     {
       "sku": "KP-SK-144-R",
@@ -859,7 +1179,15 @@
           "sourceFilename": "KP-SK-144-R-GN-02-斜側視圖-Logo.png",
           "sha256": "1bcf299a6f5b017bd98dd5b9b8f90ecda18330a05e3f077cd7c3db38a9927f54"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-R-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-R-GN-01-正視圖-Logo.png",
+        "sourceSha256": "127d471619c21ad1a68bb3e948e3b887e13b3c2cb8c19344171b7edcb1cb9046",
+        "sha256": "628eb1cc0a56da4c2fdde59ac8693fe89dfe9e62b1a96c9b1944495502675101"
+      }
     },
     {
       "sku": "KP-SK-144-R",
@@ -880,7 +1208,15 @@
           "sourceFilename": "KP-SK-144-R-RD-02-斜側視圖-Logo.png",
           "sha256": "618d03b65082fe9dcdea1c05ef2db21070d68241eadd746ae8333a56bd30b197"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-R-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-R-RD-01-正視圖-Logo.png",
+        "sourceSha256": "2d3fc7a6422d3248b5b9db1f260f01f7b3758cda919b4290c7870a38712be981",
+        "sha256": "67bfd32d12c4f2c9a5c424f841fd6c11a91a2f6dcc73ee8fb97b0e5e0f4f584d"
+      }
     },
     {
       "sku": "KP-SK-144-R",
@@ -901,7 +1237,15 @@
           "sourceFilename": "KP-SK-144-R-BG-02-斜側視圖-Logo.png",
           "sha256": "a7445104aa53f1298c9a700ea727cba00a7037af1c4f023a69eea9391492d8a6"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-R-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-R-BG-01-正視圖-Logo.png",
+        "sourceSha256": "d271121271ae48e67399e4641ab43e2de443e042d5dae0da68ef05f846ac224e",
+        "sha256": "96660b4d9728aaea1a5fe1b2e80a5c5b969d64099c49404be2c63de100e3c702"
+      }
     },
     {
       "sku": "KP-SK-144-R",
@@ -922,7 +1266,15 @@
           "sourceFilename": "KP-SK-144-R-BR-02-斜側視圖-Logo.png",
           "sha256": "98b2ba635bd82c9303cec2fa079b5f7fed582d3e0c468e55bc4f6edd14211c9c"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-R-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-R-BR-01-正視圖-Logo.png",
+        "sourceSha256": "bab3442f560c3d8c2af94fa3b7a97ccf78a5378a5c7a6b8cfd16add981657b65",
+        "sha256": "9a43942dbdc7ca4373115c83d87ee9a111965c665ee57229d0ce67532d7e74e8"
+      }
     },
     {
       "sku": "KP-SK-144-M",
@@ -943,7 +1295,15 @@
           "sourceFilename": "KP-SK-144-M-GN-02-斜側視圖-Logo.png",
           "sha256": "921ecf2ba646714c1d944d260bfd18bbe6971c6f077cd02ece510e51f1ca5872"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-M-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-M-GN-01-正視圖-Logo.png",
+        "sourceSha256": "faf3e641894fdd9e1bfbe0626394438dd0cf2d9cbee3384cf8b2b8f8bb529b95",
+        "sha256": "2a1925de3313de8bfbb4fd64b0e7a5cd3e16f1ca4efa945618a1a82218e3cf42"
+      }
     },
     {
       "sku": "KP-SK-144-M",
@@ -964,7 +1324,15 @@
           "sourceFilename": "KP-SK-144-M-RD-02-斜側視圖-Logo.png",
           "sha256": "c1ea114c3daad9f444612fbb86b3ef496c58ddeca272b1c3297458225141a33a"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-M-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-M-RD-01-正視圖-Logo.png",
+        "sourceSha256": "a3352e22a611883d04b938940742dd7c28b88dc789ef8f176cc9df21301672ed",
+        "sha256": "32d7d4f8470f369352edc2c62f54f8226ec1835143c49ec15079d89b7e7dfe69"
+      }
     },
     {
       "sku": "KP-SK-144-M",
@@ -985,7 +1353,15 @@
           "sourceFilename": "KP-SK-144-M-BG-02-斜側視圖-Logo.png",
           "sha256": "10f192020dc725e977b9ab4aa06e4411b4c576b282f9ee4f954bf67b0b6f5aec"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-M-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-M-BG-01-正視圖-Logo.png",
+        "sourceSha256": "e8e63d7b356a4683aefe347d9b78a2c9b6819d0f48f9b6eb4f6c019bfe90beef",
+        "sha256": "816a0581963f8c45c5a10a586c32a6b8aef8aa7c8b579c678410a4f2813ada32"
+      }
     },
     {
       "sku": "KP-SK-144-M",
@@ -1006,7 +1382,15 @@
           "sourceFilename": "KP-SK-144-M-BR-02-斜側視圖-Logo.png",
           "sha256": "200f53403ad004c92a0fcff5af6d27a08f9c67bdeba8cbedb04cea0850e1986b"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-SK-144-M-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-SK-144-M-BR-01-正視圖-Logo.png",
+        "sourceSha256": "c77c3e46ccb0923965b986fe7b965e5287cee3327a469deb8d37bbbedb66d8ce",
+        "sha256": "aed8e32abe5777e5620c4771a6707716564b3f0fd8114a9b95694be36129d502"
+      }
     },
     {
       "sku": "KP-ST-072",
@@ -1027,7 +1411,15 @@
           "sourceFilename": "KP-ST-072-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "89ab3003bb0f338f5e752a898f1605a38caea0822fc9ff7db8807fb298389f2a"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-ST-072-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-ST-072-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "2d466f9a5d39749a22875e35ab9c8367825e4a1a39a73b44b4298d27a511e8cb",
+        "sha256": "b82d8d70bfe45e985d11ac6b34ce0a5034facef1619fa175a4144e3fa7a258a1"
+      }
     },
     {
       "sku": "KP-ST-072",
@@ -1048,7 +1440,15 @@
           "sourceFilename": "KP-ST-072-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "dea65adc33a5619cc7758703f4e49b64ab50f79e40b5a92e4d29e44650a54f8f"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-ST-072-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-ST-072-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "47f41258ff22daa6c622e2269efc005137eb96d94b84615bf2b9f67b6967de98",
+        "sha256": "e9519b953f1b4dab9bf0010c87616b7062acc300260c0dc2b34895cce6a6f04c"
+      }
     },
     {
       "sku": "KP-ST-072",
@@ -1069,7 +1469,15 @@
           "sourceFilename": "KP-ST-072-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "08a88b0264a71d05d7a415f8331066f69a3003faa7da6727166f0de19356a5e2"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-ST-072-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-ST-072-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "e71dd10e80c9176f593e78c6602b4663d3c4bf6d1de11484c163e8456c5e9835",
+        "sha256": "68e2fda78a0b83aba4daf2419d5b141e4577f4e3aaeb1a625fee8017a1cbe9bf"
+      }
     },
     {
       "sku": "KP-ST-072",
@@ -1090,7 +1498,15 @@
           "sourceFilename": "KP-ST-072-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "7c7a3ad850c67fca201ec2099abc221f58f75ddf85e538af194695e1ca947808"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-ST-072-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-ST-072-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "38fe2aa98326d853dfe83c4b57130cda9ca5d49fa48ba99a72bd613271492dc9",
+        "sha256": "3ed34e49a136d5f8a450fe774b5b51bfe887436a7007ea54726495ae8b54fb34"
+      }
     },
     {
       "sku": "KP-EB-072",
@@ -1111,7 +1527,15 @@
           "sourceFilename": "KP-EB-072-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "d2742813b34b978f9cd5323f68a0f1897d851e7ee1a627145412b98acbf5c0b3"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-EB-072-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-EB-072-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "e23ea976910ec9a667506d66a78eee2f527fbbae390f36cf79ebf98114b8a0c4",
+        "sha256": "579812b31de55c83f0d866dbb351cba03ff80020f17ef3d76bfbf462f8a6a89e"
+      }
     },
     {
       "sku": "KP-EB-072",
@@ -1132,7 +1556,15 @@
           "sourceFilename": "KP-EB-072-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "79e20a906878afee2a74776b41bc42923351acf3dcf7d633b2e758f0de95d65d"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-EB-072-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-EB-072-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "7c3384146ffc43c2fadfb24354461cf05875af46ae11496b427125ebfa4c0ea8",
+        "sha256": "5cb6bc3d3e3666b8db8b0633466623003eb42cd4abe59cadbc23d863be2da1a6"
+      }
     },
     {
       "sku": "KP-EB-072",
@@ -1153,7 +1585,15 @@
           "sourceFilename": "KP-EB-072-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "7308ba24a6ed49c4301c091df438f2f12b1f82afbc60416f0b527104b257f597"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-EB-072-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-EB-072-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "a52b0e672229346bebd2aabfa603bd1b914b7920fb9e9acf2d872e99ad3cdbf6",
+        "sha256": "5a9ea5311ed79916c3f1e5be68b79bd11ee60fa0d538fc2692105b7d48d53431"
+      }
     },
     {
       "sku": "KP-EB-072",
@@ -1174,7 +1614,15 @@
           "sourceFilename": "KP-EB-072-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "35177e0ebead3d2ac32958cf4aec3e74fc28d42258bfdbc443f6e80985a1fdfc"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-EB-072-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-EB-072-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "b47c704a6ef45111dc8d604ed967357c79c9aadd6711e76a25f687302b5410cd",
+        "sha256": "2dda2c49d814d9956e3a4a6d7f261f9c46257a1a81ebf157e91cafa155166d0b"
+      }
     },
     {
       "sku": "KP-GC-016",
@@ -1195,7 +1643,15 @@
           "sourceFilename": "KP-GC-016-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "f0b4ee10e2682f6d5dd1620dafb69b768c58f10594c77fba698bf4baed83f51c"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-GC-016-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-GC-016-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "995fca79d5759aab5d1acbce67d435b6fe53b87da6b10382546fbaa9e4da166a",
+        "sha256": "996d08d81e5fafc4e43688080bd4f7dd00a71a63327b620a1c1e3e79330d3387"
+      }
     },
     {
       "sku": "KP-GC-016",
@@ -1216,7 +1672,15 @@
           "sourceFilename": "KP-GC-016-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "a91f6ec834963325f3ae54ad428a5b8a6209bf3e2bba46dd8a4c8a44eed0b00b"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-GC-016-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-GC-016-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "ede8035f2c8bf1611358a489cd2506bb2d6faf9d10b10dd59f4c1ad8ac706a13",
+        "sha256": "7bcb3a7cd80e2beb942b237c5d56c2abea7b152a51dcf28fbfe680e161d7b7b9"
+      }
     },
     {
       "sku": "KP-GC-016",
@@ -1237,7 +1701,15 @@
           "sourceFilename": "KP-GC-016-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "ed9f586594de9764988111c6c185b32f7db25c6544af5a6c4f47bbe0404896a7"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-GC-016-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-GC-016-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "9c9024f5cee7b54e3605072f2f8a77c9c4240db12c0549ea8e9110db9e48a5ec",
+        "sha256": "b1b44f4cd3bf5a5ff5426311adacb7c74cb47bc38bef44c5240c07a266484fdb"
+      }
     },
     {
       "sku": "KP-GC-016",
@@ -1258,7 +1730,15 @@
           "sourceFilename": "KP-GC-016-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "f86ab3124967a6ad5ff167d64ecff8cc251d1b9f54235de5bb2e6bd316a0c0a8"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-GC-016-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-GC-016-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "29aaa91deab0b862d65e20c156f0ec0e3ebd687992cf4906927d2b6447f6a882",
+        "sha256": "d8bffebc959ddd89cbdcecfba1a3334ba59d64e4c90f2d58ea2874ef4bcc95b5"
+      }
     },
     {
       "sku": "KP-GC-020",
@@ -1279,7 +1759,15 @@
           "sourceFilename": "KP-GC-020-GN-02-斜側視圖-01-實體Logo.png",
           "sha256": "44d29e1ea296a06c3caf41f69cb0457b929120858a18bfd18202de895aa07629"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-GC-020-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-GC-020-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "34775e4490c8ad2f96e388ec02e2ff40084b1468673d37a31e9cb27ca9ac4548",
+        "sha256": "6dd704f2551556d767208caf77d3dc833c127d0ca36f0433b9dfdeeea45d6bb7"
+      }
     },
     {
       "sku": "KP-GC-020",
@@ -1300,7 +1788,15 @@
           "sourceFilename": "KP-GC-020-RD-02-斜側視圖-01-實體Logo.png",
           "sha256": "096c5d9516c305cdde3e6f3877594868d686bccecc3b38d85cc44a4439e6d50d"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-GC-020-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-GC-020-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "36a28e17a8ae206bc98e3fa46f9e665e0285f797e208adff14c6b1f80548d682",
+        "sha256": "a3aadbcd9a2ab42900cde9dae8878803f51a48e6034412a354afa909a8521b66"
+      }
     },
     {
       "sku": "KP-GC-020",
@@ -1321,7 +1817,15 @@
           "sourceFilename": "KP-GC-020-BG-02-斜側視圖-01-實體Logo.png",
           "sha256": "f63c416fe2e21822fc615021cefa65b22645986c93576c37ac30e263b165ab85"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-GC-020-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-GC-020-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "73813fc1d2e10a8669a2c2194ff32043387228b5855607fde3dfdf71ba45cc56",
+        "sha256": "80922589773a6ec05a3d835037fe3e851417c77c0cd4b6de767ff0cc3ff14ea3"
+      }
     },
     {
       "sku": "KP-GC-020",
@@ -1342,7 +1846,15 @@
           "sourceFilename": "KP-GC-020-BR-02-斜側視圖-01-實體Logo.png",
           "sha256": "e5e62941ca0cf800efef6201e120dcd102458fabc11c6d8d41f1ebd43cdcb39d"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-GC-020-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-GC-020-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "197c5f65f1101d526f2374c39977992bb214e681e9bacf89cb7198292c5635e5",
+        "sha256": "6aea13c5319300d4e0092babc9ef05d2e0c77de627273dbc9fc3548066c7a77b"
+      }
     },
     {
       "sku": "KP-CT-071",
@@ -1356,7 +1868,15 @@
           "sourceFilename": "KP-CT-071-GN-01-正視圖-01-實體Logo.png",
           "sha256": "64cc45408bb75c2b950a2eedc4380ffa6095d5ac5c3a6ac476d27374a7fe90ee"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-CT-071-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-CT-071-GN-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "64cc45408bb75c2b950a2eedc4380ffa6095d5ac5c3a6ac476d27374a7fe90ee",
+        "sha256": "9c750e12f9f91de6ae0e8e14bf030c732d0aff118fac3fb793c660ca79b6869a"
+      }
     },
     {
       "sku": "KP-CT-071",
@@ -1370,7 +1890,15 @@
           "sourceFilename": "KP-CT-071-RD-01-正視圖-01-實體Logo.png",
           "sha256": "e1c3ea5bfcff31b7386d02b30df6e859472a2a14efc842d96d09f5fe8c905087"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-CT-071-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-CT-071-RD-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "e1c3ea5bfcff31b7386d02b30df6e859472a2a14efc842d96d09f5fe8c905087",
+        "sha256": "5896699cb0a599aaf62aea6c309c6f5e5c04e0d630851cd3c95a4404bd3545be"
+      }
     },
     {
       "sku": "KP-CT-071",
@@ -1384,7 +1912,15 @@
           "sourceFilename": "KP-CT-071-BG-01-正視圖-01-實體Logo.png",
           "sha256": "8123b9354737a86e0fc30b9f0b928c7b8fad31585c73d324d3048fc994da8877"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-CT-071-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-CT-071-BG-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "8123b9354737a86e0fc30b9f0b928c7b8fad31585c73d324d3048fc994da8877",
+        "sha256": "eae1fbd1dd41b2e5c3144c4e30244eb017b99947c31f5d4bd15ef6aac0fd6a08"
+      }
     },
     {
       "sku": "KP-CT-071",
@@ -1398,7 +1934,617 @@
           "sourceFilename": "KP-CT-071-BR-01-正視圖-01-實體Logo.png",
           "sha256": "e9c2582d7cd4f3e0b673529163c6fb08194901e9933c34a5989a436750dcc511"
         }
-      ]
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-CT-071-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "KP-CT-071-BR-01-正視圖-01-實體Logo.png",
+        "sourceSha256": "e9c2582d7cd4f3e0b673529163c6fb08194901e9933c34a5989a436750dcc511",
+        "sha256": "78dc29ee7f3b0dd29787b267b55dba3b19bdf709ef1ed789361f3d8655dfb38a"
+      }
+    },
+    {
+      "sku": "KP-BD-01",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-01-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_小日子_兩件_GN-實體Logo.png",
+          "sha256": "a06d3ed6c607bf7d9683fa806232fe99c2af4664bf89b3ff7d2c63ae4048ad73"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-01-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_小日子_兩件_GN-實體Logo.png",
+        "sourceSha256": "a06d3ed6c607bf7d9683fa806232fe99c2af4664bf89b3ff7d2c63ae4048ad73",
+        "sha256": "35cf4b189fce430ef36fd67b324066b8a9a14a66fd4be9dbcc7f38310a5f50d1"
+      }
+    },
+    {
+      "sku": "KP-BD-01",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-01-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_小日子_兩件_RD-實體Logo.png",
+          "sha256": "535359c291a52fae5fe61b2da166b192096af703497ba3571d5d1411c54b40d6"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-01-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_小日子_兩件_RD-實體Logo.png",
+        "sourceSha256": "535359c291a52fae5fe61b2da166b192096af703497ba3571d5d1411c54b40d6",
+        "sha256": "4f592f27699dd2ca43d0840fd379fa9efaa27a94da0bfaec9a71ed22873dd846"
+      }
+    },
+    {
+      "sku": "KP-BD-01",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-01-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_小日子_兩件_BG-實體Logo.png",
+          "sha256": "33fb998fbbfcdb5298f65f892f23aa3fa624f6be57d8c6399f2157cc863efede"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-01-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_小日子_兩件_BG-實體Logo.png",
+        "sourceSha256": "33fb998fbbfcdb5298f65f892f23aa3fa624f6be57d8c6399f2157cc863efede",
+        "sha256": "9600730d85839bc4550bb388d61dddfcee14d52c1c99fa870bad1942220bfcd0"
+      }
+    },
+    {
+      "sku": "KP-BD-01",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-01-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_小日子_兩件_BR-實體Logo.png",
+          "sha256": "ac7520285b5312d6dfe20e16adeaa4b34b301c9e7994eff1dcbbdc47a9ae0ae0"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-01-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_小日子_兩件_BR-實體Logo.png",
+        "sourceSha256": "ac7520285b5312d6dfe20e16adeaa4b34b301c9e7994eff1dcbbdc47a9ae0ae0",
+        "sha256": "ee75520916461bfe86c14f71c0c47852720e2e1461b4a99d1f7358259fd46956"
+      }
+    },
+    {
+      "sku": "KP-BD-02",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-02-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_兩人居_兩件_GN-實體Logo.png",
+          "sha256": "41b967e20abc39609651251c5ccfd5b6d05c471e511739e3b3a0575f2066bd46"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-02-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_兩人居_兩件_GN-實體Logo.png",
+        "sourceSha256": "41b967e20abc39609651251c5ccfd5b6d05c471e511739e3b3a0575f2066bd46",
+        "sha256": "86e4ce75c9f634e601fb32322d827b7207b03adb91208fe0fe4b6890d42dbfac"
+      }
+    },
+    {
+      "sku": "KP-BD-02",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-02-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_兩人居_兩件_RD-實體Logo.png",
+          "sha256": "c16d9e75aecc2422a28b91146b883f00d13f51325bf53a551c5af394401db8cd"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-02-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_兩人居_兩件_RD-實體Logo.png",
+        "sourceSha256": "c16d9e75aecc2422a28b91146b883f00d13f51325bf53a551c5af394401db8cd",
+        "sha256": "3a2c39c3c003d96eaad8a44f259c7441c30c3e56d34fa6c692b8a7b7f51bbe3f"
+      }
+    },
+    {
+      "sku": "KP-BD-02",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-02-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_兩人居_兩件_BG-實體Logo.png",
+          "sha256": "79461fe5c778d16150979bd38dd0e5abbc63ec60874d0ef3391ef570f5dfc1fc"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-02-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_兩人居_兩件_BG-實體Logo.png",
+        "sourceSha256": "79461fe5c778d16150979bd38dd0e5abbc63ec60874d0ef3391ef570f5dfc1fc",
+        "sha256": "c73510602d543a45fecefc4bf61e283704101107c150c883199acb920bc9d26e"
+      }
+    },
+    {
+      "sku": "KP-BD-02",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-02-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_兩人居_兩件_BR-實體Logo.png",
+          "sha256": "d8db68a07b71dbd3f0718bf3dabefc9da058d7a5a4368c0d127b631604c7ea18"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-02-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_兩人居_兩件_BR-實體Logo.png",
+        "sourceSha256": "d8db68a07b71dbd3f0718bf3dabefc9da058d7a5a4368c0d127b631604c7ea18",
+        "sha256": "7a10a7528c331272017b0f588b3c6a30202ceb8d01156a08e41aa81a54e3237d"
+      }
+    },
+    {
+      "sku": "KP-BD-03",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-03-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_好日常_三件_GN-實體Logo.png",
+          "sha256": "15ae65c8b8e48f4e75de0c327bfa17385c117954a43b72f394b283b7e033bdf3"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-03-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_好日常_三件_GN-實體Logo.png",
+        "sourceSha256": "15ae65c8b8e48f4e75de0c327bfa17385c117954a43b72f394b283b7e033bdf3",
+        "sha256": "0f3b1daac6cb12cacffb244294736bd18023ad2ef9225c28464b28ff06e4ca0a"
+      }
+    },
+    {
+      "sku": "KP-BD-03",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-03-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_好日常_三件_RD-實體Logo.png",
+          "sha256": "b5a898d3162a951c394da22b101b77fd248700b03b360126ab3bcd18ea70a4fa"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-03-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_好日常_三件_RD-實體Logo.png",
+        "sourceSha256": "b5a898d3162a951c394da22b101b77fd248700b03b360126ab3bcd18ea70a4fa",
+        "sha256": "3f15f126cb599dd8721be0a37445dc7494c5067979a7c4cf3d64bdb35d53e00d"
+      }
+    },
+    {
+      "sku": "KP-BD-03",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-03-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_好日常_三件_BG-實體Logo.png",
+          "sha256": "7cbf8f79d4ad75e4eb5c11584a8d9754856536d2a7ec53edd6eb4c8493d3f62d"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-03-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_好日常_三件_BG-實體Logo.png",
+        "sourceSha256": "7cbf8f79d4ad75e4eb5c11584a8d9754856536d2a7ec53edd6eb4c8493d3f62d",
+        "sha256": "e444f78725bce86fd4c95f131731ac61565637c217d6a6eec6fb98c91d6135d4"
+      }
+    },
+    {
+      "sku": "KP-BD-03",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-03-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_好日常_三件_BR-實體Logo.png",
+          "sha256": "59c9209ecc5890a8c06915e2d566e5872e968955aaaed0bd6a2a99b17e1863e1"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-03-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_好日常_三件_BR-實體Logo.png",
+        "sourceSha256": "59c9209ecc5890a8c06915e2d566e5872e968955aaaed0bd6a2a99b17e1863e1",
+        "sha256": "06150f5f31909a350da6e9f3ef70737116071c696424fb9621bb35bc8d1f6b3b"
+      }
+    },
+    {
+      "sku": "KP-BD-04",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-04-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_家常味_四件_GN-實體Logo.png",
+          "sha256": "7bb824d4ba0669ca695ef97c87439120d6af8e6f1ce876c4f7f587b34320c444"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-04-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_家常味_四件_GN-實體Logo.png",
+        "sourceSha256": "7bb824d4ba0669ca695ef97c87439120d6af8e6f1ce876c4f7f587b34320c444",
+        "sha256": "fa237453e925a4e6df253b4414f2a925815b74eea42e0ea7a0e7b144a45742b4"
+      }
+    },
+    {
+      "sku": "KP-BD-04",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-04-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_家常味_四件_RD-實體Logo.png",
+          "sha256": "ee32faf8ffaada01543d0b5f4c8d3417a0a24f1a89191ef134f3b5a28cf6b5b1"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-04-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_家常味_四件_RD-實體Logo.png",
+        "sourceSha256": "ee32faf8ffaada01543d0b5f4c8d3417a0a24f1a89191ef134f3b5a28cf6b5b1",
+        "sha256": "08c569d064c0c6d79a8acb82f5d5cca2b920421de7ce68ce2c250d5708aaa6ab"
+      }
+    },
+    {
+      "sku": "KP-BD-04",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-04-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_家常味_四件_BG-實體Logo.png",
+          "sha256": "0d288a2101f157919b844b23952f71bf8d462d46f5b80a3588982b222e13c525"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-04-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_家常味_四件_BG-實體Logo.png",
+        "sourceSha256": "0d288a2101f157919b844b23952f71bf8d462d46f5b80a3588982b222e13c525",
+        "sha256": "7ce562b774e744d5f144de7f8de3a3eec859ea5bffdf9a5804a3a8b6cc68289b"
+      }
+    },
+    {
+      "sku": "KP-BD-04",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-04-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_家常味_四件_BR-實體Logo.png",
+          "sha256": "d30083ae29070f0fb9d81fe31e5cf47debc485083bfde13514d14721ce7a745f"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-04-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_家常味_四件_BR-實體Logo.png",
+        "sourceSha256": "d30083ae29070f0fb9d81fe31e5cf47debc485083bfde13514d14721ce7a745f",
+        "sha256": "8dacc9fb5dd18213c32f2f8a711e39462612aa1909d6222103d84d489ed6d8c7"
+      }
+    },
+    {
+      "sku": "KP-BD-05",
+      "color": "green",
+      "code": "GN",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-05-GN-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_大團圓_五件_GN-實體Logo.png",
+          "sha256": "47f53f092a518d6154a9b687393a66dc368ba6ee364e68645229d0e2e62488cc"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-05-GN-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_大團圓_五件_GN-實體Logo.png",
+        "sourceSha256": "47f53f092a518d6154a9b687393a66dc368ba6ee364e68645229d0e2e62488cc",
+        "sha256": "85523a795f526e927f395e23b42cb822c953500117ac4b1df7f8d74dd2815b69"
+      }
+    },
+    {
+      "sku": "KP-BD-05",
+      "color": "red",
+      "code": "RD",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-05-RD-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_大團圓_五件_RD-實體Logo.png",
+          "sha256": "db6dc12b62032feda2c50ab840af4dff56f7670422fafe0814bb945598c9c904"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-05-RD-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_大團圓_五件_RD-實體Logo.png",
+        "sourceSha256": "db6dc12b62032feda2c50ab840af4dff56f7670422fafe0814bb945598c9c904",
+        "sha256": "c436f4ed81d79ca228a8b5c3194eaab717109573d295ac85967a34276f2028cc"
+      }
+    },
+    {
+      "sku": "KP-BD-05",
+      "color": "beige",
+      "code": "BG",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-05-BG-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_大團圓_五件_BG-實體Logo.png",
+          "sha256": "eec4ebff79c998d1231d0673e35289204d7968aabc1604ef9a9ba59754e6dd8f"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-05-BG-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_大團圓_五件_BG-實體Logo.png",
+        "sourceSha256": "eec4ebff79c998d1231d0673e35289204d7968aabc1604ef9a9ba59754e6dd8f",
+        "sha256": "789a1960316f2699ac70f5dde8cbe8c4a152b7b7e5d40535a360462804a92b94"
+      }
+    },
+    {
+      "sku": "KP-BD-05",
+      "color": "brown",
+      "code": "BR",
+      "views": [
+        {
+          "view": "front",
+          "filename": "KP-BD-05-BR-front.png",
+          "contentType": "image/png",
+          "sourceFilename": "組合圖_大團圓_五件_BR-實體Logo.png",
+          "sha256": "c3adbb08ba842a8bdb9ae87c8be226ff9dd7455b16faadd4f89329aa305daa6f"
+        }
+      ],
+      "preview": {
+        "view": "preview",
+        "filename": "KP-BD-05-BR-preview.webp",
+        "contentType": "image/webp",
+        "sourceFilename": "組合圖_大團圓_五件_BR-實體Logo.png",
+        "sourceSha256": "c3adbb08ba842a8bdb9ae87c8be226ff9dd7455b16faadd4f89329aa305daa6f",
+        "sha256": "328ee3a74e3834778b1b2e0b8c6034b3ea09fca65c78230eefc44a2970c031fb"
+      }
+    }
+  ],
+  "dimensions": [
+    {
+      "sku": "KP-PL-040",
+      "view": "dimensions",
+      "filename": "KP-PL-040-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-PL-040_尺寸標示圖.jpg",
+      "sha256": "ffa0c43e4fa0d3d9cf2a98f699c69a27ca0b0b56fb6e2dcb2fb54290bc3c4174"
+    },
+    {
+      "sku": "KP-PL-072",
+      "view": "dimensions",
+      "filename": "KP-PL-072-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-PL-072_尺寸標示圖.jpg",
+      "sha256": "329a5c007df7ba3ab04dfe28eff28be99432a6288c1e19f686baf56856d50cac"
+    },
+    {
+      "sku": "KP-PL-100",
+      "view": "dimensions",
+      "filename": "KP-PL-100-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-PL-100_尺寸標示圖.jpg",
+      "sha256": "dec67ece9fa814ed9c3d540524f110117eebeae518d0e3ae2440f70fd39a1301"
+    },
+    {
+      "sku": "KP-PL-144",
+      "view": "dimensions",
+      "filename": "KP-PL-144-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-PL-144_尺寸標示圖.jpg",
+      "sha256": "f9615717cd2321b3c26f16b1076c0f9bee11368ac54c0cf86b7cf66f21aaac51"
+    },
+    {
+      "sku": "KP-SK-072",
+      "view": "dimensions",
+      "filename": "KP-SK-072-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-SK-072_尺寸標示圖.jpg",
+      "sha256": "7e7997ae721a12c4387c443f6ece488b8215bc294475ccdc45d75663a725d5d8"
+    },
+    {
+      "sku": "KP-SK-072S-L",
+      "view": "dimensions",
+      "filename": "KP-SK-072S-L-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-SK-072S-L_尺寸標示圖.jpg",
+      "sha256": "c60f9fbaa641e22cbde534abbbd7e793dece8bc09fc724ac3fdc20427f1a2330"
+    },
+    {
+      "sku": "KP-SK-072S-R",
+      "view": "dimensions",
+      "filename": "KP-SK-072S-R-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-SK-072S-R_尺寸標示圖.jpg",
+      "sha256": "d4428d826e53451b746552e5208483c87bb2f25176aacee64f3fb10a4b049641"
+    },
+    {
+      "sku": "KP-SK-100-L",
+      "view": "dimensions",
+      "filename": "KP-SK-100-L-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-SK-100-L_尺寸標示圖.jpg",
+      "sha256": "d12313956b05cfbc870600525cb692b51c5133ab9b7e9cebe58c2621d7e471bc"
+    },
+    {
+      "sku": "KP-SK-100-R",
+      "view": "dimensions",
+      "filename": "KP-SK-100-R-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-SK-100-R_尺寸標示圖.jpg",
+      "sha256": "9043f71e3096e7a142eb10d1143416e6e0f5579861bca5ad6d5eda02b0abe6b1"
+    },
+    {
+      "sku": "KP-SK-144-L",
+      "view": "dimensions",
+      "filename": "KP-SK-144-L-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-SK-144-L_尺寸標示圖.jpg",
+      "sha256": "5fc43de9d2d05709d7426b16c503873c16190a58270fa2e8df9bb208f7ea5309"
+    },
+    {
+      "sku": "KP-SK-144-R",
+      "view": "dimensions",
+      "filename": "KP-SK-144-R-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-SK-144-R_尺寸標示圖.jpg",
+      "sha256": "430288a4012766b077fc71ae23999631a51cdb501c02573c394b3f07bd95d803"
+    },
+    {
+      "sku": "KP-SK-144-M",
+      "view": "dimensions",
+      "filename": "KP-SK-144-M-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-SK-144-M_尺寸標示圖.jpg",
+      "sha256": "a62e662bd8ed40b4fc071366b69af4d75a0c1c9cd914eb452231f1306926d71a"
+    },
+    {
+      "sku": "KP-ST-072",
+      "view": "dimensions",
+      "filename": "KP-ST-072-dimensions.png",
+      "contentType": "image/png",
+      "sourceFilename": "KP-ST-072-尺寸標示圖-實體Logo.png",
+      "sha256": "04fe6ecbd71c9c033be5a38c8cbccce3140053c2007778580bb06af7403c014d"
+    },
+    {
+      "sku": "KP-EB-072",
+      "view": "dimensions",
+      "filename": "KP-EB-072-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-EB-072_尺寸標示圖.jpg",
+      "sha256": "34c2f4432ba74daaae49c865ecaff6fa21b421bf19210845cca75ad3d4f9b9d5"
+    },
+    {
+      "sku": "KP-GC-016",
+      "view": "dimensions",
+      "filename": "KP-GC-016-dimensions.png",
+      "contentType": "image/png",
+      "sourceFilename": "KP-GC-016_尺寸標示圖-實體Logo.png",
+      "sha256": "8d372beb7aefde3f1ea5324ec243999b71f72609f494fb932bf24bb0253b9116"
+    },
+    {
+      "sku": "KP-GC-020",
+      "view": "dimensions",
+      "filename": "KP-GC-020-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-GC-020_尺寸標示圖.jpg",
+      "sha256": "4540bccb8107d580664acc3a1dcb809a5f046504c32b5ddee70fa11a611bb724"
+    },
+    {
+      "sku": "KP-CT-071",
+      "view": "dimensions",
+      "filename": "KP-CT-071-dimensions.jpg",
+      "contentType": "image/jpeg",
+      "sourceFilename": "KP-CT-071_尺寸標示圖.jpg",
+      "sha256": "36058d7551e050a9c49d264cdaec29657d562f1964100ec93726789ee02bfe35"
+    },
+    {
+      "sku": "KP-BD-01",
+      "view": "dimensions",
+      "filename": "KP-BD-01-dimensions.png",
+      "contentType": "image/png",
+      "sourceFilename": "組合圖_小日子_尺寸標示圖-實體Logo.png",
+      "sha256": "8c03fb0716d431071df2e8be37554f50574c566d49a42a11635093dc7ef577fa"
+    },
+    {
+      "sku": "KP-BD-02",
+      "view": "dimensions",
+      "filename": "KP-BD-02-dimensions.png",
+      "contentType": "image/png",
+      "sourceFilename": "組合圖_兩人居_尺寸標示圖-實體Logo.png",
+      "sha256": "32aa79fa79b8b006944cdb75a21f377bf641452d1229f085d81607b3594ddb24"
+    },
+    {
+      "sku": "KP-BD-05",
+      "view": "dimensions",
+      "filename": "KP-BD-05-dimensions.png",
+      "contentType": "image/png",
+      "sourceFilename": "組合圖_大團圓_尺寸標示圖-實體Logo.png",
+      "sha256": "5388b93d70888c7462b92417aaabeda0111811557f9cfc93f558ee4e6a7c32d7"
     }
   ]
 }

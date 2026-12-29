@@ -1,0 +1,7 @@
+[
+  {"sku":"KP-BD-01","imageName":"小日子","imageCount":"兩件","width":112,"height":88,"depth":56,"layout":"linear","moduleCount":2,"summary":"72 公分小水槽＋40 公分料理台","components":[{"label":"72 公分小水槽，槽向依組合照片","width":72},{"sku":"KP-PL-040","width":40}],"technicalApproved":true},
+  {"sku":"KP-BD-02","imageName":"兩人居","imageCount":"兩件","width":172,"height":88,"depth":56,"layout":"linear","moduleCount":2,"summary":"100 公分水槽流理台＋72 公分料理台","components":[{"label":"100 公分水槽流理台，槽向依組合照片","width":100},{"sku":"KP-PL-072","width":72}],"technicalApproved":true},
+  {"sku":"KP-BD-03","imageName":"好日常","imageCount":"三件","width":184,"height":88,"depth":56,"layout":"linear","moduleCount":3,"summary":"72 公分水槽流理台＋72 公分瓦斯爐台＋16 公斤瓦斯箱","components":[{"sku":"KP-SK-072","width":72},{"sku":"KP-ST-072","width":72},{"sku":"KP-GC-016","width":40}],"technicalApproved":false},
+  {"sku":"KP-BD-04","imageName":"家常味","imageCount":"四件","width":256,"height":99,"depth":56,"layout":"linear","moduleCount":4,"summary":"72 公分水槽流理台＋72 公分料理台＋72 公分瓦斯爐台＋20 公斤瓦斯箱","components":[{"sku":"KP-SK-072","width":72},{"sku":"KP-PL-072","width":72},{"sku":"KP-ST-072","width":72},{"sku":"KP-GC-020","width":40}],"technicalApproved":false},
+  {"sku":"KP-BD-05","imageName":"大團圓","imageCount":"五件","width":255,"height":99,"depth":143,"layout":"corner","moduleCount":5,"summary":"水槽流理台＋轉角櫃＋料理台＋瓦斯爐台＋20 公斤瓦斯箱","components":[{"sku":"KP-SK-072","width":72},{"sku":"KP-CT-071","width":71},{"sku":"KP-PL-072","width":72},{"sku":"KP-ST-072","width":72},{"sku":"KP-GC-020","width":40}],"technicalApproved":true}
+]

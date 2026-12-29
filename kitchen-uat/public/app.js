@@ -3,6 +3,7 @@ import { createApiClient } from './api-client.js';
 const $ = id => document.getElementById(id);
 const selected = new Map();
 const variants = new Map();
+const previewColors = new Map();
 const stages = [...document.querySelectorAll('.stage')];
 const sceneLabels = { empty: '空廚房', existing: '有現有廚具', clutter: '有可移動雜物', retake: '需要重拍或補拍' };
 let catalog = [];
@@ -17,6 +18,7 @@ let baseColor = '';
 let measuredWidth = null;
 let busy = false;
 let initialized = false;
+let maxModules = 5;
 
 let reconnecting = false;
 const api = createApiClient({ origin: apiOrigin, onReconnect: active => { reconnecting = active; } });
@@ -164,7 +166,8 @@ async function run(text, action) {
   }
 }
 
-const totalCount = () => [...selected.values()].reduce((sum, quantity) => sum + quantity, 0);
+const moduleCost = sku => catalog.find(product => product.sku === sku)?.moduleCount || 1;
+const totalCount = () => [...selected].reduce((sum, [sku, quantity]) => sum + quantity * moduleCost(sku), 0);
 const chosen = () => catalog.filter(product => selected.has(product.sku));
 const totalWidth = () => chosen().reduce((sum, product) => sum + product.width * selected.get(product.sku), 0);
 const colorName = id => colors.find(color => color.id === id)?.name || '';
@@ -174,7 +177,7 @@ function updateReady() {
 }
 
 function changeQuantity(sku, by) {
-  if (by > 0 && totalCount() >= 4) return;
+  if (by > 0 && totalCount() + moduleCost(sku) > maxModules) return;
   const quantity = (selected.get(sku) || 0) + by;
   if (quantity > 0) selected.set(sku, quantity);
   else selected.delete(sku);
@@ -192,27 +195,55 @@ function showCatalog() {
   }));
   $('products').replaceChildren(...catalog.filter(product => filter === '全部' || product.type === filter).map(product => {
     const picked = selected.has(product.sku);
+    const wrapper = node('article', 'product-card');
+    wrapper.dataset.sku = product.sku;
+    wrapper.dataset.selected = String(picked);
     const card = button('', 'product', () => {
       changeQuantity(product.sku, picked ? -selected.get(product.sku) : 1);
       const updated = [...$('products').children].find(element => element.dataset.sku === product.sku);
-      updated?.focus();
+      updated?.querySelector('.product')?.focus();
     });
     card.dataset.sku = product.sku;
     card.setAttribute('aria-pressed', String(picked));
     const available = Object.values(product.images).some(Boolean);
-    card.disabled = !available || !product.ready || (!picked && totalCount() >= 4);
+    card.disabled = !available || !product.ready || (!picked && totalCount() + product.moduleCount > maxModules);
+    card.setAttribute('aria-label', `${picked ? '移除' : '選擇'} ${product.name}`);
+    const previewColor = previewColors.get(product.sku) || product.coverColor;
     const photo = product.image ? node('img', 'product-photo') : node('span', 'product-photo missing-photo', '照片待補');
     if (product.image) {
-      photo.src = product.image;
-      photo.alt = `${product.sku} ${colorName('green')}實品照`;
+      photo.src = product.previews[previewColor];
+      photo.alt = `${product.sku} ${colorName(previewColor)}實品照`;
       photo.loading = 'lazy';
     }
     const content = node('span');
-    content.append(node('strong', '', product.name), node('small', '', `${product.sku}${product.ready ? ` · ${product.width} × ${product.height} × ${product.depth} cm` : ''}`));
+    content.append(node('strong', '', product.name), node('small', '', product.layout === 'corner' ? `L 型配置 · 主邊 ${product.width} × 回邊 ${product.depth} cm` : `${product.width} × ${product.height} × ${product.depth} cm`));
+    if (product.summary) content.append(node('small', 'bundle-summary', product.summary));
     if (!available) content.append(node('small', 'asset-warning', '實品照片待補，暫時無法模擬'));
     else if (!product.ready) content.append(node('small', 'asset-warning', '尺寸資料待確認'));
     card.append(photo, content);
-    return card;
+    const label = node('p', 'product-preview-label', `預覽：${colorName(previewColor)}`);
+    const previews = node('div', 'product-previews');
+    previews.setAttribute('role', 'group');
+    previews.setAttribute('aria-label', `${product.name}門板色預覽`);
+    for (const color of colors) {
+      const option = button('', 'preview-option', () => {
+        previewColors.set(product.sku, color.id);
+        photo.src = product.previews[color.id];
+        photo.alt = `${product.sku} ${color.name}實品照`;
+        label.textContent = `預覽：${color.name}`;
+        for (const control of previews.children) control.setAttribute('aria-pressed', String(control.dataset.color === color.id));
+      });
+      option.dataset.color = color.id;
+      option.setAttribute('aria-label', `預覽 ${product.name} ${color.name}`);
+      option.setAttribute('aria-pressed', String(color.id === previewColor));
+      option.disabled = !product.previews[color.id];
+      const thumb = node('img');
+      thumb.src = product.previews[color.id]; thumb.alt = ''; thumb.loading = 'lazy';
+      option.append(thumb, node('span', '', color.name));
+      previews.append(option);
+    }
+    wrapper.append(card, label, previews);
+    return wrapper;
   }));
 }
 
@@ -230,7 +261,7 @@ function showSelection() {
         (newRow?.querySelector(`button[data-delta="${delta}"]:not(:disabled)`) || newRow?.querySelector('button') || $('photo')).focus();
       });
       control.dataset.delta = delta;
-      control.disabled = delta > 0 && totalCount() >= 4;
+      control.disabled = delta > 0 && totalCount() + product.moduleCount > maxModules;
       control.setAttribute('aria-label', `${delta > 0 ? '增加' : '減少'} ${product.name}`);
       controls.append(control);
       if (delta < 0) controls.append(node('span', '', String(quantity)));
@@ -458,9 +489,11 @@ async function initialize(navigate = true) {
   const policy = { attempts: 2, timeoutMs: 8000 };
   const [config, session] = await Promise.all([api('catalog', undefined, policy), api('session', undefined, policy)]);
   ({ products: catalog, colors } = config);
+  maxModules = config.maxModules;
   if (apiOrigin) catalog = catalog.map(product => ({ ...product,
     image: product.image ? apiOrigin + product.image : null,
     images: Object.fromEntries(Object.entries(product.images).map(([color, image]) => [color, image ? apiOrigin + image : null])),
+    previews: Object.fromEntries(Object.entries(product.previews).map(([color, image]) => [color, image ? apiOrigin + image : null])),
   }));
   $('service-note').hidden = session.aiReady;
   showCatalog();

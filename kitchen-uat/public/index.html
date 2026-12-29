@@ -37,7 +37,8 @@
     <section id="stage-2" class="stage workspace" aria-label="選品與上傳" hidden>
       <div class="panel">
         <p class="eyebrow">02 / 選品與上傳</p><h2 tabindex="-1">選擇想放進廚房的模組</h2>
-        <p class="muted">選擇想模擬的廚具，單次可配置最多 4 件。</p>
+        <p class="muted">選擇單品或完整組合，單次最多 5 件，組合依內含件數計算。</p>
+        <p class="small muted">點選四款色圖預覽；模擬用色可於下一步統一選擇。</p>
         <div id="filters" class="filters" aria-label="商品類型"></div>
         <div id="products" class="products" aria-label="可選商品"></div>
       </div>
@@ -53,7 +54,7 @@
         </label>
         <input id="photo" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp">
         <img id="upload-preview" class="upload-preview" alt="已上傳的廚房照片" hidden>
-        <label class="check"><input id="consent" type="checkbox">我同意將這張照片送交 OpenAI Codex 進行本次分析與模擬。</label>
+        <label class="check"><input id="consent" type="checkbox">我同意將這張照片提供予 廚房計畫 Kitchen Project 進行空間分析與產品模擬示意。</label>
         <button id="analyze" type="button" class="primary full" disabled>分析廚房照片 <span aria-hidden="true">→</span></button>
         <p class="estimate-note">分析初估約 20–90 秒，排隊時間另計。</p>
       </div>

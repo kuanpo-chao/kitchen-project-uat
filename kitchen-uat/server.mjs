@@ -2,9 +2,9 @@ import { createHash, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { colors, products } from './catalog.mjs';
+import { colors, products, maxModules } from './catalog.mjs';
 import { createCodexWorker } from './codex-worker.mjs';
-import { productViews, productImageUrl, readProductImage } from './product-images.mjs';
+import { productViews, productImageUrl, readProductImage, dimensionView, previewView } from './product-images.mjs';
 
 const catalog = new Map(products.map(product => [product.sku, product]));
 const palette = new Map(colors.map(color => [color.id, color]));
@@ -74,7 +74,7 @@ function photo(value) {
 }
 
 function selection(items) {
-  if (!Array.isArray(items) || items.length < 1 || items.length > 4) fail(400, '請選擇 1 至 4 件廚具。');
+  if (!Array.isArray(items) || items.length < 1 || items.length > maxModules) fail(400, `請選擇 1 至 ${maxModules} 件廚具。`);
   const used = new Set();
   let count = 0;
   return items.map(item => {
@@ -83,10 +83,16 @@ function selection(items) {
     if (!product || !Number.isInteger(quantity) || quantity < 1 || used.has(product.sku)) fail(400, '請重新確認廚具與數量。');
     if (![product.width, product.height, product.depth].every(value => Number.isFinite(value) && value > 0)) fail(422, `${product.sku} 的尺寸資料待確認，請先選擇資料完整的商品。`);
     used.add(product.sku);
-    count += quantity;
-    if (count > 4) fail(400, '單次最多模擬 4 件廚具。');
+    count += quantity * product.moduleCount;
+    if (count > maxModules) fail(400, `單次最多模擬 ${maxModules} 件廚具，組合依實際件數計算。`);
     return { ...product, quantity };
   });
+}
+
+function referenceInstructions(references) {
+  return references.map((reference, index) => reference.kind === 'dimensions'
+    ? `Input image ${index + 2} is a BACKEND-ONLY technical dimension diagram for ${reference.sku}. Use it only to understand proportions and construction. Typed centimeter dimensions in this request take precedence over conflicting annotations. Do not use diagram colors as door material. Never draw dimension arrows, labels, text, or diagram backgrounds in the output.`
+    : `Input image ${index + 2} is ${reference.sku}, ${reference.color}, ${reference.view} view. ${reference.kind === 'bundle' ? 'This shows the COMPLETE selected bundle; its component photos are extra detail references, not additional units.' : 'Multiple views of one SKU depict the SAME module.'} Insert exactly the quantity specified in the module list. Use the product shape, material, pattern and hardware from these images.`);
 }
 
 const inspectionSchema = {
@@ -123,12 +129,24 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
   let pending = 0;
 
   async function referencesFor(items, color) {
-    const references = [];
-    for (const item of items) {
+    const fronts = [], details = [], technical = [];
+    const collect = (item, required) => {
       const views = productViews(item.sku, color.id);
-      if (!views.some(view => view.view === 'front')) fail(422, `${item.sku} 的「${color.name}」產品照片尚未確認，請選擇已有照片的型號與顏色。`);
-      for (const view of views) references.push({ ...view, sku: item.sku, color: color.name, source: view });
+      if (required && !views.some(view => view.view === 'front')) fail(422, `${item.sku} 的「${color.name}」產品照片尚未確認，請選擇已有照片的型號與顏色。`);
+      for (const view of views) (view.view === 'front' ? fronts : details).push({ ...view, sku: item.sku, color: color.name, kind: item.moduleCount > 1 ? 'bundle' : 'product', source: view });
+    };
+    for (const item of items) {
+      collect(item, true);
+      for (const part of item.components || []) if (part.sku) collect(catalog.get(part.sku), true);
+      const chart = dimensionView(item.sku);
+      if (chart) technical.push({ ...chart, color: '', kind: 'dimensions', source: chart });
+      else for (const part of item.components || []) {
+        const chart = dimensionView(part.sku);
+        if (chart) technical.push({ ...chart, color: '', kind: 'dimensions', source: chart });
+      }
     }
+    const unique = new Map([...fronts, ...technical, ...details].map(view => [view.filename, view]));
+    const references = [...unique.values()].slice(0, 9);
     try {
       for (const reference of references) {
         const bytes = await readReference(reference.source);
@@ -198,7 +216,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
         `Edit this existing kitchen simulation only. Change ONLY the visible front door panels and drawer front panels of the installed modules (${session.render.modules}) to ${color.name}.`,
         'Copy the actual panel color, patterned material and texture from the selected-color product photos. Match local illumination and reflections. Preserve panel seams, door count, handle placements and all geometry.',
         'Preserve stainless steel countertop and body, handles, sink, appliances, other cabinets, walls, floor, lighting and camera. Do not add or remove objects or text. Output the full original composition.',
-        ...references.map((reference, index) => `Input image ${index + 2}: ${reference.sku}, ${reference.color}, ${reference.view} view. Multiple views of one SKU represent the same product.`),
+        ...referenceInstructions(references),
       ].join('\n');
       return { image: (await edit(image, prompt, references, job, true)).value, qualityChecked: true };
     }
@@ -208,7 +226,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
     const width = input.width;
     if (width !== null && (typeof width !== 'number' || !Number.isFinite(width) || width < 20 || width > 1500)) fail(400, '請輸入 20 至 1,500 公分的可用牆寬，或略過。');
     const total = items.reduce((sum, item) => sum + item.width * item.quantity, 0);
-    const corner = items.some(item => item.type === '角台');
+    const corner = items.some(item => item.sku === 'KP-CT-071' || item.layout === 'corner');
     if (corner && width !== null) fail(400, '轉角配置請先略過單面牆寬，使用照片進行概念模擬。');
     if (!corner && width !== null && total > width) fail(400, `目前直線排列至少需要 ${total} 公分，請換規格或調整數量。`);
     const modules = items.map(item => `${item.sku} ×${item.quantity}, W${item.width} × H${item.height} × D${item.depth} cm, ${item.description}`).join(' | ');
@@ -222,7 +240,7 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
       'Preserve the individual handle offset relative to each door panel, including deliberately off-center handles. Do not recenter handles or regularize the door design. Copy each panel and its hardware as one intact unit before adapting the perspective.',
       'Integrate the units into the SOURCE photograph as a photorealistic interior photograph. Match its lens, horizon and vanishing points. Align feet to the actual floor plane and backs to the wall. Maintain physically plausible scale and depth, natural occlusion and continuous contact shadows. Adapt steel reflections and white balance to the room illumination while retaining authentic product material texture. Remove the studio white background from the inserted products. Keep the source photograph crop and aspect ratio. Do not stylize, beautify the room, add extra modules or invent different cabinet designs. Do not add labels, logos or text.',
       width === null ? 'Absolute room measurements are unknown. Use visually plausible scale.' : `The user measured a ${width} cm available span. The nominal total module width is ${total} cm.`,
-      ...references.map((reference, index) => `Input image ${index + 2} is ${reference.sku}, ${reference.color}, ${reference.view} view. Two views of one SKU depict the SAME module. Insert exactly the quantity specified in the module list. Use the product shape, material, pattern and hardware from these images.`),
+      ...referenceInstructions(references),
       'Preserve the small physical brand emblem attached to the product. Do not copy the floating corner watermark or the white studio background from reference photos into the room.',
       session.qualityFeedback?.key === designKey(input)
         ? `The previous attempt with these same settings failed visual review. Correct this specific defect while continuing to follow the original product photos: ${session.qualityFeedback.note}` : '',
@@ -252,8 +270,8 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
       }
       const { pathname: path } = new URL(request.url, 'http://localhost');
       if (request.method === 'GET' && path.startsWith('/api/product-image/')) {
-        const match = /^\/api\/product-image\/([A-Z0-9-]+)\/(green|red|beige|brown)\/(front|oblique)$/.exec(path);
-        const reference = match && productViews(match[1], match[2]).find(view => view.view === match[3]);
+        const match = /^\/api\/product-image\/([A-Z0-9-]+)\/(green|red|beige|brown)\/(front|oblique|preview)$/.exec(path);
+        const reference = match && (match[3] === 'preview' ? previewView(match[1], match[2]) : productViews(match[1], match[2]).find(view => view.view === match[3]));
         if (!reference) fail(404, '這款產品照片尚未確認。');
         const bytes = await readReference(reference);
         response.writeHead(200, { 'Content-Type': reference.contentType || 'image/jpeg', 'Cache-Control': 'no-cache' });
@@ -272,11 +290,12 @@ export function createUatServer({ worker = createCodexWorker(), readReference = 
       const session = existing?.expires > now ? existing : null;
       if (request.method === 'GET' && path === '/api/session') return json(response, 200, { member: !!session, aiReady: await worker.ready(), provider: 'codex', ...(session?.job ? { activeJob: { id: session.job.id, requestId: session.job.requestId } } : {}) });
       if (request.method === 'GET' && path === '/api/catalog') return json(response, 200, {
-        products: products.map(product => ({ ...product,
-          image: productImageUrl(product.sku, 'green'),
+        products: products.map(product => { const {technicalApproved, imageName, imageCount, ...publicProduct} = product; return ({ ...publicProduct,
+          image: productImageUrl(product.sku, product.coverColor, 'preview'),
           ready: [product.width, product.height, product.depth].every(value => Number.isFinite(value) && value > 0),
           images: Object.fromEntries(colors.map(color => [color.id, productImageUrl(product.sku, color.id)])),
-        })), colors,
+          previews: Object.fromEntries(colors.map(color => [color.id, productImageUrl(product.sku, color.id, 'preview')])),
+        }); }), colors, maxModules,
       });
       if (request.method === 'GET' && path.startsWith('/api/jobs/')) {
         if (!session) fail(401, '請先登入 UAT 測試會員。');
