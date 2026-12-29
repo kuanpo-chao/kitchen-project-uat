@@ -174,7 +174,19 @@ const colorName = id => colors.find(color => color.id === id)?.name || '';
 
 function updateReady() {
   $('analyze').disabled = !image || !selected.size || !$('consent').checked;
+  const missing = [];
+  if (!selected.size) missing.push('點選商品卡上的「加入模擬」，至少選擇一項商品或組合');
+  if (!image) missing.push('上傳廚房照片');
+  if (!$('consent').checked) missing.push('勾選照片使用同意說明');
+  $('analysis-requirements').hidden = missing.length === 0;
+  $('analysis-requirements').textContent = missing.length ? `分析前請先${missing.join('，並')}。` : '';
+  $('pick-products').hidden = selected.size > 0;
 }
+
+$('pick-products').onclick = () => {
+  $('products').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  $('products').querySelector('.product:not(:disabled)')?.focus({ preventScroll: true });
+};
 
 function changeQuantity(sku, by) {
   if (by > 0 && totalCount() + moduleCost(sku) > maxModules) return;
@@ -207,7 +219,7 @@ function showCatalog() {
     card.setAttribute('aria-pressed', String(picked));
     const available = Object.values(product.images).some(Boolean);
     card.disabled = !available || !product.ready || (!picked && totalCount() + product.moduleCount > maxModules);
-    card.setAttribute('aria-label', `${picked ? '移除' : '選擇'} ${product.name}`);
+    card.setAttribute('aria-label', `${picked ? '移除' : '加入模擬'} ${product.name}`);
     const previewColor = previewColors.get(product.sku) || product.coverColor;
     const photo = product.image ? node('img', 'product-photo') : node('span', 'product-photo missing-photo', '照片待補');
     if (product.image) {
@@ -220,6 +232,7 @@ function showCatalog() {
     if (product.summary) content.append(node('small', 'bundle-summary', product.summary));
     if (!available) content.append(node('small', 'asset-warning', '實品照片待補，暫時無法模擬'));
     else if (!product.ready) content.append(node('small', 'asset-warning', '尺寸資料待確認'));
+    content.append(node('span', `selection-action${picked ? ' selected' : ''}`, picked ? '✓ 已加入模擬・點選移除' : '+ 加入模擬'));
     card.append(photo, content);
     const label = node('p', 'product-preview-label', `預覽：${colorName(previewColor)}`);
     const previews = node('div', 'product-previews');

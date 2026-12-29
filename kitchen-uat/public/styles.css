@@ -110,6 +110,10 @@ img { max-width: 100%; display: block; }
 .preview-option img { display: block; width: 100%; height: 43px; object-fit: contain; background: white; }
 .preview-option span { display: block; font-size: 10px; line-height: 1.6; white-space: nowrap; }
 .bundle-summary { line-height: 1.65; }
+.selection-action { display: inline-flex; margin-top: 12px; padding: 7px 11px; border-radius: 4px; color: white; background: var(--ink); font-size: 12px; line-height: 1.5; }
+.selection-action.selected { color: var(--ink); background: var(--accent); }
+.analysis-requirements { font-size: 13px; line-height: 1.8; color: var(--ink); padding: 12px; border-left: 3px solid var(--accent); background: #f5f6f3; }
+#pick-products { margin-bottom: 12px; }
 .asset-warning { color: #675144 !important; }
 .reference-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
 .reference-preview figure { margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 5px; }

@@ -7,8 +7,8 @@
   <title>開始你的廚房計畫｜Kitchen Project</title>
   <link rel="icon" href="./brand/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./brand/fonts/SourceHanSansTW-Regular.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=c2d099bc03a5">
-  <script type="module" src="./app.js?v=c96cc76db2c7"></script>
+  <link rel="stylesheet" href="./styles.css?v=79bfaf711c3d">
+  <script type="module" src="./app.js?v=980c54897de3"></script>
 </head>
 <body>
   <header class="top"><div class="shell top-inner">
@@ -55,6 +55,8 @@
         <input id="photo" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp">
         <img id="upload-preview" class="upload-preview" alt="已上傳的廚房照片" hidden>
         <label class="check"><input id="consent" type="checkbox">我同意將這張照片提供予 廚房計畫 Kitchen Project 進行空間分析與產品模擬示意。</label>
+        <p id="analysis-requirements" class="analysis-requirements" role="status" hidden></p>
+        <button id="pick-products" type="button" class="secondary full" hidden>前往選品</button>
         <button id="analyze" type="button" class="primary full" disabled>分析廚房照片 <span aria-hidden="true">→</span></button>
         <p class="estimate-note">分析初估約 20–90 秒，排隊時間另計。</p>
       </div>
