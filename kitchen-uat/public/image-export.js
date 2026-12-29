@@ -2,6 +2,22 @@ const signature = [137, 80, 78, 71, 13, 10, 26, 10];
 const keyword = 'KitchenProject';
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
+export const approvedTerms = '本圖為AI生成模擬，僅供參考，非施工或交付依據；規格、色澤以實品為準。廚房計畫Kitchen Project保留品牌、商標及素材依法享有之著作權等權利，未經授權不得擅用或移除品牌標示。';
+
+export function wrapText(text, maxWidth, measure) {
+  const lines = [];
+  let line = '';
+  const tokens = text.match(/[A-Za-z]+(?: [A-Za-z]+)*|[^\r\n]/gu) || [];
+  for (const token of tokens) {
+    const units = measure(token) > maxWidth ? Array.from(token) : [token];
+    for (const unit of units) {
+      if (line && measure(line + unit) > maxWidth) { lines.push(line); line = ''; }
+      line += unit;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
 
 function chunks(bytes) {
   if (bytes.length < 20 || signature.some((value, i) => bytes[i] !== value)) return [];
