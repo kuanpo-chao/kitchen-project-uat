@@ -372,14 +372,14 @@ $('analyze').onclick = () => run('AI 正在檢查照片與廚房狀況…', asyn
 
 function checkWidth() {
   const field = $('width');
-  const corner = chosen().some(product => product.type === '角台');
+  const corner = chosen().some(product => product.sku === 'KP-CT-071' || product.layout === 'corner');
   if (corner) field.value = '';
   field.disabled = corner;
   const provided = field.value !== '';
   const short = provided && field.valueAsNumber < totalWidth();
   const invalid = !field.validity.valid || short;
   $('generate').disabled = invalid || chosen().some(product => !product.images[initialColor]);
-  $('width-hint').textContent = corner ? '已選角台，先依照片進行轉角概念模擬。' : short ? '牆寬小於目前模組的標稱總寬。請調整商品或略過量測，先看概念。'
+  $('width-hint').textContent = corner ? '已選轉角配置，先依照片進行 L 型概念模擬，略過單面牆寬。' : short ? '牆寬小於目前模組的標稱總寬。請調整商品或略過量測，先看概念。'
     : invalid ? '請輸入 20 至 1,500 公分。' : provided ? '模擬將以這個寬度作為配置參考。' : '';
 }
 $('width').addEventListener('input', checkWidth);
